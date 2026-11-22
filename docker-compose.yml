@@ -1,11 +1,15 @@
-# Brand guide — static site behind Traefik.
+# Albert Green Handbook — static site served at albertgreen.life/handbook behind Traefik.
 # Requires the external `proxy` network that Traefik is attached to.
 # Set TRAEFIK_CERTRESOLVER to the resolver name configured in Traefik (e.g. `letsencrypt`).
+#
+# Routing: the main site owns Host(`albertgreen.life`). This router matches the same host plus
+# PathPrefix(`/handbook`) and carries a higher priority, so /handbook/* lands here and everything
+# else stays with the main site. The prefix is NOT stripped: the build already expects /handbook/.
 services:
-  brand:
+  handbook:
     build: .
-    image: albertgreen/brand:latest
-    container_name: albertgreen-brand
+    image: albertgreen/handbook:latest
+    container_name: albertgreen-handbook
     restart: unless-stopped
     read_only: true
     tmpfs:
@@ -19,11 +23,12 @@ services:
     labels:
       - traefik.enable=true
       - traefik.docker.network=proxy
-      - traefik.http.routers.brand.rule=Host(`brand.albertgreen.life`)
-      - traefik.http.routers.brand.entrypoints=websecure
-      - traefik.http.routers.brand.tls=true
-      - traefik.http.routers.brand.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}
-      - traefik.http.services.brand.loadbalancer.server.port=8080
+      - traefik.http.routers.handbook.rule=Host(`albertgreen.life`) && PathPrefix(`/handbook`)
+      - traefik.http.routers.handbook.priority=100
+      - traefik.http.routers.handbook.entrypoints=websecure
+      - traefik.http.routers.handbook.tls=true
+      - traefik.http.routers.handbook.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}
+      - traefik.http.services.handbook.loadbalancer.server.port=8080
 
 networks:
   proxy:

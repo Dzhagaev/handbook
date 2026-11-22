@@ -1,6 +1,7 @@
 node_modules
 dist
 site
+preview-portable
 .astro
 docs-internal
 .git

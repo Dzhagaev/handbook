@@ -2,6 +2,7 @@
 /**
  * Visual QA: screenshots of key pages at 1440 px and 390 px, dark and light.
  * Usage: npm run preview (in another shell), then  node scripts/screenshots.mjs [baseUrl] [outDir]
+ * baseUrl includes the site base, e.g. http://localhost:4321/handbook
  * Also reports horizontal overflow at 390 px.
  */
 import { createRequire } from 'node:module';
@@ -9,16 +10,17 @@ import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 import fs from 'node:fs/promises';
 
-const BASE = process.argv[2] ?? 'http://localhost:4321';
-const OUT = process.argv[3] ?? 'docs-internal/screens';
+const BASE = process.argv[2] ?? 'http://localhost:4321/handbook';
+const OUT = process.argv[3] ?? 'docs-internal/screens-hub';
 const ONLY = process.env.ONLY?.split(',');
 const pages = [
   ['home-en', '/'],
-  ['color', '/brand/color/'],
-  ['typography', '/brand/typography/'],
-  ['logo', '/brand/logo/'],
-  ['button', '/components/button/'],
   ['home-ru', '/ru/'],
+  ['work', '/work/'],
+  ['work-rosindustry', '/work/rosindustry/'],
+  ['engineering-ai', '/engineering/ai/'],
+  ['work-with-me', '/work-with-me/'],
+  ['brand-logo', '/brand/logo/'],
 ].filter(([n]) => !ONLY || ONLY.includes(n));
 const widths = (process.env.WIDTHS ?? '1440,390').split(',').map(Number);
 const themes = (process.env.THEMES ?? 'dark,light').split(',');
@@ -35,6 +37,11 @@ for (const theme of themes) {
     for (const [name, path] of pages) {
       await page.goto(BASE + path, { waitUntil: 'networkidle' });
       await page.evaluate(() => document.fonts.ready);
+      // Trigger lazy images before a full-page capture.
+      await page.evaluate(async () => {
+        document.querySelectorAll('img[loading="lazy"]').forEach((i) => (i.loading = 'eager'));
+        await Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
+      });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       if (overflow > 0) {
         const culprits = await page.evaluate(() => [...document.querySelectorAll('body *')]

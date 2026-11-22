@@ -1,30 +1,43 @@
-# Albert Green — Brand & Design System
+# Albert Green Handbook
 
-The single source of truth for how **Albert Green** looks, sounds, and ships: logo, color, type,
-voice, design tokens, and production-ready components. The guide is published at
-**[brand.albertgreen.life](https://brand.albertgreen.life)** in English and Russian.
+How **Albert Green** designs, builds, and runs data-intensive, security-critical systems — in public.
+Case studies, engineering standards, how to work together, and the brand system behind it all.
+Published at **[albertgreen.life/handbook](https://albertgreen.life/handbook/)** in English and Russian.
 
-> **Status:** v1.0 draft, pending final approval. See [CHANGELOG.md](CHANGELOG.md).
+Repository: `Dzhagaev/handbook`. See [CHANGELOG.md](CHANGELOG.md).
 
 ## What's inside
+
+| Section | URL | Source |
+| --- | --- | --- |
+| Home | `/handbook/` | `src/content/docs/index.mdx` + `src/components/hub/HubHero.astro` |
+| About | `/handbook/about/` | `src/content/docs/about.mdx` |
+| Work — six case studies | `/handbook/work/…` | `src/content/docs/work/`, facts in `src/data/cases.ts` |
+| Engineering — principles, data, security, operations, AI, stack | `/handbook/engineering/…` | `src/content/docs/engineering/` |
+| Work with me | `/handbook/work-with-me/` | `src/content/docs/work-with-me.mdx` |
+| Brand — identity, design system, components, resources | `/handbook/brand/…` | `src/content/docs/brand/` |
+| Changelog | `/handbook/changelog/` | `src/content/docs/changelog.mdx` |
+
+Russian lives under `/handbook/ru/…` (`src/content/docs/ru/`).
 
 | Path | What it is |
 | --- | --- |
 | `tokens/` | W3C DTCG tokens in three layers: `primitive/` → `semantic/{dark,light}` → `component/` |
 | `dist/` | Generated token builds (CSS, SCSS, JS, JSON, Tailwind preset). Not committed; run `npm run tokens` |
-| `public/brand/logo/` | Outlined logo SVGs: horizontal and stacked wordmark, monogram, favicon |
-| `public/brand/png/` | PNG exports: app icons, favicons, `@2x` wordmarks |
+| `public/assets/logo/`, `public/assets/png/` | Outlined logo SVGs and PNG exports |
+| `public/assets/work/` | Public product screenshots used in the case studies |
 | `src/styles/brand.css` | Component CSS (`.ag-*` classes), tokens only |
-| `src/components/brand/` | Astro components for the ten documented UI patterns |
-| `src/content/docs/` | Guide content: English at the root, Russian in `ru/` |
-| `scripts/` | Token build, contrast gate, logo outlining, PNG export, screenshots |
+| `src/components/brand/` | The ten documented UI components |
+| `src/components/hub/` | Handbook components: `ArchDiagram`, `CaseHeader`, `CaseCard`, `Pillar`, `Principle`, `Engagement`, `CtaBand`, `StackGroups` |
+| `src/lib/url.ts` | `withBase()` / `page()` — every hand-written link in a component goes through these |
+| `scripts/` | Token build, contrast gate, logo outlining, PNG export, screenshots, portable preview |
 
 ## Quick start
 
 ```sh
 nvm use          # Node 22
 npm ci
-npm run dev      # http://localhost:4321
+npm run dev      # http://localhost:4321/handbook/
 ```
 
 | Script | Does |
@@ -33,7 +46,22 @@ npm run dev      # http://localhost:4321
 | `npm run contrast` | Checks every declared text/UI pair against WCAG 2.2 AA in both themes and fails the build if one is below |
 | `npm run build` | Tokens, then contrast, then the static site (output in `site/`) |
 | `npm run check` | Tokens, contrast, `astro check`, and the build. This is what CI runs |
+| `npm run preview` | Serves the build at `http://localhost:4321/handbook/` |
+| `npm run preview:portable` | Builds, then writes `preview-portable/`: a copy with every `/handbook/…` link made relative, so it opens from `file://` or any path prefix (search needs a server) |
+| `npm run screenshots` | Visual QA at 1440 and 390 px, dark and light (needs Playwright; run `npm run preview` first) |
 | `npm run logos` | Re-outlines the logos from the Bebas Neue subset and re-exports the PNGs. Needs `python3 -m pip install fonttools brotli uharfbuzz` |
+
+### Base path
+
+The site is built with Astro `base: '/handbook'`. Starlight prefixes its own links; content links
+are written with the `/handbook/` prefix, and components use `withBase()` / `page()` from
+`src/lib/url.ts`. Don't hard-code root-relative links without the base.
+
+### Publication rules
+
+The handbook is public. Case studies use only facts that are public on albertgreen.life. Nothing in
+the source names a host, IP address, port, server or hosting provider, software version, network
+layout, admin URL, or an e-mail address other than `info@albertgreen.life`.
 
 ## Using the tokens
 
@@ -104,17 +132,20 @@ logo in live text.**
 
 ## Deployment
 
-The guide is a static site. The container builds it and serves it with unprivileged nginx on port
-8080, with security headers and long-lived caching for fingerprinted assets.
+The handbook is a static site served under **`albertgreen.life/handbook`**, next to the main site.
+The container builds it and serves it with unprivileged nginx on port 8080 from `/handbook/`, with
+security headers (strict CSP included) and long-lived caching for fingerprinted assets.
 
 ```sh
-docker build -t albertgreen/brand .
-docker run --rm -p 8080:8080 albertgreen/brand
+docker build -t albertgreen/handbook .
+docker run --rm -p 8080:8080 albertgreen/handbook   # http://localhost:8080/handbook/
 ```
 
-`docker-compose.yml` runs the `brand` service on the external `proxy` network behind Traefik
-(`Host(brand.albertgreen.life)`). Set `TRAEFIK_CERTRESOLVER` to your resolver's name; it defaults to
-`letsencrypt`.
+`docker-compose.yml` runs the `handbook` service on the external `proxy` network behind Traefik.
+Its router matches `Host(albertgreen.life) && PathPrefix(/handbook)` with `priority=100`, above the
+main site's `Host(albertgreen.life)` router, so `/handbook/*` comes here and everything else stays
+with the main site. The prefix is not stripped — the build expects it. Set `TRAEFIK_CERTRESOLVER`
+to your resolver's name; it defaults to `letsencrypt`.
 
 ## Stack
 

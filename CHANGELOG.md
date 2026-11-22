@@ -1,6 +1,27 @@
 # Changelog
 
-All notable changes to the Albert Green brand and design system. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/) for the token API.
+All notable changes to the Albert Green Handbook and its brand system. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/) for the token API.
+
+## [2.0.0] — 2026-11-22 — Albert Green Handbook
+
+The brand guide becomes a public handbook at **albertgreen.life/handbook** (repository `Dzhagaev/handbook`).
+
+### Added
+
+- Home, About, Work (six case studies), Engineering (principles, data, security, operations, AI, stack), Work with me, and a site-wide changelog — in English and Russian.
+- `ArchDiagram`, `CaseHeader`, `CaseCard`, `Pillar`, `Principle`, `Engagement`, `CtaBand`, and `StackGroups` components (`src/components/hub/`), all on brand tokens.
+- `src/data/cases.ts` — one source for case facts used by the home grid, the work index, and each case header.
+- `npm run preview:portable` — a copy of the build with relative links that works from `file://` and under any prefix.
+- Header link back to albertgreen.life.
+
+### Changed
+
+- Astro `base: '/handbook'`, `site: 'https://albertgreen.life'`.
+- The brand guide and design system moved under `/handbook/brand/` (identity, design system, components, resources); the Brand group is collapsed in the sidebar.
+- Brand files moved from `public/brand/` to `public/assets/` (served at `/handbook/assets/`).
+- Role line: “Systems Architect · Full-Stack Engineer” → “Systems Architect · Data · Security · Infrastructure”.
+- Container serves the site from `/handbook/`; Traefik routes `Host(albertgreen.life) && PathPrefix(/handbook)` with a priority above the main site.
+- Package renamed to `albert-green-handbook`.
 
 ## [1.0.0-draft] — 2026-11-22
 

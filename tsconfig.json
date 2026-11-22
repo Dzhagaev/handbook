@@ -1,7 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "site", "docs-internal", "node_modules"],
+  "exclude": ["dist", "site", "preview-portable", "docs-internal", "node_modules"],
   "compilerOptions": {
     "baseUrl": ".",
     "paths": { "~/*": ["src/*"] }

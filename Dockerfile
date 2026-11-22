@@ -12,7 +12,8 @@ RUN npm run build
 # ---- runtime --------------------------------------------------------------
 FROM nginxinc/nginx-unprivileged:alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build --chown=101:101 /app/site /usr/share/nginx/html
+# Astro builds with base '/handbook', so the files are served from that sub-directory.
+COPY --from=build --chown=101:101 /app/site /usr/share/nginx/html/handbook
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=3s --retries=3 \
-  CMD wget -q --spider http://127.0.0.1:8080/ || exit 1
+  CMD wget -q --spider http://127.0.0.1:8080/handbook/ || exit 1

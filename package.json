@@ -1,9 +1,9 @@
 {
-  "name": "albertgreen-brand",
-  "version": "1.0.0-draft",
+  "name": "albert-green-handbook",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "Albert Green brand guidelines and design system.",
+  "description": "Albert Green Handbook — case studies, engineering standards, and the brand system. Served at albertgreen.life/handbook.",
   "license": "MIT",
   "engines": {
     "node": ">=22"
@@ -16,7 +16,9 @@
     "build": "npm run tokens && npm run contrast && astro build",
     "preview": "astro preview --port 4321",
     "astro": "astro",
-    "check": "npm run tokens && npm run contrast && astro check && astro build"
+    "check": "npm run tokens && npm run contrast && astro check && astro build",
+    "preview:portable": "npm run build && node scripts/preview-portable.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.37.7",
@@ -25,7 +27,12 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "esbuild": "0.27.7",
     "style-dictionary": "^5.8.0",
     "typescript": "^5.9.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dzhagaev/handbook.git"
   }
 }
