@@ -6,9 +6,9 @@ The following are **not** covered by the MIT license in [`LICENSE`](LICENSE):
 
 - The name **Albert Green** and the wordmark `ALBERT GREEN.`
 - The monogram `AG.` / `AG` and the favicon
-- Every file in `public/brand/` — logo SVGs and PNGs, the Open Graph image, the e-mail banner
+- Every file in `public/assets/` — logo SVGs and PNGs, the Open Graph image, the e-mail banner, the portrait, and product screenshots
 - Portrait photography and any image of Albert Green
-- Product names and marks shown in examples (РОСИНДАСТРИ, iNCRYPTO, Phantom VPN, Ghostmark)
+- Product names and marks shown in examples (РОСИНДАСТРИ, iNCRYPTO, Phantom VPN, Ghostmark, phantom.guide)
 
 ## What you may do
 

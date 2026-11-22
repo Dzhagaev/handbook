@@ -22,7 +22,7 @@ from fontTools.ttLib import TTFont
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT = ROOT / "src/assets/fonts/bebasneue-400-latin.woff2"
-OUT = ROOT / "public/brand/logo"
+OUT = ROOT / "public/assets/logo"
 
 # Brand values (mirrors tokens/primitive/color.tokens.json)
 SIGNATURE = [("0", "#ffffff"), ("0.22", "#d9d6ff"), ("0.6", "#6c63ff"), ("1", "#00d4ff")]

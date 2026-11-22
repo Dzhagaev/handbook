@@ -22,15 +22,15 @@ Forms on brand sites are short — usually just the contact form. Every field ha
 ## States
 
 <Preview title="Rest · hover · focus · error · disabled" layout="grid">
-  <FormField id="s-rest" label="Rest" placeholder="name@company.com" />
-  <div class="ag-field"><label class="ag-field__label" for="s-hover">Hover</label><input id="s-hover" class="ag-field__input is-hover" placeholder="name@company.com" /></div>
-  <div class="ag-field"><label class="ag-field__label" for="s-focus">Focus</label><input id="s-focus" class="ag-field__input is-focus" value="albert@" /></div>
-  <FormField id="s-error" label="Error" value="albert@" error="Enter a full email address, like name@company.com." />
+  <FormField id="s-rest" label="Rest" placeholder="Your work email" />
+  <div class="ag-field"><label class="ag-field__label" for="s-hover">Hover</label><input id="s-hover" class="ag-field__input is-hover" placeholder="Your work email" /></div>
+  <div class="ag-field"><label class="ag-field__label" for="s-focus">Focus</label><input id="s-focus" class="ag-field__input is-focus" value="name@" /></div>
+  <FormField id="s-error" label="Error" value="name@" error="Enter the full address, including the domain after the @." />
   <FormField id="s-disabled" label="Disabled" value="info@albertgreen.life" disabled />
 </Preview>
 
 <Preview title="Dark and light" split>
-  <FormField id="split-email" label="Email" value="albert@" error="Enter a full email address." />
+  <FormField id="split-email" label="Email" value="name@" error="Enter a full email address." />
 </Preview>
 
 | State | Border | Extra |
@@ -51,7 +51,7 @@ Forms on brand sites are short — usually just the contact form. Every field ha
 ## Content
 
 - Labels are nouns or short questions: “Email”, “Tell me about your project.” Not placeholders.
-- Errors say how to fix it: “Enter a full email address, like name@company.com.” Not “Invalid input.”
+- Errors say how to fix it: “Enter the full address, including the domain after the @.” Not “Invalid input.”
 - Validate on submit and on blur — not on every keystroke.
 
 ## Accessibility

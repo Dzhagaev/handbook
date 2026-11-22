@@ -1,11 +1,12 @@
 ---
+import { withBase } from '../../lib/url';
 interface Props { file: string; height?: number; label?: string }
 const { file, height = 72, label = '2 × dot' } = Astro.props;
 ---
 
 <div class="cs not-content" style={`--h:${height}px`}>
   <div class="cs-zone">
-    <img src={`/brand/logo/${file}.svg`} alt="" style={`height:${height}px`} />
+    <img src={withBase(`/assets/logo/${file}.svg`)} alt="" style={`height:${height}px`} />
     <span class="cs-x cs-x--top">{label}</span>
     <span class="cs-x cs-x--left">{label}</span>
   </div>

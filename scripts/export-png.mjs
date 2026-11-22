@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const SRC = path.join(ROOT, 'public/brand/logo');
-const OUT = path.join(ROOT, 'public/brand/png');
+const SRC = path.join(ROOT, 'public/assets/logo');
+const OUT = path.join(ROOT, 'public/assets/png');
 await fs.mkdir(OUT, { recursive: true });
 
 const jobs = [

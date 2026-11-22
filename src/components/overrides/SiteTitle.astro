@@ -1,13 +1,14 @@
 ---
-const { siteTitleHref, lang } = Astro.locals.starlightRoute;
-const label = lang === 'ru' ? 'Бренд-гайд' : 'Brand';
+import { withBase } from '../../lib/url';
+const { siteTitleHref } = Astro.locals.starlightRoute;
+const label = 'Handbook';
 ---
 
-<a href={siteTitleHref} class="ag-site-title" aria-label={`Albert Green — ${label}`}>
-  <img class="mark" src="/brand/logo/monogram-gradient-on-dark.svg" alt="" width="32" height="32" />
+<a href={siteTitleHref} class="ag-site-title" aria-label={`Albert Green ${label}`}>
+  <img class="mark" src={withBase("/assets/logo/monogram-gradient-on-dark.svg")} alt="" width="32" height="32" />
   <span class="word" aria-hidden="true">
-    <img class="dark-only" src="/brand/logo/wordmark-horizontal-gradient-on-dark.svg" alt="" width="107" height="17" />
-    <img class="light-only" src="/brand/logo/wordmark-horizontal-gradient-on-light.svg" alt="" width="107" height="17" />
+    <img class="dark-only" src={withBase("/assets/logo/wordmark-horizontal-gradient-on-dark.svg")} alt="" width="107" height="17" />
+    <img class="light-only" src={withBase("/assets/logo/wordmark-horizontal-gradient-on-light.svg")} alt="" width="107" height="17" />
   </span>
   <span class="tag" aria-hidden="true">{label}</span>
 </a>

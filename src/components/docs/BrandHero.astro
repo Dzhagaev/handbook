@@ -3,8 +3,8 @@ import Button from '../brand/Button.astro';
 import StatusPill from '../brand/StatusPill.astro';
 import NodeNetwork from '../brand/NodeNetwork.astro';
 import { langOf, pick } from '../../lib/i18n';
+import { withBase, page } from '../../lib/url';
 const lang = langOf(Astro);
-const base = lang === 'ru' ? '/ru' : '';
 ---
 
 <section class="hero not-content">
@@ -19,8 +19,8 @@ const base = lang === 'ru' ? '/ru' : '';
       )}
     </p>
     <div class="hero__cta">
-      <Button href={`${base}/brand/logo/`} icon="arrow">{pick(lang, 'Start with the logo', 'Начать с логотипа')}</Button>
-      <Button href={`${base}/system/tokens/`} variant="secondary">{pick(lang, 'Use the tokens', 'Подключить токены')}</Button>
+      <Button href={page('/brand/logo/', lang)} icon="arrow">{pick(lang, 'Start with the logo', 'Начать с логотипа')}</Button>
+      <Button href={page('/brand/system/tokens/', lang)} variant="secondary">{pick(lang, 'Use the tokens', 'Подключить токены')}</Button>
     </div>
     <div class="hero__meta">
       <StatusPill state="busy">{pick(lang, 'Draft v1.0 — pending final approval', 'Черновик v1.0 — ждёт финального утверждения')}</StatusPill>
@@ -29,7 +29,7 @@ const base = lang === 'ru' ? '/ru' : '';
   <div class="hero__art" aria-hidden="true">
     <div class="frame">
       <NodeNetwork seed={11} class="net" />
-      <img class="mono" src="/brand/logo/monogram-gradient-on-dark.svg" alt="" width="160" height="160" />
+      <img class="mono" src={withBase("/assets/logo/monogram-gradient-on-dark.svg")} alt="" width="160" height="160" />
       <span class="cap"><b>sys</b>.brand()</span>
     </div>
   </div>
