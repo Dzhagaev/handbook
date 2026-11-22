@@ -1,0 +1,303 @@
+{
+  "color": {
+    "$type": "color",
+    "bg": {
+      "canvas": {
+        "$value": "{color.ink.0}",
+        "$description": "Page background."
+      },
+      "surface": {
+        "$value": "{color.ink.25}",
+        "$description": "Sections, sidebars, terminal body."
+      },
+      "raised": {
+        "$value": "{color.ink.50}",
+        "$description": "Popovers, code blocks, inputs on surface."
+      },
+      "card": {
+        "$value": "{color.ink.0}",
+        "$description": "Card fill."
+      },
+      "card-hover": {
+        "$value": "{color.ink.25}",
+        "$description": "Card fill on hover."
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.ink.text-light}",
+        "$description": "Body copy and headings.",
+        "$extensions": {
+          "life.albertgreen": {
+            "contrast": {
+              "on": [
+                "color.bg.canvas",
+                "color.bg.surface",
+                "color.bg.raised",
+                "color.bg.card"
+              ],
+              "level": "text"
+            }
+          }
+        }
+      },
+      "secondary": {
+        "$value": "{color.ink.600}",
+        "$description": "Supporting copy, descriptions.",
+        "$extensions": {
+          "life.albertgreen": {
+            "contrast": {
+              "on": [
+                "color.bg.canvas",
+                "color.bg.surface",
+                "color.bg.raised",
+                "color.bg.card"
+              ],
+              "level": "text"
+            }
+          }
+        }
+      },
+      "tertiary": {
+        "$value": "#666975",
+        "$description": "Captions, meta. Darkened from #6b6e7b (4.45:1 on raised) to pass AA on every light background.",
+        "$extensions": {
+          "life.albertgreen": {
+            "contrast": {
+              "on": [
+                "color.bg.canvas",
+                "color.bg.surface",
+                "color.bg.raised",
+                "color.bg.card"
+              ],
+              "level": "text",
+              "note": "Captions, meta. Darkened from #6b6e7b (4.45:1 on raised) to pass AA on every light background."
+            }
+          }
+        }
+      },
+      "link": {
+        "$value": "{color.violet.700}",
+        "$description": "Inline links.",
+        "$extensions": {
+          "life.albertgreen": {
+            "contrast": {
+              "on": [
+                "color.bg.canvas",
+                "color.bg.surface",
+                "color.bg.raised",
+                "color.bg.card"
+              ],
+              "level": "text"
+            }
+          }
+        }
+      },
+      "signal": {
+        "$value": "{color.cyan.800}",
+        "$description": "Eyebrows, labels, terminal prompts.",
+        "$extensions": {
+          "life.albertgreen": {
+            "contrast": {
+              "on": [
+                "color.bg.canvas",
+                "color.bg.surface",
+                "color.bg.raised",
+                "color.bg.card"
+              ],
+              "level": "text"
+            }
+          }
+        }
+      },
+      "emphasis": {
+        "$value": "{color.rose.700}",
+        "$description": "Key phrases, the ♥. Never body copy.",
+        "$extensions": {
+          "life.albertgreen": {
+            "contrast": {
+              "on": [
+                "color.bg.canvas",
+                "color.bg.surface",
+                "color.bg.card"
+              ],
+              "level": "text"
+            }
+          }
+        }
+      },
+      "success": {
+        "$value": "{color.mint.800}",
+        "$description": "Success messages.",
+        "$extensions": {
+          "life.albertgreen": {
+            "contrast": {
+              "on": [
+                "color.bg.canvas",
+                "color.bg.surface",
+                "color.bg.raised",
+                "color.bg.card"
+              ],
+              "level": "text"
+            }
+          }
+        }
+      },
+      "danger": {
+        "$value": "{color.danger.700}",
+        "$description": "Error messages.",
+        "$extensions": {
+          "life.albertgreen": {
+            "contrast": {
+              "on": [
+                "color.bg.canvas",
+                "color.bg.surface",
+                "color.bg.raised",
+                "color.bg.card"
+              ],
+              "level": "text"
+            }
+          }
+        }
+      },
+      "on-action": {
+        "$value": "{color.ink.0}",
+        "$description": "Text on the primary action fill.",
+        "$extensions": {
+          "life.albertgreen": {
+            "contrast": {
+              "on": [
+                "color.action.primary.bg",
+                "color.action.primary.bg-hover"
+              ],
+              "level": "text"
+            }
+          }
+        }
+      },
+      "disabled": {
+        "$value": "{color.ink.300}",
+        "$description": "Disabled labels. Exempt from contrast minimums (WCAG 1.4.3)."
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.ink.200}",
+        "$description": "Decorative dividers and card outlines (non-essential)."
+      },
+      "strong": {
+        "$value": "{color.violet.200}",
+        "$description": "Hover outlines, secondary button."
+      },
+      "control": {
+        "$value": "{color.ink.500}",
+        "$description": "Boundaries of form controls — must meet 3:1.",
+        "$extensions": {
+          "life.albertgreen": {
+            "contrast": {
+              "on": [
+                "color.bg.canvas",
+                "color.bg.surface"
+              ],
+              "level": "non-text"
+            }
+          }
+        }
+      },
+      "focus": {
+        "$value": "{color.cyan.700}",
+        "$description": "Focus ring.",
+        "$extensions": {
+          "life.albertgreen": {
+            "contrast": {
+              "on": [
+                "color.bg.canvas",
+                "color.bg.surface",
+                "color.bg.raised",
+                "color.bg.card"
+              ],
+              "level": "non-text"
+            }
+          }
+        }
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "$value": "{color.violet.600}",
+          "$description": "Primary button fill."
+        },
+        "bg-hover": {
+          "$value": "{color.violet.700}",
+          "$description": "Primary hover fill (+ glow). Changed from violet.500 — white on 500 is 4.32:1."
+        },
+        "border": {
+          "$value": "{color.violet.600}",
+          "$description": "Primary button outline."
+        }
+      },
+      "secondary": {
+        "bg": {
+          "$value": "#00000000",
+          "$description": "Transparent."
+        },
+        "bg-hover": {
+          "$value": "{color.violet.50}",
+          "$description": "Secondary hover fill."
+        }
+      }
+    },
+    "status": {
+      "online": {
+        "$value": "{color.mint.800}",
+        "$description": "Status dot — available / live.",
+        "$extensions": {
+          "life.albertgreen": {
+            "contrast": {
+              "on": [
+                "color.bg.canvas",
+                "color.bg.surface"
+              ],
+              "level": "non-text"
+            }
+          }
+        }
+      }
+    },
+    "selection": {
+      "$value": "#6c63ff40",
+      "$description": "Text selection."
+    },
+    "grid": {
+      "$value": "{color.alpha.violet-045}",
+      "$description": "Blueprint grid lines."
+    }
+  },
+  "gradient": {
+    "$type": "gradient",
+    "brand": {
+      "$value": "{gradient.on-light}",
+      "$description": "Wordmark / hero gradient for this theme."
+    },
+    "highlight": {
+      "$value": "{gradient.on-light}",
+      "$description": "Highlighted words in headings, stat numbers."
+    },
+    "rule": {
+      "$value": "{gradient.bar}",
+      "$description": "Accent bars and top edges."
+    }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "glow": {
+      "$value": "{elevation.glow-sm}",
+      "$description": "Hover glow for cards and primary buttons."
+    },
+    "card": {
+      "$value": "{elevation.card-light}",
+      "$description": "Raised cards and modals."
+    }
+  }
+}

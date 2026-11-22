@@ -1,0 +1,53 @@
+{
+  "layout": {
+    "$type": "dimension",
+    "container": {
+      "$value": "1180px"
+    },
+    "container-narrow": {
+      "$value": "820px"
+    },
+    "prose": {
+      "$value": "680px",
+      "$description": "≈70ch measure."
+    },
+    "sidebar": {
+      "$value": "200px"
+    },
+    "gutter": {
+      "$value": "1.5rem",
+      "$description": "24 px desktop."
+    },
+    "gutter-mobile": {
+      "$value": "1rem",
+      "$description": "16 px — the mobile side gutter."
+    },
+    "section-y": {
+      "$value": "clamp(4rem, 9vw, 7.5rem)",
+      "$description": "Section padding-block: 64–80 mobile, 96–120 desktop."
+    },
+    "grid-columns": {
+      "$type": "number",
+      "$value": 12
+    },
+    "blueprint-cell": {
+      "$value": "64px",
+      "$description": "Background blueprint grid cell."
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "xs": {
+      "$value": "380px"
+    },
+    "sm": {
+      "$value": "760px"
+    },
+    "md": {
+      "$value": "1100px"
+    },
+    "lg": {
+      "$value": "1280px"
+    }
+  }
+}

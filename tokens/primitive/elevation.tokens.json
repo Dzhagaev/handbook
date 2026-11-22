@@ -1,0 +1,52 @@
+{
+  "elevation": {
+    "$type": "shadow",
+    "glow-sm": {
+      "$value": {
+        "color": "#6c63ff2e",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "24px",
+        "spread": "0px"
+      },
+      "$description": "Small violet glow (α .18)."
+    },
+    "glow-md": {
+      "$value": {
+        "color": "#6c63ff40",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "60px",
+        "spread": "0px"
+      },
+      "$description": "Signature glow (α .25)."
+    },
+    "card": {
+      "$value": {
+        "color": "{color.alpha.black-500}",
+        "offsetX": "0px",
+        "offsetY": "20px",
+        "blur": "60px",
+        "spread": "-20px"
+      }
+    },
+    "card-light": {
+      "$value": {
+        "color": "{color.alpha.ink-180}",
+        "offsetX": "0px",
+        "offsetY": "12px",
+        "blur": "32px",
+        "spread": "-12px"
+      }
+    },
+    "none": {
+      "$value": {
+        "color": "#00000000",
+        "offsetX": "0px",
+        "offsetY": "0px",
+        "blur": "0px",
+        "spread": "0px"
+      }
+    }
+  }
+}

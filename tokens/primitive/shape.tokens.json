@@ -1,0 +1,46 @@
+{
+  "radius": {
+    "$type": "dimension",
+    "none": {
+      "$value": "0"
+    },
+    "xs": {
+      "$value": "2px"
+    },
+    "sm": {
+      "$value": "4px"
+    },
+    "md": {
+      "$value": "8px",
+      "$description": "Buttons, inputs, terminal."
+    },
+    "lg": {
+      "$value": "12px",
+      "$description": "Cards."
+    },
+    "xl": {
+      "$value": "16px",
+      "$description": "Modals, large panels."
+    },
+    "pill": {
+      "$value": "999px",
+      "$description": "Chips, status pill, segmented controls."
+    },
+    "round": {
+      "$value": "50%"
+    },
+    "plate": {
+      "$value": "22%",
+      "$description": "Monogram plate — 14/64 of the side."
+    }
+  },
+  "border-width": {
+    "$type": "dimension",
+    "hairline": {
+      "$value": "1px"
+    },
+    "focus": {
+      "$value": "2px"
+    }
+  }
+}

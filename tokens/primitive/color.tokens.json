@@ -1,0 +1,344 @@
+{
+  "color": {
+    "ink": {
+      "0": {
+        "$value": "#ffffff"
+      },
+      "25": {
+        "$value": "#f7f8fc"
+      },
+      "50": {
+        "$value": "#eef0f7"
+      },
+      "100": {
+        "$value": "#e8eaf6"
+      },
+      "200": {
+        "$value": "#c9ccdd"
+      },
+      "300": {
+        "$value": "#a3a5b3"
+      },
+      "400": {
+        "$value": "#878992"
+      },
+      "500": {
+        "$value": "#7e808a"
+      },
+      "600": {
+        "$value": "#4a4d5c"
+      },
+      "700": {
+        "$value": "#262b3d"
+      },
+      "800": {
+        "$value": "#121a2e"
+      },
+      "850": {
+        "$value": "#0b1222"
+      },
+      "875": {
+        "$value": "#070c1c",
+        "$description": "Logo plate / OG background."
+      },
+      "900": {
+        "$value": "#060c18"
+      },
+      "950": {
+        "$value": "#020409",
+        "$description": "Brand canvas (“deep space”)."
+      },
+      "$type": "color",
+      "$description": "Ink — neutral scale from paper white to deep space. 950 is the brand canvas.",
+      "text-light": {
+        "$value": "#0b1020",
+        "$description": "Primary text and monochrome logo on light backgrounds."
+      }
+    },
+    "violet": {
+      "50": {
+        "$value": "#f0efff"
+      },
+      "100": {
+        "$value": "#e3e1ff"
+      },
+      "200": {
+        "$value": "#c9c5ff"
+      },
+      "300": {
+        "$value": "#a7a0ff"
+      },
+      "400": {
+        "$value": "#8a82ff"
+      },
+      "500": {
+        "$value": "#6c63ff",
+        "$description": "Signature Electric Indigo."
+      },
+      "600": {
+        "$value": "#5a50f0"
+      },
+      "700": {
+        "$value": "#4a40d6"
+      },
+      "800": {
+        "$value": "#3a32ad"
+      },
+      "900": {
+        "$value": "#2b2680"
+      },
+      "950": {
+        "$value": "#1a1750"
+      },
+      "$type": "color",
+      "$description": "Electric Indigo — primary brand colour. 500 is the signature hue."
+    },
+    "cyan": {
+      "50": {
+        "$value": "#e6fbff"
+      },
+      "100": {
+        "$value": "#c7f5ff"
+      },
+      "200": {
+        "$value": "#94ecff"
+      },
+      "300": {
+        "$value": "#5ce2ff"
+      },
+      "400": {
+        "$value": "#2ad9ff"
+      },
+      "500": {
+        "$value": "#00d4ff",
+        "$description": "Signature Signal Cyan. The full stop in the wordmark."
+      },
+      "600": {
+        "$value": "#00aed6"
+      },
+      "700": {
+        "$value": "#0088a8"
+      },
+      "800": {
+        "$value": "#00677f"
+      },
+      "900": {
+        "$value": "#004a5c"
+      },
+      "950": {
+        "$value": "#002c38"
+      },
+      "$type": "color",
+      "$description": "Signal Cyan — secondary brand colour: signals, labels, focus, the dot."
+    },
+    "rose": {
+      "50": {
+        "$value": "#fff0f5"
+      },
+      "100": {
+        "$value": "#ffdde9"
+      },
+      "200": {
+        "$value": "#ffbdd3"
+      },
+      "300": {
+        "$value": "#ff95b9"
+      },
+      "400": {
+        "$value": "#ff7fa9"
+      },
+      "500": {
+        "$value": "#ff6b9d"
+      },
+      "600": {
+        "$value": "#f04a83"
+      },
+      "700": {
+        "$value": "#cc2f66"
+      },
+      "800": {
+        "$value": "#a3224f"
+      },
+      "900": {
+        "$value": "#7a1a3b"
+      },
+      "950": {
+        "$value": "#4d1025"
+      },
+      "$type": "color",
+      "$description": "Accent Rose — emphasis only (key phrases, the ♥). Never a surface colour."
+    },
+    "mint": {
+      "50": {
+        "$value": "#eafff7"
+      },
+      "100": {
+        "$value": "#c9ffeb"
+      },
+      "200": {
+        "$value": "#9cffd9"
+      },
+      "300": {
+        "$value": "#6dffc8"
+      },
+      "400": {
+        "$value": "#4dffbd"
+      },
+      "500": {
+        "$value": "#2dffb3"
+      },
+      "600": {
+        "$value": "#14d995"
+      },
+      "700": {
+        "$value": "#0aa874"
+      },
+      "800": {
+        "$value": "#087d57"
+      },
+      "900": {
+        "$value": "#06573d"
+      },
+      "950": {
+        "$value": "#033324"
+      },
+      "$type": "color",
+      "$description": "Status Mint — status and success only."
+    },
+    "danger": {
+      "400": {
+        "$value": "#ff6b6b",
+        "$description": "On dark surfaces."
+      },
+      "700": {
+        "$value": "#c62828",
+        "$description": "On light surfaces."
+      },
+      "$type": "color",
+      "$description": "Danger — form errors and destructive states."
+    },
+    "alpha": {
+      "$type": "color",
+      "$description": "Translucent tints. Hex-8 notation (#RRGGBBAA).",
+      "violet-045": {
+        "$value": "#6c63ff0b",
+        "$description": "Blueprint grid lines (α .045)."
+      },
+      "violet-100": {
+        "$value": "#6c63ff1a",
+        "$description": "Hairline dividers (α .10)."
+      },
+      "violet-200": {
+        "$value": "#6c63ff33",
+        "$description": "Subtle border (α .20)."
+      },
+      "violet-420": {
+        "$value": "#6c63ff6b",
+        "$description": "Strong border (α .42)."
+      },
+      "violet-700": {
+        "$value": "#6c63ffb3",
+        "$description": "Logo plate stroke (α .70)."
+      },
+      "white-035": {
+        "$value": "#ffffff09",
+        "$description": "Card fill on dark (α .035)."
+      },
+      "white-060": {
+        "$value": "#ffffff0f",
+        "$description": "Card hover fill on dark (α .06)."
+      },
+      "black-500": {
+        "$value": "#00000080",
+        "$description": "Card drop shadow (α .50)."
+      },
+      "ink-180": {
+        "$value": "#0b10202e",
+        "$description": "Card drop shadow on light (α .18)."
+      }
+    }
+  },
+  "gradient": {
+    "$type": "gradient",
+    "signature": {
+      "$description": "Signature gradient — the wordmark and hero name. Dark backgrounds only.",
+      "$value": [
+        {
+          "color": "{color.ink.0}",
+          "position": 0
+        },
+        {
+          "color": "#d9d6ff",
+          "position": 0.22
+        },
+        {
+          "color": "{color.violet.500}",
+          "position": 0.6
+        },
+        {
+          "color": "{color.cyan.500}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "life.albertgreen": {
+          "angle": "120deg"
+        }
+      }
+    },
+    "on-light": {
+      "$description": "Wordmark gradient for light backgrounds (the white end of the signature gradient disappears on paper).",
+      "$value": [
+        {
+          "color": "{color.violet.600}",
+          "position": 0
+        },
+        {
+          "color": "{color.cyan.700}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "life.albertgreen": {
+          "angle": "120deg"
+        }
+      }
+    },
+    "bar": {
+      "$description": "Accent bar — e-mail banner underline, progress, card top edge.",
+      "$value": [
+        {
+          "color": "{color.violet.500}",
+          "position": 0
+        },
+        {
+          "color": "{color.cyan.500}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "life.albertgreen": {
+          "angle": "90deg"
+        }
+      }
+    },
+    "accent": {
+      "$description": "Short diagonal accent — highlighted words in headings, stat numbers.",
+      "$value": [
+        {
+          "color": "{color.violet.500}",
+          "position": 0
+        },
+        {
+          "color": "{color.cyan.500}",
+          "position": 1
+        }
+      ],
+      "$extensions": {
+        "life.albertgreen": {
+          "angle": "135deg"
+        }
+      }
+    }
+  }
+}

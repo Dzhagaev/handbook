@@ -1,0 +1,31 @@
+{
+  "name": "albertgreen-brand",
+  "version": "1.0.0-draft",
+  "private": true,
+  "type": "module",
+  "description": "Albert Green brand guidelines and design system.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "tokens": "node scripts/build-tokens.mjs",
+    "contrast": "node scripts/check-contrast.mjs",
+    "logos": "python3 scripts/build-logos.py && node scripts/export-png.mjs",
+    "dev": "npm run tokens && npm run contrast && astro dev",
+    "build": "npm run tokens && npm run contrast && astro build",
+    "preview": "astro preview --port 4321",
+    "astro": "astro",
+    "check": "npm run tokens && npm run contrast && astro check && astro build"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "^0.37.7",
+    "astro": "^5.18.2",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "style-dictionary": "^5.8.0",
+    "typescript": "^5.9.3"
+  }
+}

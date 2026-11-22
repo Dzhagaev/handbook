@@ -1,0 +1,160 @@
+{
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "display": {
+        "$value": [
+          "Bebas Neue",
+          "Oswald",
+          "Arial Narrow",
+          "sans-serif"
+        ],
+        "$description": "Display — Bebas Neue (Latin only). Cyrillic falls back to Oswald 500/600 via unicode-range."
+      },
+      "body": {
+        "$value": [
+          "Outfit",
+          "Manrope",
+          "system-ui",
+          "-apple-system",
+          "Segoe UI",
+          "sans-serif"
+        ],
+        "$description": "Body — Outfit (Latin) with Manrope covering Cyrillic."
+      },
+      "mono": {
+        "$value": [
+          "JetBrains Mono",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "monospace"
+        ],
+        "$description": "Mono — JetBrains Mono, Latin + Cyrillic. Labels, buttons, code, terminal UI."
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "light": {
+        "$value": 300
+      },
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 500
+      },
+      "semibold": {
+        "$value": 600
+      },
+      "bold": {
+        "$value": 700
+      }
+    },
+    "size": {
+      "$type": "dimension",
+      "$description": "Fluid sizes use clamp(); stored as CSS strings (see README → DTCG notes).",
+      "display-xl": {
+        "$value": "clamp(4.4rem, 10.5vw, 10.5rem)",
+        "$description": "Hero name."
+      },
+      "display-lg": {
+        "$value": "clamp(2.8rem, 6vw, 5.4rem)",
+        "$description": "Closing / contact headline."
+      },
+      "heading-1": {
+        "$value": "clamp(2.6rem, 4.6vw, 4.2rem)",
+        "$description": "Section heading (uppercase)."
+      },
+      "heading-2": {
+        "$value": "clamp(2rem, 3vw, 2.6rem)"
+      },
+      "heading-3": {
+        "$value": "1.6rem"
+      },
+      "body-lg": {
+        "$value": "clamp(1.05rem, 1.35vw, 1.25rem)",
+        "$description": "Lead paragraph."
+      },
+      "body-md": {
+        "$value": "1rem"
+      },
+      "body-sm": {
+        "$value": "0.9rem",
+        "$description": "Smallest size for running text."
+      },
+      "label": {
+        "$value": "0.78rem",
+        "$description": "Eyebrow — mono caps."
+      },
+      "label-sm": {
+        "$value": "0.72rem",
+        "$description": "Buttons, card headings — mono caps."
+      },
+      "caption": {
+        "$value": "0.68rem",
+        "$description": "Mono captions. Absolute minimum; mono only."
+      }
+    },
+    "line-height": {
+      "$type": "number",
+      "display-xl": {
+        "$value": 0.86
+      },
+      "display-lg": {
+        "$value": 0.95
+      },
+      "heading-1": {
+        "$value": 0.98
+      },
+      "heading-2": {
+        "$value": 1.05
+      },
+      "heading-3": {
+        "$value": 1.15
+      },
+      "body-lg": {
+        "$value": 1.65
+      },
+      "body-md": {
+        "$value": 1.65
+      },
+      "body-sm": {
+        "$value": 1.6
+      },
+      "label": {
+        "$value": 1.4
+      },
+      "caption": {
+        "$value": 1.5
+      }
+    },
+    "tracking": {
+      "$type": "dimension",
+      "display-xl": {
+        "$value": "0.005em"
+      },
+      "heading": {
+        "$value": "0.03em"
+      },
+      "heading-ru": {
+        "$value": "0.01em",
+        "$description": "Oswald (Cyrillic) is wider — tighten."
+      },
+      "label": {
+        "$value": "0.32em",
+        "$description": "Eyebrow."
+      },
+      "label-sm": {
+        "$value": "0.14em",
+        "$description": "Buttons, chips, card headings."
+      },
+      "caption": {
+        "$value": "0.04em"
+      },
+      "normal": {
+        "$value": "0em"
+      }
+    }
+  }
+}
