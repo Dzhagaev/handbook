@@ -1,0 +1,34 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+interface Props {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'md' | 'sm';
+  href?: string;
+  icon?: IconName;
+  disabled?: boolean;
+  block?: boolean;
+  type?: 'button' | 'submit';
+  class?: string;
+}
+const { variant = 'primary', size = 'md', href, icon, disabled = false, block = false, type = 'button', class: extra } = Astro.props;
+const cls = ['ag-btn', `ag-btn--${variant}`, size === 'sm' && 'ag-btn--sm', block && 'ag-btn--block', extra];
+---
+
+{
+  href && !disabled ? (
+    <a class:list={cls} href={href}>
+      <span><slot /></span>
+      {icon && <Icon name={icon} />}
+    </a>
+  ) : href ? (
+    <a class:list={cls} role="link" aria-disabled="true">
+      <span><slot /></span>
+      {icon && <Icon name={icon} />}
+    </a>
+  ) : (
+    <button class:list={cls} type={type} disabled={disabled}>
+      <span><slot /></span>
+      {icon && <Icon name={icon} />}
+    </button>
+  )
+}

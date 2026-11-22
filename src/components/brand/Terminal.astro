@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  title?: string;
+  caret?: boolean;
+  /** Lines of output. A line starting with "$ " gets the prompt; inline markup is allowed. */
+  lines?: string[];
+}
+const { title = '~/albertgreen.life', caret = false, lines } = Astro.props;
+const body = (lines ?? [])
+  .map((l) => (l.startsWith('$ ') ? `<span class="ag-terminal__prompt">~ $</span> ${l.slice(2)}` : l))
+  .join('\n');
+---
+
+<figure class="ag-terminal" style="margin:0">
+  <figcaption class="ag-terminal__bar"><Icon name="term" /><span>{title}</span></figcaption>
+  <pre class="ag-terminal__body">{lines ? <Fragment set:html={body} /> : <slot />}{caret && <span class="ag-terminal__caret" aria-hidden="true" />}</pre>
+</figure>

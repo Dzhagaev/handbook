@@ -1,0 +1,28 @@
+---
+import { langOf, pick } from '../../lib/i18n';
+const lang = langOf(Astro);
+const items = [
+  { v: 'ag-elevation-glow-sm', n: 'elevation.glow-sm', d: pick(lang, 'Focus-adjacent emphasis, small chips', 'Мелкие акценты') },
+  { v: 'ag-elevation-glow-md', n: 'elevation.glow-md', d: pick(lang, 'Signature glow — card and button hover', 'Фирменное свечение — hover карточек и кнопок') },
+  { v: 'ag-elevation-card', n: 'elevation.card', d: pick(lang, 'Raised panels, modals (dark)', 'Приподнятые панели, модалки (тёмная)') },
+  { v: 'ag-shadow-glow', n: 'shadow.glow', d: pick(lang, 'Semantic: themed hover glow', 'Семантический: свечение по теме') },
+  { v: 'ag-shadow-card', n: 'shadow.card', d: pick(lang, 'Semantic: themed card shadow', 'Семантический: тень по теме') },
+];
+---
+
+<div class="doc-grid not-content" style="--min:13rem">
+  {items.map((i) => (
+    <div class="s-tile">
+      <div class="s-box" style={`box-shadow:var(--${i.v})`} />
+      <code>{i.n}</code>
+      <span>{i.d}</span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .s-tile { display: flex; flex-direction: column; gap: 0.35rem; padding: 2rem 1.25rem 1.25rem; border: 1px solid var(--ag-color-border-subtle); border-radius: var(--ag-radius-lg); background: var(--ag-color-bg-canvas); font-size: 0.82rem; }
+  .s-box { height: 5rem; margin-bottom: 1.25rem; border-radius: var(--ag-radius-lg); border: 1px solid var(--ag-color-border-strong); background: var(--ag-color-bg-raised); }
+  code { font-family: var(--ag-font-family-mono); font-size: 0.72rem; color: var(--ag-color-text-signal); }
+  span { color: var(--ag-color-text-secondary); }
+</style>

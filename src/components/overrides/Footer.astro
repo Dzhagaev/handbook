@@ -1,0 +1,14 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+import BrandFooter from '../brand/Footer.astro';
+const lang = Astro.locals.starlightRoute.lang;
+---
+
+<Default />
+<div class="site-attribution">
+  <BrandFooter lang={lang === 'ru' ? 'ru' : 'en'} />
+</div>
+
+<style>
+  .site-attribution { margin-top: 2.5rem; }
+</style>

@@ -1,0 +1,130 @@
+---
+title: Color
+description: Deep-space neutrals, Electric Indigo, Signal Cyan, Accent Rose, and Status Mint — palettes, semantic roles, contrast, and rules.
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import Palette from '~/components/docs/Palette.astro';
+import SemanticColors from '~/components/docs/SemanticColors.astro';
+import ContrastTable from '~/components/docs/ContrastTable.astro';
+import DoDont from '~/components/docs/DoDont.astro';
+import DoDontGrid from '~/components/docs/DoDontGrid.astro';
+import Preview from '~/components/docs/Preview.astro';
+
+The palette is a night sky over a server room: a near-black canvas, one confident primary (**Electric Indigo**), one sharp signal (**Signal Cyan**), and two small accents that only appear when they mean something — **Accent Rose** for emphasis and **Status Mint** for “live.”
+
+<Aside type="tip" title="Decided 2026-11-22">
+The palette stays **Electric Indigo `#6c63ff` + Signal Cyan `#00d4ff`**. Green does not become a lead brand color despite the surname — Status Mint remains a status-only color.
+</Aside>
+
+## Proportions
+
+On a typical dark page: **~80 %** ink (canvas, surfaces, text), **~12 %** Electric Indigo (borders, primary action, glow), **~6 %** Signal Cyan (eyebrows, focus, the dot), **≤ 2 %** rose and mint combined.
+
+<div class="not-content" style="display:flex;height:2.75rem;border-radius:var(--ag-radius-md);overflow:hidden;border:1px solid var(--ag-color-border-subtle);margin-block:1.5rem" role="img" aria-label="Proportion bar: 80% ink, 12% indigo, 6% cyan, 1% rose, 1% mint">
+  <span style="flex:80;background:var(--ag-color-ink-950)"></span>
+  <span style="flex:12;background:var(--ag-color-violet-500)"></span>
+  <span style="flex:6;background:var(--ag-color-cyan-500)"></span>
+  <span style="flex:1;background:var(--ag-color-rose-500)"></span>
+  <span style="flex:1;background:var(--ag-color-mint-500)"></span>
+</div>
+
+## Signature gradient
+
+<div class="not-content" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin-block:1.5rem">
+  <div style="height:6rem;border-radius:var(--ag-radius-lg);background:var(--ag-gradient-signature)"></div>
+  <div style="height:6rem;border-radius:var(--ag-radius-lg);background:var(--ag-gradient-on-light)"></div>
+  <div style="height:6rem;border-radius:var(--ag-radius-lg);background:var(--ag-gradient-bar)"></div>
+</div>
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `gradient.signature` | 120°, `#ffffff 0%` → `#d9d6ff 22%` → `#6c63ff 60%` → `#00d4ff 100%` | Wordmark and hero name, dark only |
+| `gradient.on-light` | 120°, `violet.600` → `cyan.700` | Wordmark and highlights on light backgrounds |
+| `gradient.bar` | 90°, `violet.500` → `cyan.500` | Accent rule under the e-mail banner, card top edge, progress |
+
+Gradients are for **type and thin rules**. Never fill a button, a card, or a page background with them.
+
+## Primitive palettes
+
+Raw values. Product UI never references these directly — it uses the semantic roles below. Each swatch shows its hex and its best contrast against white or the canvas.
+
+<Palette scale="ink" title="Ink" description="Neutrals from paper to deep space. 950 is the canvas." keyStep="950" />
+<Palette scale="violet" title="Electric Indigo" description="Primary. Borders, primary action, glow, links." />
+<Palette scale="cyan" title="Signal Cyan" description="Secondary. Eyebrows, signals, focus, the dot." />
+<Palette scale="rose" title="Accent Rose" description="Emphasis only: key phrases, the ♥." />
+<Palette scale="mint" title="Status Mint" description="Status and success only." />
+<Palette scale="danger" title="Danger" description="Form errors. 400 on dark, 700 on light." keyStep="400" />
+
+## Semantic roles
+
+What you actually use. Each role resolves to a different primitive in dark and light, so components follow the theme automatically. Left half: dark theme; right half: light theme.
+
+### Backgrounds
+
+<SemanticColors prefix="color.bg" />
+
+### Text
+
+<SemanticColors prefix="color.text" />
+
+### Borders, actions, status
+
+<SemanticColors prefix="color.border, color.action, color.status" />
+
+## Contrast
+
+Every text and UI pair is checked against WCAG 2.2 AA by `npm run contrast` on each build. Text needs **4.5:1**, non-text UI (control borders, focus rings, status dots) needs **3:1**. Translucent colors are composited over the canvas first.
+
+<Tabs>
+  <TabItem label="Dark">
+    <ContrastTable theme="dark" />
+  </TabItem>
+  <TabItem label="Light">
+    <ContrastTable theme="light" />
+  </TabItem>
+</Tabs>
+
+<Aside type="note" title="Changes from the live site">
+- **Dim text** (`rgba(232,234,246,.38)`, 3.0:1) is retired. Its replacement, `text.tertiary` = `ink.500` `#7e808a`, reaches 4.75:1 even on `bg.raised`.
+- **White on `#6c63ff`** is 4.32:1 and fails. Primary buttons now fill with `violet.600` `#5a50f0` (5.47:1); hover darkens to `violet.700` `#4a40d6` (7.01:1) and adds the glow — instead of lightening to `violet.500`.
+- **Light `text.tertiary`** moved from `#6b6e7b` (4.45:1 on `bg.raised`) to `#666975` (≥ 4.8:1 everywhere).
+- **Form control borders** get a dedicated `border.control` (`violet.600` dark, `ink.500` light) — the decorative 20 % indigo border is 1.6:1 and can’t outline an input on its own.
+- **Light `status.online`** uses `mint.800`; `mint.700` dropped to 2.9:1 on `bg.surface`.
+</Aside>
+
+## Do and don’t
+
+<DoDontGrid>
+  <DoDont kind="do" title="Use cyan for small signals: eyebrows, the dot, focus." bg="dark">
+    <p class="ag-eyebrow" style="margin:0">Selected work</p>
+  </DoDont>
+  <DoDont kind="dont" title="Set paragraphs in cyan or indigo — color is for signals, not reading." bg="dark">
+    <p style="margin:0;color:var(--ag-color-cyan-500);font-size:.9rem;line-height:1.6">I design and build complex systems — high-traffic platforms, fintech and crypto infrastructure, privacy networks.</p>
+  </DoDont>
+  <DoDont kind="do" title="Highlight one phrase per block with rose." bg="dark">
+    <p style="margin:0;color:var(--ag-color-ink-400);font-size:.95rem;line-height:1.6">From the database schema <em style="font-style:normal;font-weight:600;color:var(--ag-color-rose-500)">to the edge</em>.</p>
+  </DoDont>
+  <DoDont kind="dont" title="Use mint for anything but status — it reads as “online.”" bg="dark">
+    <span class="ag-btn" style="--_bg:var(--ag-color-mint-500);--_fg:var(--ag-color-ink-950);--_bd:var(--ag-color-mint-500)">Get in touch</span>
+  </DoDont>
+  <DoDont kind="dont" title="Fill large areas with gradients." bg="dark">
+    <div style="width:100%;height:5rem;border-radius:12px;background:var(--ag-gradient-signature)"></div>
+  </DoDont>
+  <DoDont kind="do" title="Keep surfaces quiet and let one accent carry the hierarchy." bg="dark">
+    <span class="ag-btn ag-btn--primary">View work</span>
+  </DoDont>
+</DoDontGrid>
+
+## In code
+
+```css
+.callout {
+  background: var(--ag-color-bg-surface);
+  border: 1px solid var(--ag-color-border-subtle);
+  color: var(--ag-color-text-primary);
+}
+.callout strong { color: var(--ag-color-text-emphasis); }
+```
+
+Reach for semantic tokens (`--ag-color-text-*`, `--ag-color-bg-*`) first. Use primitives only for illustrations and data visualization, never for UI states.

@@ -1,0 +1,46 @@
+---
+title: Radius & elevation
+description: A named radius scale, the 22 % monogram plate, and the glow-based elevation system.
+---
+
+import RadiusScale from '~/components/docs/RadiusScale.astro';
+import ShadowScale from '~/components/docs/ShadowScale.astro';
+import Preview from '~/components/docs/Preview.astro';
+import Card from '~/components/brand/Card.astro';
+
+## Radius
+
+Ten ad-hoc radii (2–14 px, 100 px, 50 %) are now eight named steps plus the logo plate.
+
+<RadiusScale />
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `radius.xs` | 2 px | Focus outlines on inline links, tiny markers |
+| `radius.sm` | 4 px | Inline code, portrait frame, small tiles |
+| `radius.md` | 8 px | Buttons, inputs, terminal blocks, swatches |
+| `radius.lg` | 12 px | Cards, project cards, stats, previews |
+| `radius.xl` | 16 px | Modals and large panels |
+| `radius.pill` | 999 px | Chips, status pill, language switch |
+| `radius.round` | 50 % | Avatars, status dots |
+| `radius.plate` | 22 % | The `AG.` monogram plate (14 / 64) |
+
+Nested corners: inner radius = outer radius − padding. A card (`lg`, 12 px) with 8 px padding holds a 4 px (`sm`) image.
+
+## Elevation
+
+On a near-black canvas, drop shadows barely read. The brand lifts things with **light**, not shadow: a soft Electric Indigo glow, a stronger border, and a 4–6 px upward shift on hover. Real shadows are reserved for floating layers (modals, popovers) and the light theme.
+
+<ShadowScale />
+
+| Level | Dark theme | Light theme |
+| --- | --- | --- |
+| 0 — flat | `bg.canvas`, no border | `bg.canvas` |
+| 1 — card | `bg.card` + `border.subtle` | `bg.card` + `border.subtle` |
+| 2 — hover | `border.strong` + `shadow.glow` (glow.md) + lift | `border.strong` + `shadow.glow` (glow.sm) + lift |
+| 3 — floating | `bg.raised` + `shadow.card` | `bg.canvas` + `shadow.card` (card-light) |
+
+<Preview title="Level 1 → level 2 (hover the cards)" layout="grid">
+  <Card title="Level 1 — resting" icon="layers">bg.card + border.subtle. The default for content blocks.</Card>
+  <Card title="Level 2 — hover me" icon="zap" interactive>Border strengthens, the glow appears, the card lifts 4 px.</Card>
+</Preview>

@@ -1,0 +1,74 @@
+---
+title: Spacing & layout
+description: The 4 px spacing scale, containers, breakpoints, the 12-column grid, and section rhythm.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import ScaleBars from '~/components/docs/ScaleBars.astro';
+import Preview from '~/components/docs/Preview.astro';
+
+## Spacing scale
+
+A 4 px base grid. Token names are the pixel value at a 16 px root (`space.24` = 1.5 rem = 24 px), so you can read a value straight from a design file.
+
+<ScaleBars prefix="space" max={120} />
+
+| Range | Use |
+| --- | --- |
+| `2`–`8` | Icon gaps, chip padding, tight inline groups |
+| `12`–`24` | Component padding, gaps inside cards, form rows |
+| `32`–`48` | Between blocks inside a section, card grids |
+| `64`–`120` | Section padding — 96–120 on desktop, 64–80 on mobile |
+
+## Layout
+
+<ScaleBars prefix="layout" max={1280} />
+
+- **Container** `1180px` — the main content width on albertgreen.life. **Narrow** `820px` for contact and centered sections. **Prose** `680px` (≈ 70 characters) for long text.
+- **Sidebar** `200px` on desktop; it becomes a drawer below the `md` breakpoint.
+- **Grid** 12 columns. Gutter `24px` on desktop, `16px` on mobile.
+- **Side gutter on phones is 16 px.** Nothing may cause horizontal scrolling at 360 px.
+- **Section rhythm** — `layout.section-y` is `clamp(4rem, 9vw, 7.5rem)`: 64 px on phones, 120 px on wide screens.
+
+## Breakpoints
+
+<ScaleBars prefix="breakpoint" max={1280} />
+
+| Name | Min width | What changes |
+| --- | --- | --- |
+| `xs` | 380 px | Stats go from one column to two |
+| `sm` | 760 px | Two-column card grids, inline form rows, status pill appears |
+| `md` | 1100 px | Fixed sidebar, two-column hero, side navigation dots |
+| `lg` | 1280 px | Wider gaps in about and stack sections |
+
+Design mobile-first: start at 360 px and add layout at `sm` and `md`. Use container queries for components that live in different column widths.
+
+<Preview title="12-column grid on the container" layout="column">
+  <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:var(--ag-layout-gutter-mobile);width:100%">
+    <span style="grid-column:span 12;height:2rem;border-radius:4px;background:var(--ag-color-alpha-violet-200);border:1px solid var(--ag-color-border-strong)"></span>
+    <span style="grid-column:span 6;height:2rem;border-radius:4px;background:var(--ag-color-alpha-violet-200);border:1px solid var(--ag-color-border-strong)"></span>
+    <span style="grid-column:span 6;height:2rem;border-radius:4px;background:var(--ag-color-alpha-violet-200);border:1px solid var(--ag-color-border-strong)"></span>
+    <span style="grid-column:span 4;height:2rem;border-radius:4px;background:var(--ag-color-alpha-violet-200);border:1px solid var(--ag-color-border-strong)"></span>
+    <span style="grid-column:span 4;height:2rem;border-radius:4px;background:var(--ag-color-alpha-violet-200);border:1px solid var(--ag-color-border-strong)"></span>
+    <span style="grid-column:span 4;height:2rem;border-radius:4px;background:var(--ag-color-alpha-violet-200);border:1px solid var(--ag-color-border-strong)"></span>
+    <span style="grid-column:span 7;height:2rem;border-radius:4px;background:var(--ag-color-alpha-violet-420)"></span>
+    <span style="grid-column:span 5;height:2rem;border-radius:4px;background:var(--ag-color-alpha-violet-420)"></span>
+  </div>
+</Preview>
+
+```css
+.section {
+  padding: var(--ag-layout-section-y) var(--ag-layout-gutter-mobile);
+}
+.section__inner {
+  max-width: var(--ag-layout-container);
+  margin-inline: auto;
+}
+@media (min-width: 760px) {
+  .section { padding-inline: var(--ag-space-40); }
+}
+```
+
+<Aside type="note">
+CSS custom properties can’t be used inside media query conditions. Use the breakpoint values from `dist/tokens.js` or the Tailwind `screens` in the preset, and keep them in sync through the tokens.
+</Aside>

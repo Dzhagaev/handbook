@@ -1,0 +1,68 @@
+---
+title: Надзаголовок и заголовок секции
+description: Циановый моно-надзаголовок с линией и пара «надзаголовок + display-заголовок», которой открывается каждая секция.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import Eyebrow from '~/components/brand/Eyebrow.astro';
+import SectionHeading from '~/components/brand/SectionHeading.astro';
+
+Каждая секция на albertgreen.life открывается одинаково: короткий **надзаголовок** циановым моно-капсом с тонкой линией, затем крупный **display-заголовок**, часто с одним словом в акцентном градиенте. Работает как путь к файлу, за которым идёт название.
+
+<Preview title="Заголовок секции" split>
+  <div lang="ru"><SectionHeading eyebrow="Избранные проекты">Продукты <span class="ag-hl">в продакшене</span></SectionHeading></div>
+</Preview>
+
+## Надзаголовок
+
+<Preview title="Надзаголовок — с линией и по центру">
+  <Eyebrow>Обо мне</Eyebrow>
+  <Eyebrow center>Давайте строить</Eyebrow>
+  <Eyebrow>Архитектор систем · Full-stack инженер</Eyebrow>
+</Preview>
+
+- **Шрифт:** JetBrains Mono 700, `label.mono` (0,78 rem), трекинг `.32em`, прописные, `text.signal`. На узких экранах — `caption` и `.22em`.
+- **Линия:** 1 px, `eyebrow.rule-width` (32 px; диапазон 24–48), текущий цвет с прозрачностью 60 %. У центрированных — линии с двух сторон.
+- **Текст:** два-четыре слова. Метка, а не предложение. Без точки в конце.
+
+## Заголовок секции
+
+- **Заголовок:** display-семейство, `heading.1` (fluid 2,6–4,2 rem), интерлиньяж .98, трекинг `.03em` (`.01em` для кириллицы), прописные, `text.primary`.
+- **Выделение:** одно-два слова в `.ag-hl` получают `gradient.highlight`. Одно выделение на заголовок.
+- **Лид** (необязательно): `body.lg`, начертание 300, `text.secondary`, ширина до 36 rem.
+
+<Preview title="С лидом, по центру" layout="center">
+  <div lang="ru"><SectionHeading eyebrow="Давайте строить" center lead="Аудит архитектуры, новый продукт с нуля или спасение проекта — напишите, обсудим.">Есть <span class="ag-hl">сложная</span> задача?</SectionHeading></div>
+</Preview>
+
+<Preview title="English — Bebas Neue для латиницы">
+  <div lang="en"><SectionHeading eyebrow="Selected work">Products <span class="ag-hl">in production</span></SectionHeading></div>
+</Preview>
+
+## Доступность
+
+- Надзаголовок — `<p>`, а не заголовок: он не создаёт уровень в структуре. Семантику несёт сам заголовок (`h2` для секций, `h3` внутри них).
+- Оберните надзаголовок и заголовок в `<header>`, чтобы они читались как одно целое.
+- Прописные задаются CSS (`text-transform`), поэтому скринридер получает обычный регистр. Пишите исходный текст как предложение.
+- У градиентного текста есть сплошной цвет-фоллбэк: `.ag-hl` делает `color: transparent` только вместе с `background-clip: text`.
+
+## Код
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+<SectionHeading eyebrow="Избранные проекты">
+  Продукты <span class="ag-hl">в продакшене</span>
+</SectionHeading>
+```
+  </TabItem>
+  <TabItem label="HTML">
+```html
+<header class="ag-section-heading">
+  <p class="ag-eyebrow">Избранные проекты</p>
+  <h2 class="ag-heading">Продукты <span class="ag-hl">в продакшене</span></h2>
+</header>
+```
+  </TabItem>
+</Tabs>

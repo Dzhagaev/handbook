@@ -1,0 +1,46 @@
+---
+title: Радиусы и глубина
+description: Именованная шкала радиусов, плашка монограммы 22 % и система глубины на свечении.
+---
+
+import RadiusScale from '~/components/docs/RadiusScale.astro';
+import ShadowScale from '~/components/docs/ShadowScale.astro';
+import Preview from '~/components/docs/Preview.astro';
+import Card from '~/components/brand/Card.astro';
+
+## Радиусы
+
+Десять случайных радиусов (2–14 px, 100 px, 50 %) превратились в восемь именованных ступеней плюс плашку логотипа.
+
+<RadiusScale />
+
+| Токен | Значение | Где |
+| --- | --- | --- |
+| `radius.xs` | 2 px | Фокус у инлайн-ссылок, мелкие маркеры |
+| `radius.sm` | 4 px | Инлайн-код, рамка портрета, мелкие плитки |
+| `radius.md` | 8 px | Кнопки, поля, терминал, образцы цвета |
+| `radius.lg` | 12 px | Карточки, карточки проектов, показатели, превью |
+| `radius.xl` | 16 px | Модалки и большие панели |
+| `radius.pill` | 999 px | Чипы, статус, переключатель языка |
+| `radius.round` | 50 % | Аватары, точки статуса |
+| `radius.plate` | 22 % | Плашка монограммы `AG.` (14 / 64) |
+
+Вложенные углы: внутренний радиус = внешний − отступ. Карточка (`lg`, 12 px) с отступом 8 px держит картинку с радиусом 4 px (`sm`).
+
+## Глубина
+
+На почти чёрном фоне тени почти не видны. Бренд поднимает элементы **светом**, а не тенью: мягкое свечение Electric Indigo, более яркая обводка и сдвиг вверх на 4–6 px при наведении. Настоящие тени — только для плавающих слоёв (модалки, поповеры) и светлой темы.
+
+<ShadowScale />
+
+| Уровень | Тёмная тема | Светлая тема |
+| --- | --- | --- |
+| 0 — плоско | `bg.canvas`, без обводки | `bg.canvas` |
+| 1 — карточка | `bg.card` + `border.subtle` | `bg.card` + `border.subtle` |
+| 2 — наведение | `border.strong` + `shadow.glow` (glow.md) + подъём | `border.strong` + `shadow.glow` (glow.sm) + подъём |
+| 3 — плавающий | `bg.raised` + `shadow.card` | `bg.canvas` + `shadow.card` (card-light) |
+
+<Preview title="Уровень 1 → уровень 2 (наведите на карточки)" layout="grid">
+  <Card title="Уровень 1 — покой" icon="layers">bg.card + border.subtle. По умолчанию для блоков контента.</Card>
+  <Card title="Уровень 2 — наведите" icon="zap" interactive>Обводка ярче, появляется свечение, карточка поднимается на 4 px.</Card>
+</Preview>

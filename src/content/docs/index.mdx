@@ -1,0 +1,68 @@
+---
+title: Albert Green — Brand & Design System
+description: Brand guidelines and design system for Albert Green — logo, color, typography, voice, tokens, and components.
+template: doc
+tableOfContents: false
+hero:
+  title: Albert Green
+---
+
+import { Card, CardGrid, LinkCard, Aside } from '@astrojs/starlight/components';
+import SectionHeading from '~/components/brand/SectionHeading.astro';
+import Stat from '~/components/brand/Stat.astro';
+import Grid from '~/components/docs/Grid.astro';
+
+<SectionHeading eyebrow="What this is">Systematize, <span class="ag-hl">don’t rebrand</span></SectionHeading>
+
+Albert Green is the personal brand of a systems architect and full-stack engineer — live at [albertgreen.life](https://albertgreen.life). This guide doesn’t invent a new identity. It takes what people already recognize — the deep-space dark canvas, Electric Indigo and Signal Cyan, all-caps Bebas Neue, terminal-style mono labels, and the full stop at the end of the name — and turns it into rules, tokens, and components that are hard to misuse.
+
+<Grid min="9.5rem">
+  <Stat value="30+ → 11" label="font sizes collapsed into one fluid type scale" icon="layers" />
+  <Stat value="10 → 8" label="ad-hoc radii replaced by a named radius scale" icon="cube" />
+  <Stat value="~40 → 0" label="color literals in component CSS — everything is a token" icon="code" />
+  <Stat value="82/82" label="text and UI color pairs pass WCAG 2.2 AA, checked in CI" icon="shield" accent />
+</Grid>
+
+## Brand principles
+
+<CardGrid>
+  <Card title="Facts over adjectives" icon="list-format">
+    Numbers, protocols, and timelines do the persuading. “33.8M+ records synced daily” beats “massive scale.”
+  </Card>
+  <Card title="Engineered, not decorated" icon="puzzle">
+    Every visual element earns its place: the grid is a blueprint, the nodes are a network, the mono labels are a terminal.
+  </Card>
+  <Card title="Dark-first, light-ready" icon="moon">
+    The brand lives on deep space. Light theme is a first-class citizen for documents, print, and the people who prefer it.
+  </Card>
+  <Card title="The dot means done" icon="approve-check">
+    The cyan full stop closes the name like a statement that compiles. It ships with every wordmark and every “AG.” mark.
+  </Card>
+</CardGrid>
+
+## How to use this guide
+
+<CardGrid>
+  <LinkCard title="Designing something new?" description="Start with Logo, Color, and Typography, then pick components." href="/brand/logo/" />
+  <LinkCard title="Writing copy?" description="Voice & tone has do/don’t pairs in English and Russian." href="/brand/voice/" />
+  <LinkCard title="Building UI?" description="Pull dist/tokens.css (or SCSS, JS, Tailwind) and copy component markup." href="/system/tokens/" />
+  <LinkCard title="Shipping a site?" description="Every site carries the “Created with ♥ by Albert Green” footer." href="/brand/attribution/" />
+</CardGrid>
+
+The guide has two layers. **Brand** answers “what should it look and sound like?” **Design system** answers “how do I build it?” Both read from the same tokens, so the docs you are reading are themselves built with the system: every color, size, and curve on this page is a `--ag-*` variable.
+
+## Status
+
+<Aside type="caution" title="Draft v1.0 — pending final approval">
+This is the first systematized version of the brand. Both open decisions from the audit are now closed (palette and body typeface — see [Color](/brand/color/) and [Typography](/brand/typography/)). Until final sign-off, treat this guide as the reference for new work, but don’t retrofit existing products in a hurry.
+</Aside>
+
+| Area | State |
+| --- | --- |
+| Logo, color, typography | Defined, decisions recorded 2026-11-22 |
+| Tokens (DTCG) and build | Stable — `npm run tokens` |
+| Contrast gate | Enforced in CI — `npm run contrast` |
+| Components | 10 documented with live previews |
+| Light theme | New in v1.0 |
+
+See the [Changelog](/changelog/) for what changed relative to the live site.

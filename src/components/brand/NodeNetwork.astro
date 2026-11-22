@@ -1,0 +1,37 @@
+---
+/** Static node-network illustration (the brand's "systems" motif). Decorative. */
+interface Props { seed?: number; class?: string }
+const { seed = 7, class: cls } = Astro.props;
+let s = seed;
+const rnd = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+const nodes = Array.from({ length: 16 }, () => ({ x: 20 + rnd() * 360, y: 16 + rnd() * 193, r: 1.6 + rnd() * 2.2, c: rnd() }));
+const edges: [number, number][] = [];
+nodes.forEach((a, i) => {
+  nodes.forEach((b, j) => {
+    if (j > i && Math.hypot(a.x - b.x, a.y - b.y) < 95) edges.push([i, j]);
+  });
+});
+---
+
+<svg class={cls} viewBox="0 0 400 225" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id={`bp-${seed}`} width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0V25" fill="none" stroke="var(--ag-color-alpha-violet-200)" stroke-width=".6" />
+    </pattern>
+    <radialGradient id={`glow-${seed}`} cx="62%" cy="45%" r="60%">
+      <stop offset="0" stop-color="var(--ag-color-violet-500)" stop-opacity=".28" />
+      <stop offset="1" stop-color="var(--ag-color-violet-500)" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="400" height="225" fill="var(--ag-color-bg-surface)" />
+  <rect width="400" height="225" fill={`url(#bp-${seed})`} />
+  <rect width="400" height="225" fill={`url(#glow-${seed})`} />
+  {edges.map(([i, j], k) => (
+    <line x1={nodes[i].x} y1={nodes[i].y} x2={nodes[j].x} y2={nodes[j].y}
+      stroke={k % 3 === 0 ? 'var(--ag-color-cyan-500)' : 'var(--ag-color-violet-400)'} stroke-opacity=".45" stroke-width=".8" />
+  ))}
+  {nodes.map((n) => (
+    <circle cx={n.x} cy={n.y} r={n.r}
+      fill={n.c > 0.8 ? 'var(--ag-color-rose-500)' : n.c > 0.45 ? 'var(--ag-color-cyan-500)' : 'var(--ag-color-violet-400)'} />
+  ))}
+</svg>

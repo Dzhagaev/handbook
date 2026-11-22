@@ -1,0 +1,21 @@
+---
+import { group, str } from '../../lib/tokens';
+const rows = group('radius');
+---
+
+<div class="doc-grid not-content" style="--min:7.5rem">
+  {rows.map((t) => (
+    <div class="r-tile">
+      <div class="r-shape" style={`border-radius:var(--${t.name})`} />
+      <code>{t.path.split('.').at(-1)}</code>
+      <span>{str(t.value)}</span>
+    </div>
+  ))}
+</div>
+
+<style>
+  .r-tile { display: flex; flex-direction: column; align-items: center; gap: 0.3rem; padding: 1rem; border: 1px solid var(--ag-color-border-subtle); border-radius: var(--ag-radius-lg); background: var(--ag-color-bg-card); font-family: var(--ag-font-family-mono); font-size: 0.72rem; }
+  .r-shape { width: 4.5rem; height: 4.5rem; margin-bottom: 0.5rem; background: linear-gradient(135deg, var(--ag-color-alpha-violet-420), var(--ag-color-alpha-violet-100)); border: 1px solid var(--ag-color-violet-500); }
+  code { color: var(--ag-color-text-signal); }
+  span { color: var(--ag-color-text-secondary); }
+</style>

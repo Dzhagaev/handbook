@@ -1,0 +1,42 @@
+---
+title: Changelog
+description: What changed in the brand and the design system.
+---
+
+## v1.0.0 — Draft · 2026-11-22
+
+First systematized version, extracted from albertgreen.life (`site.css?v=5`, `fonts.css?v=2`). Status: **pending final approval**.
+
+### Decisions
+
+- **Palette** stays Electric Indigo `#6c63ff` + Signal Cyan `#00d4ff`. Green is not promoted to a lead color.
+- **Body type** stays Outfit (Latin) + Manrope (Cyrillic).
+
+### Added
+
+- W3C DTCG tokens in three layers (primitive → semantic → component), built with Style Dictionary v5 into CSS, SCSS, JS, JSON, and a Tailwind v3 preset.
+- Full **light theme** for documents, print, and light-mode visitors.
+- Full primitive scales (50–950) for violet, cyan, rose, mint; a 16-step ink scale; `danger` for forms.
+- WCAG contrast gate (`npm run contrast`) in CI.
+- Outlined, font-independent logo SVGs and PNG exports; stacked wordmark; mono white and mono dark versions; on-light gradient.
+- Ten documented components with live previews: Button, Eyebrow & section heading, Card & project card, Stat, Chip, Status pill, Language switch, Terminal block (with capability bars), Form field, Footer.
+
+### Changed (relative to the live site)
+
+- **Type scale:** 30+ ad-hoc font sizes → 11 named, fluid steps.
+- **Radius:** 10 values → 8 named steps + the 22 % plate.
+- **Dim text** `rgba(232,234,246,.38)` (3.0:1) → `text.tertiary` `#7e808a` (≥ 4.75:1).
+- **Primary button:** translucent indigo with white text on `#6c63ff` hover (4.32:1) → solid `violet.600` (5.47:1), hover `violet.700` (7.01:1) + glow.
+- **Light `text.tertiary`:** spec value `#6b6e7b` (4.45:1 on `bg.raised`) → `#666975` (≥ 4.8:1).
+- **Light `status.online`:** `mint.700` (2.9:1 on surface) → `mint.800`.
+- **New `border.control`** for inputs: the 20 % indigo border (1.6:1) can’t identify a control on its own.
+- **Language switch active state:** translucent gradient → solid `action.primary.bg`.
+- **Stack chips** lose their hover glow (they aren’t interactive).
+- **Contact form** labels become visible.
+- **Monogram:** `AG.` with the dot everywhere at ≥ 32 px, including the e-mail mark; `AG` only for the 16 px favicon.
+
+### To do after approval
+
+- Ship the token CSS and component classes to albertgreen.life and retire the literals in `site.css`.
+- Replace the e-mail mark (`AG` → `AG.`).
+- Migrate colors to DTCG 2025.10 color objects once Style Dictionary supports them end to end.

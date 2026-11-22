@@ -1,0 +1,20 @@
+---
+import { langOf, pick } from '../../lib/i18n';
+interface Props { file: string; label: string; bg?: 'dark' | 'plate' | 'light' | 'paper' | 'violet'; width?: string; png?: string }
+const { file, label, bg = 'dark', width = '80%', png } = Astro.props;
+const lang = langOf(Astro);
+const src = `/brand/logo/${file}.svg`;
+---
+
+<figure class="doc-logo not-content" style="margin:0">
+  <div class="doc-logo__stage" data-bg={bg}>
+    <img src={src} alt={label} style={`width:${width}`} loading="lazy" />
+  </div>
+  <figcaption class="doc-logo__meta">
+    <span>{label}</span>
+    <nav aria-label={pick(lang, `Download ${label}`, `Скачать: ${label}`)}>
+      <a href={src} download>SVG</a>
+      {png && <a href={`/brand/png/${png}.png`} download>PNG</a>}
+    </nav>
+  </figcaption>
+</figure>

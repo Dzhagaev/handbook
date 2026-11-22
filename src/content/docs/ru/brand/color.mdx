@@ -1,0 +1,129 @@
+---
+title: Цвет
+description: Нейтральные «космические» оттенки, Electric Indigo, Signal Cyan, Accent Rose и Status Mint — палитры, семантические роли, контраст и правила.
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import Palette from '~/components/docs/Palette.astro';
+import SemanticColors from '~/components/docs/SemanticColors.astro';
+import ContrastTable from '~/components/docs/ContrastTable.astro';
+import DoDont from '~/components/docs/DoDont.astro';
+import DoDontGrid from '~/components/docs/DoDontGrid.astro';
+
+Палитра — ночное небо над серверной: почти чёрный фон, один уверенный основной цвет (**Electric Indigo**), один острый сигнальный (**Signal Cyan**) и два маленьких акцента, которые появляются только по делу: **Accent Rose** для выделения и **Status Mint** для «в сети».
+
+<Aside type="tip" title="Решено 2026-11-22">
+Палитра остаётся **Electric Indigo `#6c63ff` + Signal Cyan `#00d4ff`**. Зелёный не становится ведущим цветом бренда, несмотря на фамилию: Status Mint остаётся только статусным.
+</Aside>
+
+## Пропорции
+
+На типичной тёмной странице: **~80 %** ink (фон, поверхности, текст), **~12 %** Electric Indigo (обводки, основное действие, свечение), **~6 %** Signal Cyan (надзаголовки, фокус, точка), **≤ 2 %** роза и мята вместе.
+
+<div class="not-content" style="display:flex;height:2.75rem;border-radius:var(--ag-radius-md);overflow:hidden;border:1px solid var(--ag-color-border-subtle);margin-block:1.5rem" role="img" aria-label="Пропорции: 80% ink, 12% индиго, 6% циан, 1% роза, 1% мята">
+  <span style="flex:80;background:var(--ag-color-ink-950)"></span>
+  <span style="flex:12;background:var(--ag-color-violet-500)"></span>
+  <span style="flex:6;background:var(--ag-color-cyan-500)"></span>
+  <span style="flex:1;background:var(--ag-color-rose-500)"></span>
+  <span style="flex:1;background:var(--ag-color-mint-500)"></span>
+</div>
+
+## Фирменный градиент
+
+<div class="not-content" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin-block:1.5rem">
+  <div style="height:6rem;border-radius:var(--ag-radius-lg);background:var(--ag-gradient-signature)"></div>
+  <div style="height:6rem;border-radius:var(--ag-radius-lg);background:var(--ag-gradient-on-light)"></div>
+  <div style="height:6rem;border-radius:var(--ag-radius-lg);background:var(--ag-gradient-bar)"></div>
+</div>
+
+| Токен | Значение | Где |
+| --- | --- | --- |
+| `gradient.signature` | 120°, `#ffffff 0%` → `#d9d6ff 22%` → `#6c63ff 60%` → `#00d4ff 100%` | Wordmark и имя в hero, только на тёмном |
+| `gradient.on-light` | 120°, `violet.600` → `cyan.700` | Wordmark и выделения на светлом |
+| `gradient.bar` | 90°, `violet.500` → `cyan.500` | Полоса под почтовым баннером, верхний край карточек, прогресс |
+
+Градиенты — для **текста и тонких линий**. Никогда не заливайте ими кнопки, карточки или фон страницы.
+
+## Базовые палитры
+
+Сырые значения. Интерфейс не ссылается на них напрямую — только через семантические роли ниже. На каждом образце — hex и лучший контраст с белым или фоном.
+
+<Palette scale="ink" title="Ink" description="Нейтральные от бумаги до глубокого космоса. 950 — фон." keyStep="950" />
+<Palette scale="violet" title="Electric Indigo" description="Основной. Обводки, главное действие, свечение, ссылки." />
+<Palette scale="cyan" title="Signal Cyan" description="Вторичный. Надзаголовки, сигналы, фокус, точка." />
+<Palette scale="rose" title="Accent Rose" description="Только выделение: ключевые фразы, ♥." />
+<Palette scale="mint" title="Status Mint" description="Только статусы и успех." />
+<Palette scale="danger" title="Danger" description="Ошибки форм. 400 — на тёмном, 700 — на светлом." keyStep="400" />
+
+## Семантические роли
+
+То, чем вы на самом деле пользуетесь. Каждая роль указывает на разный базовый цвет в тёмной и светлой теме, поэтому компоненты переключаются сами. Левая половина — тёмная тема, правая — светлая.
+
+### Фоны
+
+<SemanticColors prefix="color.bg" />
+
+### Текст
+
+<SemanticColors prefix="color.text" />
+
+### Обводки, действия, статус
+
+<SemanticColors prefix="color.border, color.action, color.status" />
+
+## Контраст
+
+Каждая пара текста и UI проверяется на WCAG 2.2 AA командой `npm run contrast` при каждой сборке. Тексту нужно **4,5:1**, нетекстовым элементам (границы полей, кольцо фокуса, точка статуса) — **3:1**. Полупрозрачные цвета сначала смешиваются с фоном.
+
+<Tabs>
+  <TabItem label="Тёмная">
+    <ContrastTable theme="dark" />
+  </TabItem>
+  <TabItem label="Светлая">
+    <ContrastTable theme="light" />
+  </TabItem>
+</Tabs>
+
+<Aside type="note" title="Изменения относительно живого сайта">
+- **Dim-текст** (`rgba(232,234,246,.38)`, 3,0:1) выведен из обращения. Замена — `text.tertiary` = `ink.500` `#7e808a`, 4,75:1 даже на `bg.raised`.
+- **Белый на `#6c63ff`** — 4,32:1, не проходит. Основная кнопка теперь залита `violet.600` `#5a50f0` (5,47:1); при наведении темнеет до `violet.700` `#4a40d6` (7,01:1) и получает свечение — вместо осветления до `violet.500`.
+- **Светлый `text.tertiary`** сдвинут с `#6b6e7b` (4,45:1 на `bg.raised`) на `#666975` (≥ 4,8:1 везде).
+- **Границы полей форм** получили отдельный `border.control` (`violet.600` на тёмном, `ink.500` на светлом): декоративная 20-процентная индиго-граница даёт 1,6:1 и не обозначает поле сама по себе.
+- **Светлый `status.online`** — `mint.800`; `mint.700` давал 2,9:1 на `bg.surface`.
+</Aside>
+
+## Да и нет
+
+<DoDontGrid>
+  <DoDont kind="do" title="Циан — для маленьких сигналов: надзаголовки, точка, фокус." bg="dark">
+    <p class="ag-eyebrow" style="margin:0">Избранные проекты</p>
+  </DoDont>
+  <DoDont kind="dont" title="Набирать абзацы цианом или индиго: цвет — для сигналов, а не для чтения." bg="dark">
+    <p style="margin:0;color:var(--ag-color-cyan-500);font-size:.9rem;line-height:1.6">Проектирую и строю сложные системы — высоконагруженные платформы, финтех и крипто-инфраструктуру, приватные сети.</p>
+  </DoDont>
+  <DoDont kind="do" title="Выделять розовым одну фразу в блоке." bg="dark">
+    <p style="margin:0;color:var(--ag-color-ink-400);font-size:.95rem;line-height:1.6">От схемы базы данных <em style="font-style:normal;font-weight:600;color:var(--ag-color-rose-500)">до edge</em>.</p>
+  </DoDont>
+  <DoDont kind="dont" title="Использовать мяту не для статуса — она читается как «в сети»." bg="dark">
+    <span class="ag-btn" style="--_bg:var(--ag-color-mint-500);--_fg:var(--ag-color-ink-950);--_bd:var(--ag-color-mint-500)">Написать</span>
+  </DoDont>
+  <DoDont kind="dont" title="Заливать градиентом большие площади." bg="dark">
+    <div style="width:100%;height:5rem;border-radius:12px;background:var(--ag-gradient-signature)"></div>
+  </DoDont>
+  <DoDont kind="do" title="Держать поверхности спокойными: иерархию несёт один акцент." bg="dark">
+    <span class="ag-btn ag-btn--primary">Смотреть проекты</span>
+  </DoDont>
+</DoDontGrid>
+
+## В коде
+
+```css
+.callout {
+  background: var(--ag-color-bg-surface);
+  border: 1px solid var(--ag-color-border-subtle);
+  color: var(--ag-color-text-primary);
+}
+.callout strong { color: var(--ag-color-text-emphasis); }
+```
+
+Сначала берите семантические токены (`--ag-color-text-*`, `--ag-color-bg-*`). Базовые — только для иллюстраций и визуализации данных, никогда для состояний UI.

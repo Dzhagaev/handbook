@@ -1,0 +1,13 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+interface Props { value: string; label: string; icon?: IconName; accent?: boolean }
+const { value, label, icon, accent = false } = Astro.props;
+---
+
+<div class:list={['ag-stat', accent && 'ag-stat--accent']}>
+  {icon && <span class="ag-stat__icon"><Icon name={icon} /></span>}
+  <div>
+    <strong class="ag-stat__value">{value}</strong>
+    <span class="ag-stat__label">{label}</span>
+  </div>
+</div>

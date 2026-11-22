@@ -1,0 +1,69 @@
+---
+title: Footer & attribution
+description: The “Created with ♥ by Albert Green” line — where it goes, how it looks, and how to adapt it to each product’s palette.
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import Footer from '~/components/brand/Footer.astro';
+
+Every website Albert Green builds — his own and his team’s products — carries one line in its footer:
+
+<p class="not-content" style="margin:2rem 0;text-align:center;font-family:var(--ag-font-family-mono);font-size:1rem;letter-spacing:.04em;color:var(--ag-color-text-secondary)">Created with <span style="color:var(--ag-color-text-emphasis)">♥</span> by <a href="https://albertgreen.life" style="color:var(--ag-color-text-primary)">Albert Green</a></p>
+
+It is a signature, not an ad: small, quiet, and always present.
+
+## Rules
+
+- **Mandatory** on every site, including landing pages, dashboards, and 404 pages.
+- **Wording is fixed and always English**, on Russian pages too: `Created with ♥ by Albert Green`. Don’t translate, reorder, or swap the heart for an emoji.
+- **Link** “Albert Green” to `https://albertgreen.life` with `rel="author"`. Don’t add `nofollow`.
+- **In the host product’s palette.** On Albert Green properties, use the tokens below. On other products (РОСИНДАСТРИ, iNCRYPTO, Phantom VPN, Ghostmark…), use that product’s muted-text color for the line and its accent or emphasis color for the heart — the attribution should look native, not pasted in.
+- **Accessible.** The ♥ is `aria-hidden`; screen readers hear “Created with love by Albert Green.”
+- **Size.** Same size as other footer text, never smaller than 11 px; mono caption style on brand properties.
+
+## On brand properties
+
+<Preview title="Footer — split view, dark and light" split>
+  <Footer note="No trackers, no cookies." year={2026} />
+</Preview>
+
+## In other palettes
+
+<Preview title="Adapted to host products (illustrative palettes)" layout="column">
+  <div style="padding:1rem 1.25rem;border-radius:var(--ag-radius-md);background:var(--ag-color-ink-0);font:400 .8rem/1.5 var(--ag-font-family-body);color:var(--ag-color-ink-600)">© 2026 Product · Created with <span style="color:var(--ag-color-danger-700)">♥</span> by <a href="https://albertgreen.life" style="color:var(--ag-color-ink-text-light)">Albert Green</a></div>
+  <div style="padding:1rem 1.25rem;border-radius:var(--ag-radius-md);background:var(--ag-color-ink-800);font:400 .8rem/1.5 var(--ag-font-family-body);color:var(--ag-color-ink-300)">© 2026 Product · Created with <span style="color:var(--ag-color-mint-400)">♥</span> by <a href="https://albertgreen.life" style="color:var(--ag-color-ink-0)">Albert Green</a></div>
+</Preview>
+
+## Markup
+
+<Tabs>
+  <TabItem label="HTML">
+```html
+<footer class="ag-footer">
+  <span>© 2026 Albert Green</span>
+  <span lang="en">
+    Created with <span class="ag-footer__heart" aria-hidden="true">♥</span><span class="ag-sr-only">love</span>
+    by <a href="https://albertgreen.life" rel="author">Albert Green</a>
+  </span>
+</footer>
+```
+  </TabItem>
+  <TabItem label="Astro">
+```astro
+---
+import Footer from '~/components/brand/Footer.astro';
+---
+<Footer note="No trackers, no cookies." />
+```
+  </TabItem>
+  <TabItem label="Plain text / README">
+```md
+Created with ♥ by [Albert Green](https://albertgreen.life)
+```
+  </TabItem>
+</Tabs>
+
+<Aside type="note">
+See the [Footer component](/components/footer/) for anatomy, states, and accessibility notes.
+</Aside>

@@ -1,0 +1,17 @@
+---
+/**
+ * Mandatory attribution footer for every Albert Green site.
+ * "Created with ♥ by Albert Green" → https://albertgreen.life
+ */
+interface Props { lang?: 'en' | 'ru'; center?: boolean; year?: number; note?: string }
+const { center = false, year = new Date().getFullYear(), note } = Astro.props;
+// `lang` is accepted for API symmetry; the signature line is always English — it is a brand mark, not UI copy.
+---
+
+<footer class:list={['ag-footer', center && 'ag-footer--center']}>
+  <span>© {year} Albert Green{note && <> · {note}</>}</span>
+  <span lang="en">
+    Created with <span class="ag-footer__heart" aria-hidden="true">♥</span><span class="ag-sr-only">love</span> by
+    <a href="https://albertgreen.life" rel="author">Albert Green</a>
+  </span>
+</footer>

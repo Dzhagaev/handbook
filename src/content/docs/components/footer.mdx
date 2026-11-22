@@ -1,0 +1,56 @@
+---
+title: Footer
+description: The site footer with copyright, an optional note, and the mandatory “Created with ♥ by Albert Green” line.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import Footer from '~/components/brand/Footer.astro';
+
+The footer closes every page with two things: the copyright and the attribution line. See [Footer & attribution](/brand/attribution/) for the rules that apply to every product.
+
+<Preview title="Footer" split>
+  <Footer year={2026} note="No trackers, no cookies." />
+</Preview>
+
+<Preview title="Centered (narrow layouts, 404 pages)" layout="column">
+  <Footer year={2026} center />
+</Preview>
+
+## Anatomy
+
+1. **Rule** — 1 px `border.subtle` on top, 24 px padding above the text.
+2. **Left** — `© {year} Albert Green`, optional note after a middle dot. Year is the current year.
+3. **Right** — `Created with ♥ by Albert Green`; the heart in `text.emphasis`, the name linked to albertgreen.life in `text.primary`.
+4. **Type** — mono `caption`, tracking `.04em`, `text.secondary`. Wraps to two lines on phones; centered variant for narrow pages.
+
+## States
+
+The only interactive element is the link: `text.primary` at rest, `text.signal` on hover, 2 px cyan focus ring.
+
+## Accessibility
+
+- Use `<footer>` (the page’s `contentinfo` landmark) once per page.
+- The heart is `aria-hidden` with “love” in visually hidden text; the line is marked `lang="en"` so it’s pronounced correctly on Russian pages.
+- The link name is “Albert Green” — specific and unique on the page; `rel="author"` describes the relationship.
+- Footer text is `text.secondary`: 5.9:1 on the dark canvas, 8.4:1 on light.
+
+## Code
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+<Footer note="No trackers, no cookies." />
+<Footer center />
+```
+  </TabItem>
+  <TabItem label="HTML">
+```html
+<footer class="ag-footer">
+  <span>© 2026 Albert Green · No trackers, no cookies.</span>
+  <span lang="en">Created with <span class="ag-footer__heart" aria-hidden="true">♥</span><span class="ag-sr-only">love</span>
+    by <a href="https://albertgreen.life" rel="author">Albert Green</a></span>
+</footer>
+```
+  </TabItem>
+</Tabs>

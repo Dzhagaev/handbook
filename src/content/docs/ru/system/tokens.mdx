@@ -1,0 +1,157 @@
+---
+title: Токены
+description: W3C Design Tokens (DTCG), собранные Style Dictionary v5 в CSS, SCSS, JS, JSON и пресет Tailwind.
+---
+
+import { Aside, Tabs, TabItem, FileTree, Steps } from '@astrojs/starlight/components';
+import TokenTable from '~/components/docs/TokenTable.astro';
+
+Дизайн-токены — единый источник правды для каждого значения в системе. Они лежат в `tokens/` в формате [W3C Design Tokens (DTCG)](https://www.designtokens.org/) и компилируются Style Dictionary v5 командой `npm run tokens`.
+
+## Три уровня
+
+| Уровень | Пример | Правило |
+| --- | --- | --- |
+| **Primitive** | `color.violet.500` = `#6c63ff` | Сырые значения. Интерфейс их напрямую не использует. |
+| **Semantic** | `color.text.secondary` → `{color.ink.400}` | Смысл. Есть значение для тёмной и светлой темы. Используйте их. |
+| **Component** | `button.primary-bg` → `{color.action.primary.bg}` | Привязаны к одному компоненту. Сами следуют теме. |
+
+<FileTree>
+- tokens
+  - primitive
+    - color.tokens.json ink, violet, cyan, rose, mint, danger, alpha, градиенты
+    - typography.tokens.json семейства, начертания, размеры, интерлиньяж, трекинг
+    - space.tokens.json
+    - shape.tokens.json радиусы, толщина линий
+    - layout.tokens.json контейнеры, брейкпоинты, сетка
+    - motion.tokens.json кривые, длительности
+    - elevation.tokens.json свечения и тени
+  - semantic
+    - dark.tokens.json тема по умолчанию
+    - light.tokens.json
+  - component
+    - components.tokens.json
+- dist/ генерируется — не редактировать
+  - tokens.css
+  - tokens.json
+  - tokens.light.json
+  - tokens.scss
+  - tokens.js
+  - tailwind-preset.js
+</FileTree>
+
+## Установка и сборка
+
+<Steps>
+1. Соберите выходные файлы:
+
+   ```sh
+   npm ci
+   npm run tokens     # → dist/
+   npm run contrast   # проверка WCAG, падает ниже AA
+   ```
+
+2. Подключите CSS один раз и как можно раньше:
+
+   ```html
+   <link rel="stylesheet" href="/dist/tokens.css" />
+   ```
+
+3. Используйте переменные, а не литералы:
+
+   ```css
+   .panel { background: var(--ag-color-bg-surface); border-radius: var(--ag-radius-lg); }
+   ```
+</Steps>
+
+## Темы
+
+`tokens.css` объявляет примитивы, тёмные семантические и компонентные токены на `:root`. Светлая тема включается любым из способов:
+
+- `data-theme="light"` на `<html>` (или на любом поддереве — так работают превью на этом сайте);
+- системная настройка `prefers-color-scheme: light`, **только** если `data-theme` не задан;
+- `data-theme="dark"` принудительно включает тёмную тему внутри светлой страницы.
+
+Компонентные токены переобъявляются в каждом блоке темы, поэтому `var()`-алиасы резолвятся в правильную тему там, где стоит атрибут.
+
+## Подключение
+
+<Tabs>
+  <TabItem label="CSS">
+```css
+@import '../dist/tokens.css';
+
+.button {
+  background: var(--ag-button-primary-bg);
+  color: var(--ag-button-primary-fg);
+  border-radius: var(--ag-button-radius);
+  transition: background-color var(--ag-motion-duration-base) var(--ag-motion-ease-standard);
+}
+```
+  </TabItem>
+  <TabItem label="SCSS">
+```scss
+@use 'dist/tokens' as *;
+
+.card {
+  // Семантические и компонентные переменные указывают на CSS custom properties (следуют теме).
+  background: $ag-color-bg-card;
+  // Примитивы — сырые значения, удобно для вычислений и цветовых функций.
+  border: 1px solid rgba($ag-color-violet-500, 0.2);
+}
+// Карты значений тем для вычислений при сборке: $ag-dark, $ag-light
+```
+  </TabItem>
+  <TabItem label="JavaScript">
+```js
+import { tokens, lightTokens, cssVar, agColorViolet500 } from './dist/tokens.js';
+
+tokens['ag-color-text-signal'];      // '#00d4ff'
+lightTokens['ag-color-text-signal']; // '#00677f'
+cssVar('color-bg-canvas');           // 'var(--ag-color-bg-canvas)'
+```
+  </TabItem>
+  <TabItem label="Tailwind v3">
+```js
+// tailwind.config.js
+import agPreset from './dist/tailwind-preset.js';
+
+export default {
+  presets: [agPreset],
+  content: ['./src/**/*.{astro,html,js,ts,jsx,tsx}'],
+};
+```
+```html
+<a class="rounded-md bg-action-primary-bg px-24 py-12 font-mono text-label-sm tracking-label-sm text-text-on-action">
+  Смотреть проекты
+</a>
+```
+  </TabItem>
+  <TabItem label="JSON">
+```json
+{
+  "ag-color-text-secondary": {
+    "value": "#878992",
+    "type": "color",
+    "path": "color.text.secondary",
+    "layer": "semantic",
+    "ref": "color.ink.400"
+  }
+}
+```
+  </TabItem>
+</Tabs>
+
+<Aside type="note" title="Заметки о DTCG">
+- **Цвета — hex-строки** (`#rrggbb` / `#rrggbbaa`), а не объекты цвета DTCG 2025.10 (`{ colorSpace, components }`). Встроенные цветовые трансформы Style Dictionary v5 пока не поддерживают объектную форму от начала до конца; hex сохраняет все выходные форматы корректными. Мигрируем, когда SD поддержит это нативно.
+- **Fluid-размеры** (`clamp(...)`) хранятся как строки типа `dimension` — в DTCG пока нет fluid-типа.
+- **Градиенты** — по типу DTCG `gradient` (массив стопов); угол — в `$extensions["life.albertgreen"].angle`.
+- **Метаданные контраста** лежат в `$extensions["life.albertgreen"].contrast` у семантических токенов и управляют `npm run contrast`.
+- Цвета в Tailwind указывают на CSS-переменные, поэтому модификаторы прозрачности (`bg-bg-card/50`) для семантических цветов недоступны — используйте примитивы.
+</Aside>
+
+## Все токены
+
+Генерируется при сборке из `dist/tokens.json` и `dist/tokens.light.json`. Наведите на строку, чтобы увидеть описание.
+
+<TokenTable />

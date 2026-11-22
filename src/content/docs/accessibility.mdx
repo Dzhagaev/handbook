@@ -1,0 +1,78 @@
+---
+title: Accessibility
+description: WCAG 2.2 AA as the floor — contrast, focus, motion, language, and how the system enforces it.
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import ContrastTable from '~/components/docs/ContrastTable.astro';
+import Preview from '~/components/docs/Preview.astro';
+import Button from '~/components/brand/Button.astro';
+
+The target is **WCAG 2.2 Level AA** on every Albert Green property. The brand is dark, glowing, and full of small mono type — exactly the combination that fails audits when nobody checks. So the system checks.
+
+## What the system enforces
+
+| Requirement | WCAG | How |
+| --- | --- | --- |
+| Text contrast ≥ 4.5:1 | 1.4.3 | `npm run contrast` fails CI below AA for every semantic text pair, in both themes |
+| UI contrast ≥ 3:1 (control borders, focus, status) | 1.4.11 | Same gate, `non-text` pairs |
+| Visible focus | 2.4.7, 2.4.11 | 2 px cyan ring, 2 px offset, on `:focus-visible` everywhere |
+| Target size ≥ 24 px | 2.5.8 | Buttons 44 / 36 px, language segments 44 × 32 px |
+| Reduced motion | 2.3.3 | Every animation token has a reduced-motion rule |
+| Visible labels | 3.3.2 | Form fields require `<label>`; placeholders are never labels |
+| Language of parts | 3.1.2 | `lang` on mixed-language content (`lang="en"` on the attribution line) |
+
+## Contrast
+
+<Tabs>
+  <TabItem label="Dark">
+    <ContrastTable theme="dark" />
+  </TabItem>
+  <TabItem label="Light">
+    <ContrastTable theme="light" />
+  </TabItem>
+</Tabs>
+
+Rules that keep the numbers honest:
+
+- **No more “dim” text.** The live site’s 38 % white (3.0:1) is gone. Use `text.tertiary` and only on canvas, surface, or card.
+- **Gradient text** is display-size only (≥ 24 px, “large text”), and every gradient stop must reach 3:1 against the background. The white end of the signature gradient is why it’s dark-only.
+- **Emphasis rose** is for a phrase, not a paragraph, and only on canvas/surface/card in the light theme.
+- **Translucent surfaces** are checked composited over the canvas. If you put a card on an image, re-check.
+
+## Focus
+
+<Preview title="Keyboard focus — press Tab inside this preview">
+  <Button icon="arrow">Primary</Button>
+  <Button variant="secondary">Secondary</Button>
+  <a class="ag-focus-ring" href="#focus" style="color:var(--ag-color-text-link)">Inline link</a>
+</Preview>
+
+- Never remove outlines without a replacement. The ring is `focus-ring.color` (`border.focus`) — cyan on dark (11.6:1), `cyan.700` on light (≥ 3.6:1).
+- Focus order follows reading order. The skip link (“Skip to content”) is the first focusable element on every page.
+- Sticky headers must not cover focused elements — use `scroll-padding-top`.
+
+## Motion
+
+See [Motion](/system/motion/). With `prefers-reduced-motion: reduce`, nothing moves except opacity; pulses and carets stop; parallax and the animated network are off.
+
+## Content
+
+- **One H1 per page**, then a logical outline. Eyebrows are not headings.
+- **Links say where they go.** “See the stack”, not “Click here.”
+- **Alt text** describes what matters: “iNCRYPTO — exchange page.” Decorative graphics (grid, network, icons next to text) get `alt=""` / `aria-hidden="true"`.
+- **Bilingual pages** set `<html lang>` correctly and mark foreign-language fragments.
+- **Numbers and abbreviations** — first use of an unusual acronym is spelled out.
+
+## Testing checklist
+
+1. `npm run check` — tokens, contrast gate, type check, build.
+2. Keyboard only: reach and operate everything, see focus at all times.
+3. Zoom to 200 % and to 400 % at 1280 px (reflow at 320 CSS px — no horizontal scroll).
+4. Screen reader pass (VoiceOver + Safari, NVDA + Firefox) on the home page and the contact form.
+5. OS “Reduce motion” and “Increase contrast” on.
+6. Light theme pass: same checks.
+
+<Aside type="note">
+Automated checks catch around a third of issues. The keyboard and screen-reader passes are not optional for new templates.
+</Aside>

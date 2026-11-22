@@ -1,0 +1,52 @@
+---
+import { contrast } from '../../lib/tokens';
+import { langOf, pick } from '../../lib/i18n';
+interface Props { theme: 'dark' | 'light' }
+const { theme } = Astro.props;
+const lang = langOf(Astro);
+const rows = contrast.filter((c) => c.theme === theme);
+const short = (p: string) => p.replace(/^color\./, '');
+const level = (l: string) => pick(lang, l, l === 'text' ? 'текст' : l === 'non-text' ? 'не текст' : 'крупный');
+---
+
+<div class="ct-wrap not-content" data-theme={theme}>
+  <table class="ct">
+    <thead>
+      <tr>
+        <th scope="col">{pick(lang, 'Foreground', 'Цвет')}</th>
+        <th scope="col">{pick(lang, 'Background', 'Фон')}</th>
+        <th scope="col">{pick(lang, 'Sample', 'Образец')}</th>
+        <th scope="col">{pick(lang, 'Level', 'Тип')}</th>
+        <th scope="col" class="num">{pick(lang, 'Ratio', 'Контраст')}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <td><code>{short(r.fg)}</code></td>
+          <td><code>{short(r.bg)}</code></td>
+          <td>
+            <span class="sample" style={`background:var(--ag-${r.bg.replaceAll('.', '-')});color:var(--ag-${r.fg.replaceAll('.', '-')});border-color:var(--ag-${r.fg.replaceAll('.', '-')})`}>
+              {r.level === 'non-text' ? '■ ▭' : 'Aa Яя'}
+            </span>
+          </td>
+          <td>{level(r.level)} ≥ {r.min}</td>
+          <td class="num"><b class:list={[r.pass ? 'ok' : 'bad']}>{r.ratio.toFixed(2)}</b></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style>
+  .ct-wrap { margin-block: 1.5rem; overflow-x: auto; border: 1px solid var(--ag-color-border-subtle); border-radius: var(--ag-radius-lg); background: var(--ag-color-bg-canvas); color: var(--ag-color-text-primary); }
+  .ct { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  th { text-align: left; padding: 0.65rem 0.85rem; font-family: var(--ag-font-family-mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ag-color-text-secondary); border-bottom: 1px solid var(--ag-color-border-strong); white-space: nowrap; }
+  td { padding: 0.5rem 0.85rem; border-bottom: 1px solid var(--ag-color-border-subtle); white-space: nowrap; color: var(--ag-color-text-secondary); }
+  tr:last-child td { border-bottom: 0; }
+  code { font-family: var(--ag-font-family-mono); font-size: 0.76rem; color: var(--ag-color-text-primary); }
+  .sample { display: inline-block; padding: 0.15rem 0.55rem; border: 1px solid; border-radius: 4px; font-weight: 600; }
+  .num { text-align: right; font-family: var(--ag-font-family-mono); }
+  .ok { color: var(--ag-color-text-success); }
+  .bad { color: var(--ag-color-text-danger); }
+</style>

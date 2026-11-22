@@ -1,0 +1,119 @@
+---
+title: Button
+description: Primary, secondary, and ghost buttons in mono caps with a cyan focus ring.
+---
+
+import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import Button from '~/components/brand/Button.astro';
+
+Buttons trigger actions and navigate to the next step. Labels are short verbs in **mono caps** — they read like commands.
+
+<Preview title="Variants — dark and light" split>
+  <Button icon="arrow">View work</Button>
+  <Button variant="secondary">Get in touch</Button>
+  <Button variant="ghost">See the stack</Button>
+</Preview>
+
+## Variants
+
+| Variant | When | Tokens |
+| --- | --- | --- |
+| **Primary** | The one main action in a view (“View work”, “Send message”). One per section. | `button.primary-bg` → `action.primary.bg` (`violet.600`), `button.primary-fg` (white, 5.47:1) |
+| **Secondary** | Alternatives next to a primary (“Get in touch”). | Transparent, `button.secondary-border` → `border.strong`, text `text.primary` |
+| **Ghost** | Low-emphasis actions inside content (“See the stack”, “Copy”). | No border, `text.secondary`, hover fill `bg.card-hover` |
+
+Sizes: **md** (default, 44 px tall — a comfortable touch target) and **sm** (36 px) for dense rows and the sidebar. Add `ag-btn--block` to stretch on mobile.
+
+<Preview title="Sizes and full width" layout="column">
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center">
+    <Button icon="arrow">Medium</Button>
+    <Button size="sm" icon="arrow">Small</Button>
+    <Button variant="secondary" size="sm">Small secondary</Button>
+  </div>
+  <Button block icon="send">Send message</Button>
+</Preview>
+
+## Anatomy
+
+1. **Container** — `radius.md` (8 px), 1 px border, padding `0.95rem 1.7rem`, min-height 2.75 rem.
+2. **Label** — JetBrains Mono 700, `label.mono-sm` size, tracking `.16em`, uppercase.
+3. **Icon** (optional, trailing) — 1.1 em, `currentColor`. Arrows nudge 3 px right on hover.
+
+## States
+
+<Preview title="Rest · hover · focus · disabled">
+  <Button icon="arrow">Rest</Button>
+  <Button icon="arrow" class="is-hover">Hover</Button>
+  <Button icon="arrow" class="is-focus">Focus</Button>
+  <Button icon="arrow" disabled>Disabled</Button>
+</Preview>
+
+<Preview title="Secondary and ghost states">
+  <Button variant="secondary">Rest</Button>
+  <Button variant="secondary" class="is-hover">Hover</Button>
+  <Button variant="secondary" class="is-focus">Focus</Button>
+  <Button variant="ghost" class="is-hover">Ghost hover</Button>
+  <Button variant="ghost" disabled>Disabled</Button>
+</Preview>
+
+- **Hover (primary):** fill darkens to `action.primary.bg-hover` (`violet.700`, 7.01:1) and the signature glow appears. The live site used to lighten to `#6c63ff`, which fails contrast with white text.
+- **Focus:** 2 px Signal Cyan outline, 2 px offset — visible on both themes (≥ 3:1). Shown only for keyboard focus (`:focus-visible`).
+- **Disabled:** transparent fill, `border.subtle`, `text.disabled`, `cursor: not-allowed`. Prefer explaining why an action is unavailable over disabling it.
+
+## Accessibility
+
+- Use `<button>` for actions and `<a href>` for navigation. Never a `<div>`.
+- The label must make sense out of context: “View work”, not “Click here.” Icon-only buttons need `aria-label`.
+- Disabled links get `aria-disabled="true"` and no `href`; disabled buttons use the `disabled` attribute.
+- Touch target is at least 44 × 44 px for `md` and 36 px for `sm` (above the WCAG 2.5.8 minimum of 24 px).
+- The arrow icon is decorative (`aria-hidden="true"`).
+
+## Code
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+---
+import Button from '~/components/brand/Button.astro';
+---
+<Button href="/work/" icon="arrow">View work</Button>
+<Button variant="secondary" href="/contact/">Get in touch</Button>
+<Button variant="ghost" size="sm">Copy</Button>
+<Button type="submit" block icon="send">Send message</Button>
+```
+  </TabItem>
+  <TabItem label="HTML">
+```html
+<a class="ag-btn ag-btn--primary" href="/work/">
+  <span>View work</span>
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+  </svg>
+</a>
+<button class="ag-btn ag-btn--secondary" type="button">Get in touch</button>
+<button class="ag-btn ag-btn--ghost ag-btn--sm" type="button" disabled>Copy</button>
+```
+  </TabItem>
+  <TabItem label="CSS (excerpt)">
+```css
+.ag-btn--primary {
+  --_bg: var(--ag-button-primary-bg);
+  --_fg: var(--ag-button-primary-fg);
+  --_bd: var(--ag-button-primary-border);
+}
+.ag-btn--primary:hover {
+  --_bg: var(--ag-button-primary-bg-hover);
+  box-shadow: var(--ag-shadow-glow);
+}
+.ag-btn:focus-visible {
+  outline: var(--ag-focus-ring-width) solid var(--ag-focus-ring-color);
+  outline-offset: var(--ag-focus-ring-offset);
+}
+```
+  </TabItem>
+</Tabs>
+
+<Aside type="tip">
+Full styles live in `src/styles/brand.css` — every value is a `--ag-*` token, so a button follows the theme with no extra code.
+</Aside>

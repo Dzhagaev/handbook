@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+interface Props {
+  id: string; label: string; type?: HTMLAttributes<'input'>['type']; placeholder?: string; hint?: string; error?: string;
+  required?: boolean; disabled?: boolean; multiline?: boolean; value?: string; autocomplete?: string; requiredLabel?: string;
+}
+const { id, label, type = 'text', placeholder, hint, error, required = false, disabled = false, multiline = false, value, autocomplete, requiredLabel = 'required' } = Astro.props;
+const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ') || undefined;
+const common = {
+  id, name: id, class: 'ag-field__input', placeholder, required, disabled, autocomplete,
+  'aria-invalid': error ? ('true' as const) : undefined, 'aria-describedby': describedBy,
+};
+---
+
+<div class="ag-field">
+  <label class="ag-field__label" for={id}>
+    {label}{required && <span class="ag-field__req" aria-hidden="true">*</span>}{required && <span class="ag-sr-only"> ({requiredLabel})</span>}
+  </label>
+  {multiline ? <textarea {...common} rows="4">{value}</textarea> : <input {...common} type={type} value={value} />}
+  {hint && <p class="ag-field__hint" id={`${id}-hint`}>{hint}</p>}
+  {error && <p class="ag-field__error" id={`${id}-error`}><Icon name="alert" />{error}</p>}
+</div>

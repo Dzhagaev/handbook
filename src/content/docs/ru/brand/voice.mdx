@@ -1,0 +1,98 @@
+---
+title: Голос и тон
+description: Как пишет Albert Green на русском и английском — принципы, пары «да/нет», словарь, формулы слогана и роли.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import DoDont from '~/components/docs/DoDont.astro';
+import DoDontGrid from '~/components/docs/DoDontGrid.astro';
+import Terminal from '~/components/brand/Terminal.astro';
+
+**Архетип: инженер-архитектор.** Спокойная уверенность, конкретика, никакого хайпа. Голос звучит как человек, который уже запустил систему и теперь объясняет, как она работает, — коротко, потому что вы тоже заняты.
+
+## Принципы
+
+1. **Факты вместо прилагательных.** Цифры, протоколы, сроки. Пусть хвастается «33,8 млн+ записей синхронизируются ежедневно».
+2. **Первое лицо, активный залог.** «Я спроектировал пайплайн синхронизации», а не «Пайплайн был спроектирован».
+3. **Одна мысль — одно предложение.** Коротко. И точка.
+4. **Технический юмор — дозированно.** Терминальные метафоры — `~ $ whoami`, `sys.architecture()`, `~/capabilities` — да. Мемы и эмодзи — нет.
+5. **Никакой корпоративной воды.** Ни «синергии», ни «инновационных решений», ни «под ключ», ни «передовых технологий».
+
+Русский — живой и простой, без канцелярита. Английский — естественный профессиональный **американский английский**: пишется сразу по-английски, а не переводится с русского.
+
+## Примеры — русский
+
+<DoDontGrid>
+  <DoDont kind="do" title="Конкретно, от первого лица, проверяемо.">
+    <p class="doc-dd__quote" lang="ru">Построил B2B-платформу, которая каждый день синхронизирует весь реестр компаний страны — 33,8 млн+ записей на 580+ региональных поддоменах.</p>
+  </DoDont>
+  <DoDont kind="dont" title="Канцелярит и пустые прилагательные.">
+    <p class="doc-dd__quote" lang="ru">Осуществляю разработку инновационных высоконагруженных решений под ключ с целью обеспечения эффективности бизнеса.</p>
+  </DoDont>
+  <DoDont kind="do" title="Предложение и понятный следующий шаг.">
+    <p class="doc-dd__quote" lang="ru">Нужен аудит архитектуры или спасение проекта? Напишите — обсудим.</p>
+  </DoDont>
+  <DoDont kind="dont" title="Пафос, капс и эмодзи.">
+    <p class="doc-dd__quote" lang="ru">МЫ ВЫВЕДЕМ ВАШ БИЗНЕС НА НОВЫЙ УРОВЕНЬ!!! 🔥 Синергия технологий и креатива!</p>
+  </DoDont>
+  <DoDont kind="do" title="Называет стек и результат.">
+    <p class="doc-dd__quote" lang="ru">Биржи, кошельки, приём платежей и on-chain-интеграции в EVM и TRON.</p>
+  </DoDont>
+  <DoDont kind="dont" title="Звучит как машинный перевод.">
+    <p class="doc-dd__quote" lang="ru">Я являюсь архитектором, который имеет страсть к созданию масштабируемых решений.</p>
+  </DoDont>
+</DoDontGrid>
+
+## Примеры — английский
+
+<DoDontGrid>
+  <DoDont kind="do" title="Конкретно, первое лицо, проверяемо.">
+    <p class="doc-dd__quote" lang="en">I built a B2B platform that syncs the country’s entire business registry every day — 33.8M+ records across 580+ regional subdomains.</p>
+  </DoDont>
+  <DoDont kind="dont" title="Размыто, раздуто, пассивный залог.">
+    <p class="doc-dd__quote" lang="en">Leveraging cutting-edge technologies, innovative large-scale solutions were delivered to empower businesses nationwide.</p>
+  </DoDont>
+  <DoDont kind="do" title="Предложение и следующий шаг.">
+    <p class="doc-dd__quote" lang="en">Need an architecture review or a rescue? Send me a message and let’s talk it through.</p>
+  </DoDont>
+  <DoDont kind="dont" title="Калька с русского.">
+    <p class="doc-dd__quote" lang="en">I am engaged in the development of high-loaded systems of any complexity on a turnkey basis.</p>
+  </DoDont>
+</DoDontGrid>
+
+## Словарь
+
+| Лучше | Избегать |
+| --- | --- |
+| проектирую, строю, запускаю, держу в продакшене | осуществляю, реализую под ключ, являюсь |
+| в продакшене, работает, мониторинг круглосуточно | инновационный, передовой, уникальный |
+| высоконагруженный, на нескольких серверах, от схемы до edge | синергия, комплексный подход, экосистема решений |
+| аудит архитектуры, спасение проекта, переписать | «помогу вашему бизнесу вырасти» |
+| **EN:** build, ship, run, design, sync, harden | **EN:** leverage, empower, cutting-edge, turnkey, high-loaded |
+
+**Имя.** Публичное имя — всегда **Albert Green** (по-русски — Альберт Грин; в технических контекстах — латиницей). Юридическое имя нигде не публикуется: ни в подвалах, ни в метаданных, ни в коммитах, ни в PDF.
+
+**Цифры.** По-русски — десятичная запятая и сокращения словами: `33,8 млн+`, `~5 млн/сутки`, `99,9 %`. По-английски — `33.8M+`, `~5M/day`.
+
+## Формулы
+
+<div class="not-content" style="margin-block:1.5rem">
+  <Terminal title="~/brand/formulas" lines={[
+    '$ tagline --lang ru',
+    'Проектирую и строю сложные системы — от схемы базы данных до edge.',
+    '$ tagline --lang en',
+    'Designs and builds complex systems — from the database schema to the edge.',
+    '$ role --lang ru',
+    'Архитектор систем · Full-stack инженер',
+    '$ role --lang en',
+    'Systems Architect · Full-Stack Engineer',
+  ]} />
+</div>
+
+- **Слоган** — в первом лице на сайте («Проектирую и строю…»). В английских био и мета-описаниях — в третьем лице («Designs and builds…»).
+- **Роль** — всегда две части через средний пункт `·` с пробелами. В надзаголовках набирается моно-капсом.
+- **Статус** — «Открыт к новым проектам» / “Open to new projects”. Только когда это правда.
+
+<Aside type="caution">
+Цифры устаревают. Перед публикацией любой цифры (записи, поддомены, запросы в сутки, продукты в продакшене) сверяйте её с продакшеном.
+</Aside>

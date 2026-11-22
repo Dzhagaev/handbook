@@ -1,0 +1,24 @@
+---
+/** Horizontal bar visualisation for dimension scales (space, radius, layout). */
+import { group, str } from '../../lib/tokens';
+interface Props { prefix: string; max?: number; unit?: 'px' | 'rem' }
+const { prefix, max = 120 } = Astro.props;
+const toPx = (v: string) => (v.endsWith('rem') ? parseFloat(v) * 16 : parseFloat(v) || 0);
+const rows = group(prefix);
+---
+
+<div class="not-content" style="margin-block:1.5rem">
+  {
+    rows.map((t) => {
+      const v = str(t.value);
+      const px = toPx(v);
+      return (
+        <div class="doc-bar-row">
+          <code>{t.path.replace(prefix + '.', '')}</code>
+          <span>{v}{v.endsWith('rem') ? ` · ${px}px` : ''}</span>
+          <i style={`width:${Math.min(100, (px / max) * 100)}%`} />
+        </div>
+      );
+    })
+  }
+</div>

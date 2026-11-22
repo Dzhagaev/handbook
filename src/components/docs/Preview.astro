@@ -1,0 +1,26 @@
+---
+/** Live component preview on a blueprint stage. `split` renders the slot in forced dark + light side by side. */
+import { langOf, pick } from '../../lib/i18n';
+interface Props { title?: string; layout?: 'row' | 'center' | 'column' | 'grid'; split?: boolean; note?: string }
+const { title, layout = 'row', split = false, note } = Astro.props;
+const lang = langOf(Astro);
+const stage = ['doc-preview__stage', layout !== 'row' && `doc-preview__stage--${layout}`];
+const html = split ? await Astro.slots.render('default') : '';
+---
+
+<figure class="doc-preview not-content">
+  <figcaption class="doc-preview__label">
+    <span>{title ?? pick(lang, 'Preview', 'Превью')}</span>
+    {note && <span>{note}</span>}
+  </figcaption>
+  {
+    split ? (
+      <div class="doc-preview--split">
+        <div data-theme="dark"><div class:list={stage} set:html={html} /></div>
+        <div data-theme="light"><div class:list={stage} set:html={html} /></div>
+      </div>
+    ) : (
+      <div class:list={stage}><slot /></div>
+    )
+  }
+</figure>

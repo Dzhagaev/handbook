@@ -1,0 +1,62 @@
+---
+title: Статус
+description: «Открыт к новым проектам» — моно-плашка с пульсирующей мятной точкой.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import StatusPill from '~/components/brand/StatusPill.astro';
+
+Плашка статуса с первого взгляда сообщает, берёт ли Альберт новые проекты — или работает ли продукт.
+
+<Preview title="Статус" split>
+  <StatusPill>Открыт к новым проектам</StatusPill>
+</Preview>
+
+## Состояния
+
+<Preview title="online · busy · offline">
+  <StatusPill>Открыт к новым проектам</StatusPill>
+  <StatusPill state="busy">Занят до марта</StatusPill>
+  <StatusPill state="offline">Не беру проекты</StatusPill>
+</Preview>
+
+| Состояние | Точка | Анимация | Текст |
+| --- | --- | --- | --- |
+| **online** | `status.online` (мята; `mint.800` на светлом) | Пульс, 2 с | «Открыт к новым проектам» / “Open to new projects” |
+| **busy** | `rose.500` | Нет | «Занят до …» |
+| **offline** | `ink.500` | Нет | «Не беру проекты» |
+
+Мята закреплена за этим смыслом. Не используйте пульсирующую точку как украшение.
+
+## Анатомия
+
+1. **Контейнер** — `radius.pill`, обводка 1 px `status.border`, `bg.surface`, отступы `0.45rem 1rem`.
+2. **Точка** — круг 7 px со свечением 8 px своего цвета.
+3. **Подпись** — моно `caption`, трекинг `.04em`, `status.fg`.
+
+## Доступность
+
+- У плашки `role="status"`, поэтому изменение (например, после обновления CMS) озвучивается вежливо; точка — `aria-hidden`.
+- Смысл никогда не передаётся только цветом — подпись всегда называет статус.
+- Пульс останавливается при `prefers-reduced-motion`.
+- На узких экранах (уже 760 px) сайт прячет плашку из шапки — продублируйте статус в секции контактов, чтобы он не терялся.
+
+## Код
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+<StatusPill>Открыт к новым проектам</StatusPill>
+<StatusPill state="busy">Занят до марта</StatusPill>
+```
+  </TabItem>
+  <TabItem label="HTML">
+```html
+<span class="ag-status" role="status">
+  <span class="ag-status__dot" aria-hidden="true"></span>
+  <span>Открыт к новым проектам</span>
+</span>
+```
+  </TabItem>
+</Tabs>

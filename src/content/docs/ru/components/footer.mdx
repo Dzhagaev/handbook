@@ -1,0 +1,56 @@
+---
+title: Подвал
+description: Подвал сайта с копирайтом, необязательной заметкой и обязательной строкой «Created with ♥ by Albert Green».
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import Footer from '~/components/brand/Footer.astro';
+
+Подвал закрывает каждую страницу двумя вещами: копирайтом и строкой атрибуции. Правила для всех продуктов — в разделе [Подвал и атрибуция](/ru/brand/attribution/).
+
+<Preview title="Подвал" split>
+  <Footer lang="ru" year={2026} note="Без трекеров и cookies." />
+</Preview>
+
+<Preview title="По центру (узкие страницы, 404)" layout="column">
+  <Footer lang="ru" year={2026} center />
+</Preview>
+
+## Анатомия
+
+1. **Линия** — 1 px `border.subtle` сверху, отступ 24 px до текста.
+2. **Слева** — `© {год} Albert Green`, необязательная заметка через средний пункт. Год — текущий.
+3. **Справа** — `Created with ♥ by Albert Green`; сердце в `text.emphasis`, имя — ссылка на albertgreen.life в `text.primary`.
+4. **Шрифт** — моно `caption`, трекинг `.04em`, `text.secondary`. На телефоне переносится в две строки; для узких страниц — вариант по центру.
+
+## Состояния
+
+Единственный интерактивный элемент — ссылка: `text.primary` в покое, `text.signal` при наведении, циановое кольцо фокуса 2 px.
+
+## Доступность
+
+- `<footer>` (ориентир `contentinfo`) — один на страницу.
+- Сердце — `aria-hidden`, вместо него скрытый текст «love»; строка помечена `lang="en"`, чтобы на русских страницах она произносилась правильно.
+- Имя ссылки — «Albert Green»: конкретное и уникальное на странице; `rel="author"` описывает связь.
+- Текст подвала — `text.secondary`: 5,9:1 на тёмном фоне, 8,4:1 на светлом.
+
+## Код
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+<Footer lang="ru" note="Без трекеров и cookies." />
+<Footer lang="ru" center />
+```
+  </TabItem>
+  <TabItem label="HTML">
+```html
+<footer class="ag-footer">
+  <span>© 2026 Albert Green · Без трекеров и cookies.</span>
+  <span lang="en">Created with <span class="ag-footer__heart" aria-hidden="true">♥</span><span class="ag-sr-only">love</span>
+    by <a href="https://albertgreen.life" rel="author">Albert Green</a></span>
+</footer>
+```
+  </TabItem>
+</Tabs>

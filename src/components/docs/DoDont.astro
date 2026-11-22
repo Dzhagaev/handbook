@@ -1,0 +1,13 @@
+---
+import { langOf, pick } from '../../lib/i18n';
+interface Props { kind: 'do' | 'dont'; title: string; bg?: 'dark' | 'light' | 'plate' }
+const { kind, title, bg } = Astro.props;
+const lang = langOf(Astro);
+const label = kind === 'do' ? pick(lang, 'Do', 'Да') : pick(lang, 'Don’t', 'Нет');
+const stageBg = bg === 'light' ? 'var(--ag-color-ink-0)' : bg === 'plate' ? 'var(--ag-color-ink-875)' : bg === 'dark' ? 'var(--ag-color-ink-950)' : undefined;
+---
+
+<div class="doc-dd__item not-content" data-kind={kind}>
+  <div class="doc-dd__stage" style={stageBg ? `background:${stageBg}` : undefined} data-theme={bg === 'light' ? 'light' : bg ? 'dark' : undefined}><slot /></div>
+  <div class="doc-dd__text"><strong>{label}</strong>{title}</div>
+</div>

@@ -1,0 +1,151 @@
+---
+title: Логотип
+description: Wordmark ALBERT GREEN. и монограмма AG. — построение, охранное поле, минимальные размеры, цветовые версии и ошибки.
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import LogoTile from '~/components/docs/LogoTile.astro';
+import ClearSpace from '~/components/docs/ClearSpace.astro';
+import Grid from '~/components/docs/Grid.astro';
+import Preview from '~/components/docs/Preview.astro';
+import DoDont from '~/components/docs/DoDont.astro';
+import DoDontGrid from '~/components/docs/DoDontGrid.astro';
+
+У айдентики два знака: **wordmark** `ALBERT GREEN.` и **монограмма** `AG.`. Оба набраны Bebas Neue и оба заканчиваются точкой цвета Signal Cyan — подписью бренда. «Точка — значит готово»: инструкция, которая скомпилировалась.
+
+Все файлы логотипа — **SVG с кривыми**, сгенерированные из self-hosted Bebas Neue с кернингом через HarfBuzz (`npm run logos`). Они выглядят одинаково без установленных шрифтов. Никогда не набирайте логотип живым текстом.
+
+## Wordmark
+
+Основной знак. Используйте везде, где хватает места: шапки сайтов, документы, слайды, баннер в почте.
+
+<Grid min="20rem">
+  <LogoTile file="wordmark-horizontal-gradient-on-dark" label="Горизонтальный — градиент на тёмном" bg="dark" png="wordmark-horizontal-gradient-on-dark@2x" />
+  <LogoTile file="wordmark-stacked-gradient-on-dark" label="В две строки — градиент на тёмном" bg="dark" width="48%" png="wordmark-stacked-gradient-on-dark@2x" />
+</Grid>
+
+- **Горизонтальный** (в одну строку) — по умолчанию.
+- **В две строки** (интерлиньяж .86 — как в hero на albertgreen.life) — для квадратных и узких мест: шапки профилей, постеры, рамка портрета.
+- Градиент — **фирменный** (`--ag-gradient-signature`, 120°, `#ffffff → #d9d6ff → #6c63ff → #00d4ff`) на всю композицию. Точка всегда сплошная Signal Cyan `#00d4ff` и в градиент не входит.
+
+## Монограмма
+
+`AG.` — для аватаров, фавиконок, иконок приложений, соцсетей и везде, где wordmark вышел бы меньше минимального размера.
+
+<Grid min="13rem">
+  <LogoTile file="monogram-gradient-on-dark" label="Монограмма — цвет" bg="dark" width="7rem" png="monogram-512" />
+  <LogoTile file="monogram-white" label="Монограмма — белая" bg="violet" width="7rem" png="monogram-white-512" />
+  <LogoTile file="monogram-dark" label="Монограмма — тёмная" bg="light" width="7rem" png="monogram-dark-512" />
+  <LogoTile file="favicon-16" label="Фавикон 16 px (без точки)" bg="dark" width="4rem" png="favicon-16" />
+</Grid>
+
+Цветная монограмма стоит на **плашке**: `--ag-color-ink-875` (`#070c1c`), обводка 2 px Electric Indigo с прозрачностью 70 % и скругление **22 %** стороны (14 px на плитке 64 px, `--ag-radius-plate`).
+
+<Aside type="note" title="Одно исключение: 16 px">
+На 16 px точка превращается в шум, поэтому фавикон — `AG` без точки. Это единственное место, где точку можно убрать. Все знаки **от 32 px** (включая знак в почтовой подписи, который сейчас `AG`) — с точкой: `AG.`.
+</Aside>
+
+## Охранное поле
+
+Оставляйте свободное поле в **две высоты точки** с каждой стороны — примерно половину ширины буквы A. В него ничего не заходит: ни текст, ни края, ни другие логотипы.
+
+<Preview title="Охранное поле = 2 × высота точки" layout="center">
+  <ClearSpace file="wordmark-horizontal-gradient-on-dark" height={56} label="2 × точка" />
+  <ClearSpace file="monogram-gradient-on-dark" height={72} label="2 × точка" />
+</Preview>
+
+## Минимальный размер
+
+| Знак | Экран | Печать |
+| --- | --- | --- |
+| Wordmark горизонтальный | **96 px** ширины | 25 мм |
+| Wordmark в две строки | 64 px ширины | 18 мм |
+| Монограмма `AG.` | 24 px (лучше 32 px) | 8 мм |
+| Фавикон `AG` | 16 px | — |
+
+Если места меньше минимума — переходите на следующий, меньший знак, а не уменьшайте дальше.
+
+<Preview title="Минимальные размеры, 1:1" layout="row">
+  <img src="/brand/logo/wordmark-horizontal-gradient-on-dark.svg" alt="Wordmark, 96 px" width="96" style="width:96px;height:auto" />
+  <img src="/brand/logo/wordmark-stacked-gradient-on-dark.svg" alt="Wordmark в две строки, 64 px" width="64" style="width:64px;height:auto" />
+  <img src="/brand/logo/monogram-gradient-on-dark.svg" alt="Монограмма, 32 px" width="32" height="32" />
+  <img src="/brand/logo/favicon-16.svg" alt="Фавикон, 16 px" width="16" height="16" />
+</Preview>
+
+## Цветовые версии
+
+Версию выбирает фон, а не вкус.
+
+<Grid min="20rem">
+  <LogoTile file="wordmark-horizontal-gradient-on-dark" label="Градиент — тёмные фоны (основная)" bg="dark" png="wordmark-horizontal-gradient-on-dark@2x" />
+  <LogoTile file="wordmark-horizontal-gradient-on-light" label="Индиго → циан — светлые фоны" bg="light" png="wordmark-horizontal-gradient-on-light@2x" />
+  <LogoTile file="wordmark-horizontal-white" label="Белая — фото, цветные плашки" bg="violet" png="wordmark-horizontal-white@2x" />
+  <LogoTile file="wordmark-horizontal-dark" label="Тёмная #0b1020 — бумага, печать" bg="paper" png="wordmark-horizontal-dark@2x" />
+</Grid>
+
+| Фон | Версия | Почему |
+| --- | --- | --- |
+| Глубокий космос `#020409` – `#0b1222` | Фирменный градиент | Белому началу градиента нужен тёмный фон. |
+| Белый / бумага | Градиент `on-light` (`violet.600 → cyan.700`) или моно тёмная | Фирменный градиент начинается с белого и пропадает на бумаге. |
+| Фото, фирменный фиолетовый, пёстрые фоны | Моно белая, на пёстром — на плашке | Градиенты спорят с изображением. |
+| Печать в одну краску, тиснение, лазер | Моно тёмная или моно белая | В однокрасочных процессах градиентов нет. |
+
+## Ошибки
+
+<DoDontGrid>
+  <DoDont kind="dont" title="Растягивать, сжимать или наклонять знак." bg="dark">
+    <img src="/brand/logo/wordmark-horizontal-gradient-on-dark.svg" alt="" style="width:80%;transform:scaleX(1.35) scaleY(.8)" />
+  </DoDont>
+  <DoDont kind="dont" title="Убирать точку из wordmark." bg="dark">
+    <img src="/brand/logo/wordmark-horizontal-gradient-on-dark.svg" alt="" style="width:80%;clip-path:inset(0 3.6% 0 0)" />
+  </DoDont>
+  <DoDont kind="dont" title="Ставить фирменный градиент на светлый фон." bg="light">
+    <img src="/brand/logo/wordmark-horizontal-gradient-on-dark.svg" alt="" style="width:80%" />
+  </DoDont>
+  <DoDont kind="dont" title="Перенабирать имя другим шрифтом или начертанием." bg="dark">
+    <span style="font-family:Georgia,serif;font-style:italic;font-size:1.9rem;background:var(--ag-gradient-signature);-webkit-background-clip:text;background-clip:text;color:transparent">Albert Green.</span>
+  </DoDont>
+  <DoDont kind="dont" title="Добавлять обводки, тени и эффекты, кроме фирменного свечения." bg="dark">
+    <img src="/brand/logo/wordmark-horizontal-gradient-on-dark.svg" alt="" style="width:80%;filter:drop-shadow(4px 4px 0 var(--ag-color-rose-500)) drop-shadow(-2px -2px 0 var(--ag-color-mint-500))" />
+  </DoDont>
+  <DoDont kind="dont" title="Ставить знак на пёстрое фото без плашки." bg="dark">
+    <div style="display:grid;place-items:center;width:100%;height:7rem;border-radius:8px;background:repeating-conic-gradient(from 20deg,var(--ag-color-rose-500) 0 12deg,var(--ag-color-cyan-500) 12deg 30deg,var(--ag-color-mint-500) 30deg 41deg,var(--ag-color-violet-500) 41deg 60deg)"><img src="/brand/logo/wordmark-horizontal-white.svg" alt="" style="width:70%" /></div>
+  </DoDont>
+  <DoDont kind="do" title="На пёстром фоне — монограмма на своей плашке." bg="dark">
+    <div style="display:grid;place-items:center;width:100%;height:7rem;border-radius:8px;background:repeating-conic-gradient(from 20deg,var(--ag-color-rose-500) 0 12deg,var(--ag-color-cyan-500) 12deg 30deg,var(--ag-color-mint-500) 30deg 41deg,var(--ag-color-violet-500) 41deg 60deg)"><img src="/brand/logo/monogram-gradient-on-dark.svg" alt="" style="width:4.5rem" /></div>
+  </DoDont>
+  <DoDont kind="do" title="На бумаге — градиент on-light или моно тёмная." bg="light">
+    <img src="/brand/logo/wordmark-horizontal-gradient-on-light.svg" alt="" style="width:80%" />
+  </DoDont>
+</DoDontGrid>
+
+## Как использовать файлы
+
+<Tabs>
+  <TabItem label="HTML">
+```html
+<a href="https://albertgreen.life" aria-label="Albert Green — на главную">
+  <img src="/brand/logo/wordmark-horizontal-gradient-on-dark.svg"
+       alt="Albert Green" width="229" height="36" />
+</a>
+```
+  </TabItem>
+  <TabItem label="С учётом темы">
+```html
+<picture>
+  <source srcset="/brand/logo/wordmark-horizontal-gradient-on-light.svg"
+          media="(prefers-color-scheme: light)" />
+  <img src="/brand/logo/wordmark-horizontal-gradient-on-dark.svg" alt="Albert Green" />
+</picture>
+```
+  </TabItem>
+  <TabItem label="Фавиконки">
+```html
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/brand/png/monogram-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/brand/png/monogram-180.png" />
+```
+  </TabItem>
+</Tabs>
+
+После смены шрифта или цвета пересоберите всё командой `npm run logos` (Python: `fonttools`, `brotli`, `uharfbuzz`; PNG — через `sharp`). Полный список файлов — в разделе [Ассеты и загрузки](/ru/assets/).

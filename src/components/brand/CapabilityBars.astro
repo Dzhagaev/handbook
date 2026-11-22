@@ -1,0 +1,19 @@
+---
+import Icon from './Icon.astro';
+interface Props { title?: string; items: { label: string; value: number }[] }
+const { title = '~/capabilities', items } = Astro.props;
+---
+
+<figure class="ag-terminal" style="margin:0">
+  <figcaption class="ag-terminal__bar"><Icon name="pulse" /><span>{title}</span></figcaption>
+  <div class="ag-bars">
+    {items.map((it) => (
+      <div class="ag-bar">
+        <div class="ag-bar__label"><span>{it.label}</span><b>{it.value}</b></div>
+        <div class="ag-bar__track" role="meter" aria-label={it.label} aria-valuemin="0" aria-valuemax="100" aria-valuenow={it.value}>
+          <i class="ag-bar__fill" style={`--value:${it.value}%`} />
+        </div>
+      </div>
+    ))}
+  </div>
+</figure>

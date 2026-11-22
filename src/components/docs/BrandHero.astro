@@ -1,0 +1,70 @@
+---
+import Button from '../brand/Button.astro';
+import StatusPill from '../brand/StatusPill.astro';
+import NodeNetwork from '../brand/NodeNetwork.astro';
+import { langOf, pick } from '../../lib/i18n';
+const lang = langOf(Astro);
+const base = lang === 'ru' ? '/ru' : '';
+---
+
+<section class="hero not-content">
+  <div class="hero__text">
+    <p class="ag-eyebrow">{pick(lang, 'Brand guidelines · Design system', 'Бренд-гайд · Дизайн-система')}</p>
+    <h1 class="hero__name" id="_top" lang="en"><span class="g">ALBERT</span><br /><span class="g">GREEN</span><b>.</b></h1>
+    <p class="hero__lead">
+      {pick(
+        lang,
+        'One source of truth for how Albert Green looks, sounds, and ships: logo, color, type, voice, design tokens, and production-ready components.',
+        'Единый источник правды о том, как Albert Green выглядит, звучит и выпускает продукты: логотип, цвет, шрифты, голос, дизайн-токены и готовые компоненты.',
+      )}
+    </p>
+    <div class="hero__cta">
+      <Button href={`${base}/brand/logo/`} icon="arrow">{pick(lang, 'Start with the logo', 'Начать с логотипа')}</Button>
+      <Button href={`${base}/system/tokens/`} variant="secondary">{pick(lang, 'Use the tokens', 'Подключить токены')}</Button>
+    </div>
+    <div class="hero__meta">
+      <StatusPill state="busy">{pick(lang, 'Draft v1.0 — pending final approval', 'Черновик v1.0 — ждёт финального утверждения')}</StatusPill>
+    </div>
+  </div>
+  <div class="hero__art" aria-hidden="true">
+    <div class="frame">
+      <NodeNetwork seed={11} class="net" />
+      <img class="mono" src="/brand/logo/monogram-gradient-on-dark.svg" alt="" width="160" height="160" />
+      <span class="cap"><b>sys</b>.brand()</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); gap: 3rem; align-items: center;
+    padding-block: 1.5rem 3rem;
+  }
+  .hero__name {
+    margin: 0 0 1.5rem; font-family: var(--ag-font-family-display); font-weight: 400;
+    font-size: clamp(4.2rem, 9vw, 8.5rem); line-height: var(--ag-font-line-height-display-xl); letter-spacing: var(--ag-font-tracking-display-xl);
+    color: var(--ag-color-text-primary);
+  }
+  .hero__name .g { background: var(--ag-gradient-brand); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+  .hero__name b { font-weight: inherit; color: var(--ag-color-text-signal); }
+  .hero__lead { max-width: 34rem; margin: 0; font-size: var(--ag-font-size-body-lg); font-weight: 300; line-height: var(--ag-font-line-height-body-lg); color: var(--ag-color-text-secondary); }
+  .hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .hero__meta { margin-top: 1.5rem; }
+  .hero__art { justify-self: center; width: min(100%, 22rem); }
+  .frame {
+    position: relative; aspect-ratio: 4 / 4.6; border-radius: var(--ag-radius-sm); overflow: hidden;
+    border: 1px solid var(--ag-color-alpha-violet-700);
+    box-shadow: var(--ag-shadow-glow), var(--ag-shadow-card);
+  }
+  .net { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .mono { position: absolute; left: 50%; top: 50%; width: 42%; height: auto; transform: translate(-50%, -50%); filter: drop-shadow(0 0 30px var(--ag-color-alpha-violet-420)); }
+  .cap { position: absolute; left: 1rem; top: 0.85rem; font-family: var(--ag-font-family-mono); font-size: 0.7rem; color: var(--ag-color-text-secondary); }
+  .cap b { color: var(--ag-color-text-signal); font-weight: 400; }
+  @media (max-width: 60rem) {
+    .hero { grid-template-columns: 1fr; gap: 2rem; }
+    .hero__art { justify-self: start; width: min(100%, 18rem); }
+  }
+  @media (max-width: 30rem) {
+    .hero__cta :global(.ag-btn) { flex: 1 1 100%; }
+  }
+</style>

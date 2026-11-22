@@ -1,0 +1,12 @@
+---
+import Eyebrow from './Eyebrow.astro';
+interface Props { eyebrow: string; level?: 2 | 3; center?: boolean; lead?: string }
+const { eyebrow, level = 2, center = false, lead } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+---
+
+<header class:list={['ag-section-heading', center && 'ag-section-heading--center']}>
+  <Eyebrow center={center}>{eyebrow}</Eyebrow>
+  <H class="ag-heading"><slot /></H>
+  {lead && <p class="ag-lead">{lead}</p>}
+</header>

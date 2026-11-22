@@ -1,0 +1,58 @@
+---
+import { byPath, str } from '../../lib/tokens';
+import { langOf, pick } from '../../lib/i18n';
+const lang = langOf(Astro);
+type Row = { key: string; name: string; family: 'display' | 'body' | 'mono'; weight: number; upper?: boolean; tracking?: string; en: string; ru: string; use: [string, string] };
+const rows: Row[] = [
+  { key: 'display-xl', name: 'display.xl', family: 'display', weight: 600, upper: true, tracking: 'display-xl', en: 'Albert Green.', ru: 'Альберт Грин.', use: ['Hero name, one per page', 'Имя в hero, одно на страницу'] },
+  { key: 'display-lg', name: 'display.lg', family: 'display', weight: 600, tracking: 'heading', upper: true, en: 'Have a complex system in mind?', ru: 'Есть сложная задача?', use: ['Closing headline', 'Финальный заголовок'] },
+  { key: 'heading-1', name: 'heading.1', family: 'display', weight: 600, tracking: 'heading', upper: true, en: 'Products in production', ru: 'Продукты в продакшене', use: ['Section heading (H2)', 'Заголовок секции (H2)'] },
+  { key: 'heading-2', name: 'heading.2', family: 'display', weight: 600, tracking: 'heading', upper: true, en: 'Systems that hold up', ru: 'Системы, которые держат нагрузку', use: ['Sub-section, page title in docs', 'Подсекция, заголовок страницы доков'] },
+  { key: 'heading-3', name: 'heading.3', family: 'body', weight: 600, en: 'Backend at scale', ru: 'Бэкенд под нагрузкой', use: ['Card and block titles', 'Заголовки карточек и блоков'] },
+  { key: 'body-lg', name: 'body.lg', family: 'body', weight: 300, en: 'I design and build complex systems — from the database schema to the edge.', ru: 'Проектирую и строю сложные системы — от схемы базы данных до edge.', use: ['Lead paragraph', 'Лид-абзац'] },
+  { key: 'body-md', name: 'body.md', family: 'body', weight: 400, en: 'APIs, queues, workers, and data pipelines that chew through tens of millions of records a day.', ru: 'API, очереди, воркеры и пайплайны, которые перемалывают десятки миллионов записей в сутки.', use: ['Running text', 'Основной текст'] },
+  { key: 'body-sm', name: 'body.sm', family: 'body', weight: 400, en: 'Containers, CI/CD, monitoring and alerting, encrypted backups.', ru: 'Контейнеры, CI/CD, мониторинг и алерты, шифрованные бэкапы.', use: ['Card copy, captions — the smallest running text', 'Текст карточек — минимальный для абзацев'] },
+  { key: 'label', name: 'label.mono', family: 'mono', weight: 700, upper: true, tracking: 'label', en: 'Selected work', ru: 'Избранные проекты', use: ['Eyebrow, cyan', 'Надзаголовок, циан'] },
+  { key: 'label-sm', name: 'label.mono-sm', family: 'mono', weight: 700, upper: true, tracking: 'label-sm', en: 'View work →', ru: 'Смотреть проекты →', use: ['Buttons, card headings', 'Кнопки, заголовки карточек'] },
+  { key: 'caption', name: 'caption.mono', family: 'mono', weight: 400, tracking: 'caption', en: '~ $ sys.architecture()', ru: '~ $ состояние: в продакшене', use: ['Captions, meta, terminal labels', 'Подписи, мета, терминальные метки'] },
+];
+---
+
+<div class="not-content">
+  {
+    rows.map((r) => {
+      const size = str(byPath(`font.size.${r.key}`)?.value);
+      const lh = byPath(`font.line-height.${r.key}`)?.value as number | undefined;
+      const tr = r.tracking ? str(byPath(`font.tracking.${r.tracking}`)?.value) : '0';
+      const style = (ru: boolean) =>
+        [
+          `font-family:var(--ag-font-family-${r.family})`,
+          `font-size:var(--ag-font-size-${r.key})`,
+          `line-height:${lh ?? 1.4}`,
+          `font-weight:${r.weight}`,
+          'font-synthesis-weight:none',
+          `letter-spacing:${ru && r.family === 'display' ? 'var(--ag-font-tracking-heading-ru)' : tr}`,
+          r.upper ? 'text-transform:uppercase' : '',
+          r.family === 'mono' && r.key !== 'caption' ? 'color:var(--ag-color-text-signal)' : '',
+          r.key.startsWith('body-lg') ? 'color:var(--ag-color-text-secondary)' : '',
+          r.key === 'display-xl' ? 'background:var(--ag-gradient-brand);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent' : '',
+        ].filter(Boolean).join(';');
+      return (
+        <div class="doc-type">
+          <div class="doc-type__meta">
+            <b>{r.name}</b>
+            {size}
+            <br />
+            lh {lh ?? '—'} · {r.weight} · ls {tr}
+            <br />
+            {pick(lang, r.use[0], r.use[1])}
+          </div>
+          <div class="doc-type__samples">
+            <p lang="en" style={style(false)}>{r.en}</p>
+            <p lang="ru" style={style(true)}>{r.ru}</p>
+          </div>
+        </div>
+      );
+    })
+  }
+</div>

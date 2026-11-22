@@ -1,0 +1,74 @@
+---
+title: Ассеты и загрузки
+description: Файлы логотипа (SVG, PNG), дизайн-токены, шрифты и картинки для соцсетей.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import LogoTile from '~/components/docs/LogoTile.astro';
+import Grid from '~/components/docs/Grid.astro';
+
+Всё ниже раздаётся с этого сайта. Правый клик → «Сохранить ссылку как…» или используйте ссылки напрямую.
+
+## Логотип — SVG (в кривых, без зависимости от шрифтов)
+
+| Файл | Где |
+| --- | --- |
+| [`wordmark-horizontal-gradient-on-dark.svg`](/brand/logo/wordmark-horizontal-gradient-on-dark.svg) | Основной wordmark на тёмном |
+| [`wordmark-horizontal-gradient-on-light.svg`](/brand/logo/wordmark-horizontal-gradient-on-light.svg) | Wordmark на светлом |
+| [`wordmark-horizontal-white.svg`](/brand/logo/wordmark-horizontal-white.svg) | Моно белый |
+| [`wordmark-horizontal-dark.svg`](/brand/logo/wordmark-horizontal-dark.svg) | Моно тёмный `#0b1020` |
+| [`wordmark-stacked-gradient-on-dark.svg`](/brand/logo/wordmark-stacked-gradient-on-dark.svg) | В две строки, тёмный фон |
+| [`wordmark-stacked-gradient-on-light.svg`](/brand/logo/wordmark-stacked-gradient-on-light.svg) | В две строки, светлый фон |
+| [`wordmark-stacked-white.svg`](/brand/logo/wordmark-stacked-white.svg) | В две строки, моно белый |
+| [`wordmark-stacked-dark.svg`](/brand/logo/wordmark-stacked-dark.svg) | В две строки, моно тёмный |
+| [`monogram-gradient-on-dark.svg`](/brand/logo/monogram-gradient-on-dark.svg) | `AG.` на плашке — аватары, иконки приложений |
+| [`monogram-white.svg`](/brand/logo/monogram-white.svg) | `AG.` моно белая |
+| [`monogram-dark.svg`](/brand/logo/monogram-dark.svg) | `AG.` моно тёмная |
+| [`favicon-16.svg`](/brand/logo/favicon-16.svg) | `AG` (без точки) — только фавикон 16 px |
+
+<Grid min="12rem">
+  <LogoTile file="monogram-gradient-on-dark" label="Монограмма" width="5rem" png="monogram-512" />
+  <LogoTile file="wordmark-stacked-gradient-on-dark" label="В две строки" width="60%" png="wordmark-stacked-gradient-on-dark@2x" />
+  <LogoTile file="wordmark-stacked-dark" label="В две строки, тёмный" bg="light" width="60%" png="wordmark-stacked-dark@2x" />
+</Grid>
+
+## Логотип — PNG
+
+| Файл | Размер |
+| --- | --- |
+| [`monogram-512.png`](/brand/png/monogram-512.png) | 512 × 512 — аватары в соцсетях |
+| [`monogram-180.png`](/brand/png/monogram-180.png) | 180 × 180 — Apple touch icon |
+| [`monogram-32.png`](/brand/png/monogram-32.png) | 32 × 32 — запасной фавикон |
+| [`favicon-16.png`](/brand/png/favicon-16.png) | 16 × 16 |
+| [`monogram-white-512.png`](/brand/png/monogram-white-512.png) · [`monogram-dark-512.png`](/brand/png/monogram-dark-512.png) | 512 × 512, прозрачный фон |
+| [`wordmark-horizontal-gradient-on-dark@2x.png`](/brand/png/wordmark-horizontal-gradient-on-dark@2x.png) | 1600 px, прозрачный фон |
+| [`wordmark-horizontal-gradient-on-light@2x.png`](/brand/png/wordmark-horizontal-gradient-on-light@2x.png) | 1600 px, прозрачный фон |
+| [`wordmark-horizontal-white@2x.png`](/brand/png/wordmark-horizontal-white@2x.png) · [`wordmark-horizontal-dark@2x.png`](/brand/png/wordmark-horizontal-dark@2x.png) | 1600 px, прозрачный фон |
+| [`wordmark-stacked-gradient-on-dark@2x.png`](/brand/png/wordmark-stacked-gradient-on-dark@2x.png) · [`wordmark-stacked-dark@2x.png`](/brand/png/wordmark-stacked-dark@2x.png) | 800 px, прозрачный фон |
+
+## Соцсети
+
+| Файл | Размер |
+| --- | --- |
+| [`og.jpg`](/brand/og.jpg) | 1200 × 630 — Open Graph / карточка X |
+| [`email-banner.jpg`](/brand/email-banner.jpg) | Баннер для почтовой подписи |
+
+## Токены
+
+Собираются командой `npm run tokens` в `dist/` репозитория (этим сайтом не раздаются):
+
+- `dist/tokens.css` — CSS custom properties, тёмная и светлая темы
+- `dist/tokens.scss` — SCSS-переменные и карты тем
+- `dist/tokens.js` — ES-модуль
+- `dist/tokens.json`, `dist/tokens.light.json` — плоский JSON
+- `dist/tailwind-preset.js` — пресет Tailwind v3
+
+Как подключать — на странице [Токены](/ru/system/tokens/).
+
+## Шрифты
+
+Self-hosted WOFF2-сабсеты лежат в `src/assets/fonts/`, правила `@font-face` — в `src/styles/fonts.css`. Все семейства — под SIL Open Font License 1.1: Bebas Neue, Oswald, Outfit, Manrope, JetBrains Mono.
+
+<Aside type="caution" title="Лицензия">
+Код и токены — MIT. Логотипы, имя «Albert Green», монограмма и фотографии — **все права защищены**: используйте их только для обозначения Albert Green и его работ, без изменений и по этому гайду.
+</Aside>

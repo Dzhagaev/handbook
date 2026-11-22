@@ -1,0 +1,32 @@
+---
+import { group, onColor, ratio, str } from '../../lib/tokens';
+interface Props { scale: string; title: string; description?: string; keyStep?: string }
+const { scale, title, description, keyStep = '500' } = Astro.props;
+const steps = group(`color.${scale}`);
+---
+
+<section class="doc-scale not-content" aria-label={title}>
+  <div class="doc-scale__head">
+    <span class="doc-scale__name">{title}</span>
+    {description && <span class="doc-scale__desc">{description}</span>}
+  </div>
+  <div class="doc-scale__row" style={`--cols:${steps.length > 11 ? 8 : steps.length}`}>
+    {
+      steps.map((t) => {
+        const hex = str(t.value);
+        const fg = onColor(hex);
+        const step = t.path.split('.').at(-1);
+        return (
+          <div class:list={['doc-swatch', step === keyStep && 'doc-swatch--key']} style={`background:${hex};color:${fg}`} title={`--${t.name}`}>
+            <b>{step}</b>
+            <span>
+              {hex}
+              <br />
+              {Math.max(ratio(hex, '#ffffff'), ratio(hex, '#020409')).toFixed(1)}:1
+            </span>
+          </div>
+        );
+      })
+    }
+  </div>
+</section>

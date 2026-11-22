@@ -1,0 +1,58 @@
+---
+/** Semantic colour roles: dark + light value, role, and worst-case contrast from dist/contrast.json. */
+import { all, contrast, lightValue, onColor, str } from '../../lib/tokens';
+import { langOf, pick } from '../../lib/i18n';
+interface Props { prefix: string }
+const { prefix } = Astro.props;
+const lang = langOf(Astro);
+const prefixes = prefix.split(',').map((x) => x.trim());
+const rows = all.filter((t) => t.layer === 'semantic' && t.type === 'color' && prefixes.some((p) => t.path.startsWith(p + '.')));
+const worst = (path: string, theme: string) => {
+  const r = contrast.filter((c) => c.fg === path && c.theme === theme);
+  return r.length ? r.reduce((a, b) => (a.ratio < b.ratio ? a : b)) : undefined;
+};
+const chip = (v: string) => {
+  const solid = v.length <= 7;
+  return `background:${v};color:${solid ? onColor(v) : 'var(--ag-color-text-primary)'}`;
+};
+const isText = (p: string) => p.startsWith('color.text.') && !p.endsWith('on-action');
+const sample = 'padding:.25rem .45rem;border-radius:4px;border:1px solid var(--ag-color-border-subtle)';
+---
+
+<div class="doc-grid not-content" style="--min:15rem">
+  {
+    rows.map((t) => {
+      const d = str(t.value);
+      const l = str(lightValue(t.name) ?? t.value);
+      const wd = worst(t.path, 'dark');
+      const wl = worst(t.path, 'light');
+      return (
+        <div class="doc-token-card">
+          <div style="display:grid;grid-template-columns:1fr 1fr">
+            <div class="doc-token-card__chip" data-theme="dark" style="background:var(--ag-color-bg-canvas)">
+              {isText(t.path) ? <span class="txt" style={`color:${d}`}>Aa<small>{d}</small></span> : <span style={chip(d) + ';' + sample}>{d}</span>}
+            </div>
+            <div class="doc-token-card__chip" data-theme="light" style="background:var(--ag-color-bg-canvas)">
+              {isText(t.path) ? <span class="txt" style={`color:${l}`}>Aa<small>{l}</small></span> : <span style={chip(l) + ';' + sample}>{l}</span>}
+            </div>
+          </div>
+          <div class="doc-token-card__meta">
+            <code>--{t.name}</code>
+            <span>{t.description}</span>
+            {(wd || wl) && (
+              <span class="ag-mono" style="font-size:.7rem">
+                {pick(lang, 'min contrast', 'мин. контраст')} · {wd ? `${pick(lang, 'dark', 'тёмная')} ${wd.ratio}` : ''}{wd && wl ? ' / ' : ''}
+                {wl ? `${pick(lang, 'light', 'светлая')} ${wl.ratio}` : ''} {(wd?.pass ?? true) && (wl?.pass ?? true) ? '✓' : '✗'}
+              </span>
+            )}
+          </div>
+        </div>
+      );
+    })
+  }
+</div>
+
+<style>
+  .txt { display: flex; flex-direction: column; font-family: var(--ag-font-family-body); font-size: 1.9rem; font-weight: 600; line-height: 1; }
+  .txt small { margin-top: 0.4rem; font-family: var(--ag-font-family-mono); font-size: 0.68rem; font-weight: 400; }
+</style>

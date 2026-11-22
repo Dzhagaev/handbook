@@ -1,0 +1,74 @@
+---
+title: Chip
+description: Compact mono tags for stacks, categories, and filters.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import Chip from '~/components/brand/Chip.astro';
+
+Chips label things: a technology in a stack list, a category on a project, an active filter.
+
+<Preview title="Chips" split>
+  <ul class="ag-chips" aria-label="Backend stack">
+    <li><Chip>Django</Chip></li>
+    <li><Chip>FastAPI</Chip></li>
+    <li><Chip>PostgreSQL</Chip></li>
+    <li><Chip>Kafka</Chip></li>
+    <li><Chip>Kubernetes</Chip></li>
+  </ul>
+  <ul class="ag-chips" aria-label="Categories">
+    <li><Chip variant="signal">Fintech</Chip></li>
+    <li><Chip variant="signal">Web3</Chip></li>
+  </ul>
+</Preview>
+
+## Variants
+
+| Variant | Use | Style |
+| --- | --- | --- |
+| **Default** | Stack items, neutral tags | Mono caption, `chip.fg` (`text.secondary`), `chip.border`, `chip.bg`, pill radius |
+| **Signal** | Categories in project details | Mono 700 caps, tracking `.1em`, `text.signal`, `border.strong` |
+| **Removable** | Active filters | Default + a 18 px close button |
+
+<Preview title="Removable (filters)">
+  <Chip removable removeLabel="Remove filter: Rust">Rust</Chip>
+  <Chip removable removeLabel="Remove filter: Go">Go</Chip>
+</Preview>
+
+## Anatomy
+
+Padding `0.3rem 0.7rem`, JetBrains Mono `caption` (0.68 rem), line height 1.4, `radius.pill`, 1 px border. Chips wrap in a flex row with an 8 px gap and never truncate — if a label is too long for a chip, it shouldn’t be a chip.
+
+## States
+
+Chips are not interactive by default and have no hover state — the live site’s hover glow on stack items is retired because it suggested a click that did nothing. Removable chips have a hover and focus state on the close button only.
+
+## Accessibility
+
+- Group chips in a `<ul>` with an `aria-label` describing the set.
+- The remove button needs a full label: `aria-label="Remove filter: Rust"`, not “×”.
+- Chip text is `text.secondary` — ≥ 5.4:1 on every surface in both themes.
+
+## Code
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+<ul class="ag-chips" aria-label="Backend stack">
+  <li><Chip>Django</Chip></li>
+  <li><Chip>FastAPI</Chip></li>
+</ul>
+<Chip variant="signal">Fintech</Chip>
+<Chip removable removeLabel="Remove filter: Rust">Rust</Chip>
+```
+  </TabItem>
+  <TabItem label="HTML">
+```html
+<ul class="ag-chips" aria-label="Backend stack">
+  <li><span class="ag-chip">Django</span></li>
+</ul>
+<span class="ag-chip ag-chip--signal">Fintech</span>
+```
+  </TabItem>
+</Tabs>

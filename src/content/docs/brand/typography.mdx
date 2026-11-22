@@ -1,0 +1,94 @@
+---
+title: Typography
+description: Bebas Neue, Outfit, and JetBrains Mono — with Oswald and Manrope covering Cyrillic. Font stacks, script fallbacks, and the fluid type scale.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import TypeScale from '~/components/docs/TypeScale.astro';
+import Grid from '~/components/docs/Grid.astro';
+import DoDont from '~/components/docs/DoDont.astro';
+import DoDontGrid from '~/components/docs/DoDontGrid.astro';
+
+Three voices, each with one job. **Display** shouts in condensed capitals. **Body** explains in a calm geometric sans. **Mono** labels things the way a terminal does. Each family is paired per script so English and Russian look like the same brand.
+
+<Aside type="tip" title="Decided 2026-11-22">
+Body type stays **Outfit for Latin, Manrope for Cyrillic**. Body text is not unified on Manrope.
+</Aside>
+
+## Families
+
+<div class="not-content" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin-block:1.5rem">
+  <div class="ag-card">
+    <span class="ag-project__tag">Display</span>
+    <span style="font-family:var(--ag-font-family-display);font-size:4rem;line-height:1;color:var(--ag-color-text-primary)">Aa Яя</span>
+    <p class="ag-card__body"><b>Bebas Neue</b> 400 (Latin) → <b>Oswald</b> 500/600 (Cyrillic). Always uppercase.</p>
+  </div>
+  <div class="ag-card">
+    <span class="ag-project__tag">Body</span>
+    <span style="font-family:var(--ag-font-family-body);font-weight:300;font-size:4rem;line-height:1;color:var(--ag-color-text-primary)">Aa Яя</span>
+    <p class="ag-card__body"><b>Outfit</b> 300–700 (Latin) → <b>Manrope</b> 300–700 (Cyrillic).</p>
+  </div>
+  <div class="ag-card">
+    <span class="ag-project__tag">Mono</span>
+    <span style="font-family:var(--ag-font-family-mono);font-size:3.4rem;line-height:1.1;color:var(--ag-color-text-primary)">Aa Яя</span>
+    <p class="ag-card__body"><b>JetBrains Mono</b> 400/700 — one family for both scripts.</p>
+  </div>
+</div>
+
+## Stacks and script fallbacks
+
+Fonts are self-hosted WOFF2 subsets with `unicode-range`, exactly like albertgreen.life. The browser downloads only the scripts a page uses: an English page never fetches Oswald or Manrope; a Russian page fetches them for Cyrillic glyphs and still uses Bebas, Outfit, and JetBrains Mono for Latin words, numbers, and punctuation.
+
+| Token | Stack | Latin | Cyrillic |
+| --- | --- | --- | --- |
+| `font.family.display` | `'Bebas Neue', 'Oswald', 'Arial Narrow', sans-serif` | Bebas Neue 400 | Oswald 500 / 600 |
+| `font.family.body` | `'Outfit', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif` | Outfit 300–700 | Manrope 300–700 |
+| `font.family.mono` | `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace` | JetBrains Mono 400 / 700 | JetBrains Mono 400 / 700 |
+
+<Aside type="note" title="Fake bold is off">
+Bebas Neue ships one weight. Display styles request weight 600 (so Oswald uses its real SemiBold for Cyrillic) and set `font-synthesis-weight: none`, so Latin never gets a smeared synthetic bold. Cyrillic display text is a touch wider — tracking drops from `.03em` to `.01em` under `:lang(ru)`.
+</Aside>
+
+## Type scale
+
+A fluid scale on a 16 px root. Body and UI sizes step by roughly **1.25 (major third)**; display sizes are freer and scale with the viewport through `clamp()`. Each row shows the English and Russian sample in the real tokens.
+
+<TypeScale />
+
+## Rules
+
+- **Minimum sizes.** Running text never goes below `body.sm` (0.9 rem ≈ 14.4 px). Only mono caps may go down to `caption` (0.68 rem ≈ 11 px).
+- **Uppercase is for display and mono labels only.** Never set body copy in caps.
+- **Line length.** Keep paragraphs to `layout.prose` (680 px, about 70 characters).
+- **Weights.** Body uses 300 for leads and 400 for text; 600 for card titles. Never use 300 below 1 rem.
+- **Numbers.** Stats use Bebas Neue with tabular figures. Write `33.8M+`, `580+`, `~5M` — no spaces before units.
+- **Quotes and dashes.** English: “curly quotes” and an em dash with spaces — like this. Russian: «ёлочки» and a spaced em dash — вот так.
+
+<DoDontGrid>
+  <DoDont kind="do" title="Pair a cyan mono eyebrow with an uppercase display heading." bg="dark">
+    <div><p class="ag-eyebrow">About me</p><p class="ag-display" style="margin:0;font-size:2.4rem;line-height:1;color:var(--ag-color-ink-100)">Hard problems, <span class="ag-hl">clean</span> systems.</p></div>
+  </DoDont>
+  <DoDont kind="dont" title="Set long paragraphs in display or mono capitals." bg="dark">
+    <p style="margin:0;font-family:var(--ag-font-family-display);font-size:1.4rem;line-height:1.1;color:var(--ag-color-ink-100)">I think in data flows and failure modes and write in whatever language the problem calls for, then run my own infrastructure end to end.</p>
+  </DoDont>
+  <DoDont kind="dont" title="Mix in other typefaces, even for “just one word.”" bg="dark">
+    <p style="margin:0;font-family:Georgia,serif;font-size:2rem;font-style:italic;color:var(--ag-color-ink-100)">Systems that hold up</p>
+  </DoDont>
+</DoDontGrid>
+
+## In code
+
+```css
+.section-title {
+  font-family: var(--ag-font-family-display);
+  font-size: var(--ag-font-size-heading-1);
+  line-height: var(--ag-font-line-height-heading-1);
+  letter-spacing: var(--ag-font-tracking-heading);
+  font-weight: var(--ag-font-weight-semibold);
+  font-synthesis-weight: none;
+  text-transform: uppercase;
+}
+:lang(ru) .section-title { letter-spacing: var(--ag-font-tracking-heading-ru); }
+```
+
+Copy `src/styles/fonts.css` and the WOFF2 files from `src/assets/fonts/` to self-host. All five families are licensed under the SIL Open Font License 1.1.

@@ -1,0 +1,105 @@
+---
+title: Изображения и графика
+description: Blueprint-сетка, сеть узлов, терминальные метки, рамка портрета и подача скриншотов проектов.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import NodeNetwork from '~/components/brand/NodeNetwork.astro';
+import Chip from '~/components/brand/Chip.astro';
+import ProjectCard from '~/components/brand/ProjectCard.astro';
+import DoDont from '~/components/docs/DoDont.astro';
+import DoDontGrid from '~/components/docs/DoDontGrid.astro';
+
+Графический язык взят из самой работы: чертежи, сетевые топологии и терминалы. Всё рисуется линиями и точками в фирменных цветах на глубоком космосе — без стоковых фото, 3D-клякс и иллюстраций людей, показывающих на ноутбук.
+
+## Blueprint-сетка
+
+Квадратная сетка из волосяных линий Electric Indigo с **прозрачностью 4,5 %** (`--ag-color-grid`), ячейка **64 px** (`--ag-layout-blueprint-cell`), растворяется радиальной маской, чтобы не спорить с контентом. В этом гайде она лежит под каждой страницей и каждым превью.
+
+<Preview title="Blueprint-сетка — 64 px, α .045, радиальная маска" layout="center">
+  <div style="width:100%;height:14rem;border-radius:var(--ag-radius-md);background-image:linear-gradient(var(--ag-color-alpha-violet-200) 1px,transparent 1px),linear-gradient(90deg,var(--ag-color-alpha-violet-200) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 80%)"></div>
+</Preview>
+
+```css
+.blueprint {
+  background-image:
+    linear-gradient(var(--ag-color-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ag-color-grid) 1px, transparent 1px);
+  background-size: var(--ag-layout-blueprint-cell) var(--ag-layout-blueprint-cell);
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 85%);
+}
+```
+
+## Сеть узлов
+
+Мотив «систем»: маленькие точки, соединённые тонкими линиями. Индиго-узлы — сервисы, циановые — сигналы, редкий розовый — точка контакта с человеком. На сайте это медленная canvas-анимация за портретом, в статике — SVG.
+
+<Preview title="Сеть узлов" layout="column">
+  <div style="border-radius:var(--ag-radius-md);overflow:hidden;border:1px solid var(--ag-color-border-subtle)"><NodeNetwork seed={23} /></div>
+</Preview>
+
+- Линии 0,8–1,2 px, прозрачность 45 %. Узлы 3–8 px. Не больше ~25 узлов в кадре.
+- Анимируется только положение и медленно (циклы ≥ 10 с). При `prefers-reduced-motion` — статичный кадр.
+- Сеть всегда **позади** контента и сама по себе смысла не несёт — `aria-hidden`.
+
+## Терминальные метки
+
+Короткие моно-строки, которые обрамляют контент, как это делает shell. Это подписи, а не украшение: каждая называет то, что рядом.
+
+<Preview title="Терминальные метки">
+  <code class="ag-mono" style="font-size:.78rem;color:var(--ag-color-text-secondary)"><span style="color:var(--ag-color-text-signal)">~ $</span> whoami</code>
+  <code class="ag-mono" style="font-size:.78rem;color:var(--ag-color-text-secondary)"><span style="color:var(--ag-color-text-signal)">sys</span>.architecture()</code>
+  <code class="ag-mono" style="font-size:.78rem;color:var(--ag-color-text-secondary)">~/capabilities</code>
+  <Chip variant="signal">Инфраструктура · SRE</Chip>
+  <Chip>PostgreSQL</Chip>
+</Preview>
+
+## Портрет
+
+Портрет — вырезанное фото поверх сети узлов в рамке **4 : 4,6**: обводка 1 px Electric Indigo 70 %, фирменное свечение и тонкие световые края от циана к розовому. Моно-подпись (`sys.architecture()`) — в левом верхнем углу; бейдж с показателем может заходить на правый нижний угол.
+
+<Preview title="Рамка портрета (без фото — монограмма-заглушка)" layout="center">
+  <div style="position:relative;width:min(100%,16rem);aspect-ratio:4/4.6;border-radius:var(--ag-radius-sm);overflow:hidden;border:1px solid var(--ag-color-alpha-violet-700);box-shadow:var(--ag-shadow-glow)">
+    <NodeNetwork seed={5} class="pf-net" />
+    <img src="/brand/logo/monogram-white.svg" alt="" style="position:absolute;left:50%;top:50%;width:45%;transform:translate(-50%,-50%);opacity:.9" />
+    <span class="ag-mono" style="position:absolute;left:.8rem;top:.7rem;font-size:.68rem;color:var(--ag-color-text-secondary)"><span style="color:var(--ag-color-text-signal)">sys</span>.architecture()</span>
+  </div>
+</Preview>
+
+<Aside type="caution" title="Права на фото">
+Портрет **не** подпадает под лицензию MIT. Его можно использовать только для представления самого Albert Green — см. бренд-лицензию.
+</Aside>
+
+## Скриншоты проектов
+
+Скриншоты показывают реальные продукты в продакшене. Подача единая:
+
+- Кадр **16 : 10** от верха страницы, 1200 × 750 (плюс вариант 640 px). WebP.
+- В карточках — приглушённо (`brightness .72`, `saturate .9`), чтобы текст поверх читался; в детальном просмотре — полная яркость.
+- Поверх: моно-строка тегов (циан), название продукта (Bebas), одна строка описания и «Подробнее →» розовым.
+- Никаких мокапов устройств, наклонных перспектив и фейкового хрома браузера.
+- Если снимать нечего (инфраструктура) — используйте сеть узлов.
+
+<div class="not-content" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin-block:1.5rem">
+  <ProjectCard tag="Инфраструктура · SRE" name="Приватное облако" line="Инфраструктура на нескольких серверах, которую я проектирую и веду один — ни одного открытого origin." href="#скриншоты-проектов" more="Подробнее" />
+  <ProjectCard tag="Личный сайт · Бренд" name="albertgreen.life" line="Сайт, из которого выросла эта система." href="#скриншоты-проектов" image="/brand/og.jpg" alt="Превью albertgreen.life" more="Подробнее" />
+</div>
+
+## Соцсети и почта
+
+OG-картинка и почтовый баннер уже следуют системе: надзаголовок, wordmark, слоган с одной розовой фразой, монограмма на плашке, blueprint-сетка и полоса от индиго к циану.
+
+<div class="not-content" style="display:grid;gap:1rem;margin-block:1.5rem">
+  <img src="/brand/og.jpg" alt="OG-картинка Albert Green: надзаголовок, wordmark, слоган и монограмма AG. на тёмном фоне" width="1200" height="630" style="width:100%;height:auto;border-radius:var(--ag-radius-lg);border:1px solid var(--ag-color-border-subtle)" loading="lazy" />
+  <img src="/brand/email-banner.jpg" alt="Почтовый баннер Albert Green с градиентным wordmark и сетью узлов" style="width:100%;height:auto;border-radius:var(--ag-radius-lg);border:1px solid var(--ag-color-border-subtle)" loading="lazy" />
+</div>
+
+<DoDontGrid>
+  <DoDont kind="do" title="Рисуйте схемы фирменными линиями, узлами и моно-метками." bg="dark">
+    <div style="width:100%;border-radius:8px;overflow:hidden"><NodeNetwork seed={42} /></div>
+  </DoDont>
+  <DoDont kind="dont" title="Стоковые фото, 3D-рендеры и AI-иллюстрации «технологий»." bg="dark">
+    <div style="display:grid;place-items:center;width:100%;height:7rem;border-radius:8px;background:radial-gradient(circle at 30% 30%,var(--ag-color-rose-300),var(--ag-color-violet-800) 60%,var(--ag-color-cyan-400));color:var(--ag-color-ink-0);font-size:2.5rem">🤖💡🌐</div>
+  </DoDont>
+</DoDontGrid>

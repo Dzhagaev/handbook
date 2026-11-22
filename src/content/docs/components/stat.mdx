@@ -1,0 +1,63 @@
+---
+title: Stat
+description: A big Bebas Neue number with a short label — the brand’s favorite way to prove a point.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import Stat from '~/components/brand/Stat.astro';
+
+Stats turn claims into evidence. Use them where a number is the argument: about sections, case studies, the hero badge.
+
+<Preview title="Stats" layout="grid">
+  <Stat value="33.8M+" label="registry records synced daily" icon="db" />
+  <Stat value="580+" label="regional subdomains in production" icon="globe" />
+  <Stat value="~5M" label="requests served daily" icon="zap" />
+  <Stat value="4" label="products live in production" icon="cube" accent />
+</Preview>
+
+## Anatomy
+
+1. **Container** — same surface as a card: `card.bg`, `card.border`, `radius.lg`, 20 px padding.
+2. **Icon tile** (optional) — 44 px, cyan line icon.
+3. **Value** — display family 400, `stat.value-size` (2.4 rem; 2 rem below 760 px), tracking `.03em`, tabular figures, `stat.value-color`. The `accent` option fills it with `gradient.highlight` — use it on one stat per group at most.
+4. **Label** — 0.85 rem body, `stat.label-color` (`text.secondary`), one line, lowercase.
+
+## Writing stats
+
+- Digits and compact units: `33.8M+`, `580+`, `~5M`, `99.9%`, `<50ms`. No spaces, no “over” or “more than” — the `+` says it.
+- Label: what is being counted, plus the time unit. “requests served daily”, not “happy users.”
+- Verify every number against production before publishing.
+- In Russian: `33,8 млн+`, `~5 млн` — and make sure the label agrees in number and case.
+
+## States
+
+Stats are static. On the site they count up when scrolled into view (700 ms, `ease.out`); with reduced motion they render final values immediately. The count-up must start from the real value in HTML, so the number is correct without JavaScript.
+
+## Accessibility
+
+- Value and label are plain text in reading order — the stat makes sense when read aloud (“33.8M+ registry records synced daily”).
+- If you animate the number, keep the final value in the DOM and animate a visual copy, or set `aria-live="off"` so screen readers don’t hear every frame.
+- Icons are decorative.
+
+## Code
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+<Stat value="33.8M+" label="registry records synced daily" icon="db" />
+<Stat value="4" label="products live in production" icon="cube" accent />
+```
+  </TabItem>
+  <TabItem label="HTML">
+```html
+<div class="ag-stat">
+  <span class="ag-stat__icon"><!-- svg --></span>
+  <div>
+    <strong class="ag-stat__value">33.8M+</strong>
+    <span class="ag-stat__label">registry records synced daily</span>
+  </div>
+</div>
+```
+  </TabItem>
+</Tabs>

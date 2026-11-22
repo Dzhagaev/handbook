@@ -1,0 +1,18 @@
+---
+import Icon from './Icon.astro';
+import NodeNetwork from './NodeNetwork.astro';
+interface Props { tag: string; name: string; line: string; href: string; more?: string; image?: string; alt?: string }
+const { tag, name, line, href, more = 'Details', image, alt = '' } = Astro.props;
+---
+
+<a class="ag-card ag-card--link ag-project" href={href}>
+  <span class="ag-project__media">
+    {image ? <img src={image} alt={alt} loading="lazy" decoding="async" /> : <NodeNetwork />}
+  </span>
+  <span class="ag-project__body">
+    <span class="ag-project__tag">{tag}</span>
+    <span class="ag-project__name">{name}</span>
+    <span class="ag-project__line">{line}</span>
+    <span class="ag-project__more">{more}<Icon name="arrow" /></span>
+  </span>
+</a>

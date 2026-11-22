@@ -1,0 +1,99 @@
+---
+title: Карточка и карточка проекта
+description: Карточки для услуг и возможностей и карточки проектов для продуктов в продакшене.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import Card from '~/components/brand/Card.astro';
+import ProjectCard from '~/components/brand/ProjectCard.astro';
+
+## Карточка
+
+Полупрозрачная панель для услуги, возможности или функции: иконка, заголовок, две строки текста.
+
+<Preview title="Карточки" layout="grid">
+  <Card title="Архитектура систем" icon="layers" interactive>От наброска на салфетке до проекта, который выдерживает реальную нагрузку.</Card>
+  <Card title="Бэкенд под нагрузкой" icon="server" interactive>API, очереди и пайплайны, которые перемалывают десятки миллионов записей в сутки.</Card>
+  <Card title="Безопасность и приватность" icon="shield" interactive>Скрытые origin-серверы, шифрование на диске, hardened Linux, протоколы против блокировок.</Card>
+</Preview>
+
+### Анатомия
+
+1. **Контейнер** — `card.bg` (белый 3,5 % на тёмном), обводка 1 px `card.border`, `card.radius` (12 px), отступы 32/24 px.
+2. **Плитка иконки** (необязательно) — 48 px, `radius.lg`, циановая линейная иконка на бледном индиго-градиенте.
+3. **Заголовок** — body-семейство 600, 1,08 rem, `text.primary`.
+4. **Текст** — `body.sm`, интерлиньяж 1,7, `text.secondary`.
+5. **Верхняя линия** — 2 px `gradient.rule`, только при наведении.
+
+### Состояния
+
+<Preview title="Покой · наведение · светлая тема" layout="grid">
+  <Card title="Покой" icon="cpu">bg.card + border.subtle.</Card>
+  <Card title="Наведение" icon="cpu" class="is-hover">border.strong + shadow.glow + подъём 4 px + верхняя линия.</Card>
+  <div data-theme="light" style="padding:1rem;border-radius:12px;background:var(--ag-color-bg-canvas)"><Card title="Светлая тема" icon="cpu" class="is-hover">Те же токены, светлые значения.</Card></div>
+</Preview>
+
+Статичные карточки на наведение не реагируют. Добавляйте `ag-card--interactive`, только если вся карточка что-то делает, и `ag-card--link` (элемент `<a>`), если она ведёт на другую страницу.
+
+## Карточка проекта
+
+Показывает продукт в продакшене: медиа, моно-строка тегов, название продукта display-шрифтом, одна строка описания и «Подробнее →».
+
+<Preview title="Карточки проектов" layout="grid">
+  <ProjectCard tag="Инфраструктура · SRE" name="Приватное облако" line="Инфраструктура на нескольких серверах, которую я проектирую и веду один." href="#карточка-проекта" more="Подробнее" />
+  <ProjectCard tag="Real-time · SaaS" name="Ghostmark" line="Ловит удалённые комментарии YouTube и Twitch в реальном времени." href="#карточка-проекта" more="Подробнее" />
+</Preview>
+
+- **Медиа:** 16 : 9 (16 : 10 для скриншотов), кадр от верха, лёгкий зум при наведении. Нет скриншота — сеть узлов.
+- **Теги:** моно 700 `caption`, прописные, трекинг `.16em`, `text.signal`. Две-три категории через `·`.
+- **Название:** display 2,1 rem — в собственном написании продукта (`iNCRYPTO`, `РОСИНДАСТРИ`).
+- **Подробнее:** моно-капс в `text.emphasis` со стрелкой — единственное место, где розовый работает как призыв к действию.
+
+## Доступность
+
+- Карточка-ссылка — один `<a>`: весь её текст становится именем ссылки, так что держите его коротким. Не вкладывайте внутрь другие ссылки и кнопки.
+- Если в карточке несколько действий — сделайте её обычным `<article>` и поставьте внутрь настоящие кнопки.
+- Картинкам в карточках проектов нужен осмысленный `alt` («iNCRYPTO — страница обмена»); сеть узлов — `aria-hidden`.
+- Подъём при наведении убирается при reduced motion; фокус показывает то же состояние, что и наведение, плюс циановое кольцо.
+
+## Код
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+<Card title="Бэкенд под нагрузкой" icon="server" interactive>
+  API, очереди и пайплайны, которые перемалывают десятки миллионов записей в сутки.
+</Card>
+
+<ProjectCard
+  tag="Финтех · Крипто"
+  name="iNCRYPTO"
+  line="Мгновенный обмен криптовалют по лучшему курсу Binance и Bybit"
+  href="/ru/work/incrypto/"
+  image="/img/work/incrypto-sm.webp"
+  alt="iNCRYPTO — страница обмена"
+  more="Подробнее"
+/>
+```
+  </TabItem>
+  <TabItem label="HTML">
+```html
+<article class="ag-card ag-card--interactive">
+  <span class="ag-card__icon"><!-- svg --></span>
+  <h3 class="ag-card__title">Бэкенд под нагрузкой</h3>
+  <p class="ag-card__body">API, очереди и пайплайны…</p>
+</article>
+
+<a class="ag-card ag-card--link ag-project" href="/ru/work/incrypto/">
+  <span class="ag-project__media"><img src="…" alt="iNCRYPTO — страница обмена" /></span>
+  <span class="ag-project__body">
+    <span class="ag-project__tag">Финтех · Крипто</span>
+    <span class="ag-project__name">iNCRYPTO</span>
+    <span class="ag-project__line">Мгновенный обмен криптовалют…</span>
+    <span class="ag-project__more">Подробнее <!-- svg стрелки --></span>
+  </span>
+</a>
+```
+  </TabItem>
+</Tabs>

@@ -1,0 +1,6 @@
+---
+interface Props { min?: string }
+const { min = '14rem' } = Astro.props;
+---
+
+<div class="doc-grid not-content" style={`--min:${min}`}><slot /></div>

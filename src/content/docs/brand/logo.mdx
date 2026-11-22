@@ -1,0 +1,151 @@
+---
+title: Logo
+description: The ALBERT GREEN. wordmark and the AG. monogram — construction, clear space, minimum sizes, color versions, and misuse.
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import LogoTile from '~/components/docs/LogoTile.astro';
+import ClearSpace from '~/components/docs/ClearSpace.astro';
+import Grid from '~/components/docs/Grid.astro';
+import Preview from '~/components/docs/Preview.astro';
+import DoDont from '~/components/docs/DoDont.astro';
+import DoDontGrid from '~/components/docs/DoDontGrid.astro';
+
+The identity has two marks: the **wordmark** `ALBERT GREEN.` and the **monogram** `AG.`. Both are set in Bebas Neue and both end in a Signal Cyan full stop — the brand’s signature. “The dot means done”: a statement that compiles.
+
+All logo files are **outlined SVG paths** generated from the self-hosted Bebas Neue subset with HarfBuzz kerning (`npm run logos`). They render identically with no fonts installed — never retype the logo in live text.
+
+## Wordmark
+
+The primary mark. Use it wherever there is room: site headers, documents, slides, the e-mail banner.
+
+<Grid min="20rem">
+  <LogoTile file="wordmark-horizontal-gradient-on-dark" label="Horizontal — gradient on dark" bg="dark" png="wordmark-horizontal-gradient-on-dark@2x" />
+  <LogoTile file="wordmark-stacked-gradient-on-dark" label="Stacked — gradient on dark" bg="dark" width="48%" png="wordmark-stacked-gradient-on-dark@2x" />
+</Grid>
+
+- **Horizontal** (one line) is the default.
+- **Stacked** (two lines, line height .86 — the same as the hero on albertgreen.life) is for square or narrow spaces: profile headers, posters, the portrait frame.
+- The gradient is the **signature gradient** (`--ag-gradient-signature`, 120°, `#ffffff → #d9d6ff → #6c63ff → #00d4ff`) applied across the whole lockup. The full stop is always solid Signal Cyan `#00d4ff`, never part of the gradient.
+
+## Monogram
+
+`AG.` is for avatars, favicons, app icons, social profiles, and anywhere the wordmark would be smaller than its minimum size.
+
+<Grid min="13rem">
+  <LogoTile file="monogram-gradient-on-dark" label="Monogram — color" bg="dark" width="7rem" png="monogram-512" />
+  <LogoTile file="monogram-white" label="Monogram — white" bg="violet" width="7rem" png="monogram-white-512" />
+  <LogoTile file="monogram-dark" label="Monogram — dark" bg="light" width="7rem" png="monogram-dark-512" />
+  <LogoTile file="favicon-16" label="Favicon 16 px (no dot)" bg="dark" width="4rem" png="favicon-16" />
+</Grid>
+
+The color monogram sits on its own **plate**: `--ag-color-ink-875` (`#070c1c`), a 2 px Electric Indigo stroke at 70 % opacity, and a corner radius of **22 %** of the side (14 px on a 64 px tile, `--ag-radius-plate`).
+
+<Aside type="note" title="One exception: 16 px">
+At 16 px the dot turns into noise, so the favicon is `AG` without the dot — the only place the dot may be dropped. Every mark at **32 px and above** (including the e-mail signature mark, which currently ships as `AG`) uses `AG.`.
+</Aside>
+
+## Clear space
+
+Keep a clear zone of **two dot-heights** on every side — roughly half the width of the letter A. Nothing enters it: no text, no edges, no other logos.
+
+<Preview title="Clear space = 2 × dot height" layout="center">
+  <ClearSpace file="wordmark-horizontal-gradient-on-dark" height={56} />
+  <ClearSpace file="monogram-gradient-on-dark" height={72} />
+</Preview>
+
+## Minimum size
+
+| Mark | Digital | Print |
+| --- | --- | --- |
+| Wordmark, horizontal | **96 px** wide | 25 mm wide |
+| Wordmark, stacked | 64 px wide | 18 mm wide |
+| Monogram `AG.` | 24 px (32 px recommended) | 8 mm |
+| Favicon `AG` | 16 px | — |
+
+Below the minimum, switch to the next smaller mark rather than shrinking further.
+
+<Preview title="Minimum sizes, 1:1" layout="row">
+  <img src="/brand/logo/wordmark-horizontal-gradient-on-dark.svg" alt="Wordmark at 96 px" width="96" style="width:96px;height:auto" />
+  <img src="/brand/logo/wordmark-stacked-gradient-on-dark.svg" alt="Stacked wordmark at 64 px" width="64" style="width:64px;height:auto" />
+  <img src="/brand/logo/monogram-gradient-on-dark.svg" alt="Monogram at 32 px" width="32" height="32" />
+  <img src="/brand/logo/favicon-16.svg" alt="Favicon at 16 px" width="16" height="16" />
+</Preview>
+
+## Color versions
+
+Pick the version by background, not by taste.
+
+<Grid min="20rem">
+  <LogoTile file="wordmark-horizontal-gradient-on-dark" label="Gradient — dark backgrounds (primary)" bg="dark" png="wordmark-horizontal-gradient-on-dark@2x" />
+  <LogoTile file="wordmark-horizontal-gradient-on-light" label="Indigo → cyan — light backgrounds" bg="light" png="wordmark-horizontal-gradient-on-light@2x" />
+  <LogoTile file="wordmark-horizontal-white" label="White — photos, color fields" bg="violet" png="wordmark-horizontal-white@2x" />
+  <LogoTile file="wordmark-horizontal-dark" label="Dark #0b1020 — paper, print, fax" bg="paper" png="wordmark-horizontal-dark@2x" />
+</Grid>
+
+| Background | Use | Why |
+| --- | --- | --- |
+| Deep space `#020409` – `#0b1222` | Signature gradient | The white start of the gradient needs a dark field. |
+| White / paper | `on-light` gradient (`violet.600 → cyan.700`) or mono dark | The signature gradient starts at white and disappears on paper. |
+| Photos, brand violet, busy fields | Mono white, on the plate if the image is busy | Gradients fight with images. |
+| One-color print, embossing, laser | Mono dark or mono white | No gradients in single-ink processes. |
+
+## Misuse
+
+<DoDontGrid>
+  <DoDont kind="dont" title="Stretch, squash, or skew the mark." bg="dark">
+    <img src="/brand/logo/wordmark-horizontal-gradient-on-dark.svg" alt="" style="width:80%;transform:scaleX(1.35) scaleY(.8)" />
+  </DoDont>
+  <DoDont kind="dont" title="Drop the full stop from the wordmark." bg="dark">
+    <img src="/brand/logo/wordmark-horizontal-gradient-on-dark.svg" alt="" style="width:80%;clip-path:inset(0 3.6% 0 0)" />
+  </DoDont>
+  <DoDont kind="dont" title="Use the signature gradient on light backgrounds." bg="light">
+    <img src="/brand/logo/wordmark-horizontal-gradient-on-dark.svg" alt="" style="width:80%" />
+  </DoDont>
+  <DoDont kind="dont" title="Retype the name in another font or weight." bg="dark">
+    <span style="font-family:Georgia,serif;font-style:italic;font-size:1.9rem;background:var(--ag-gradient-signature);-webkit-background-clip:text;background-clip:text;color:transparent">Albert Green.</span>
+  </DoDont>
+  <DoDont kind="dont" title="Add strokes, drop shadows, or effects other than the brand glow." bg="dark">
+    <img src="/brand/logo/wordmark-horizontal-gradient-on-dark.svg" alt="" style="width:80%;filter:drop-shadow(4px 4px 0 var(--ag-color-rose-500)) drop-shadow(-2px -2px 0 var(--ag-color-mint-500))" />
+  </DoDont>
+  <DoDont kind="dont" title="Place the mark on a busy photo without the plate." bg="dark">
+    <div style="display:grid;place-items:center;width:100%;height:7rem;border-radius:8px;background:repeating-conic-gradient(from 20deg,var(--ag-color-rose-500) 0 12deg,var(--ag-color-cyan-500) 12deg 30deg,var(--ag-color-mint-500) 30deg 41deg,var(--ag-color-violet-500) 41deg 60deg)"><img src="/brand/logo/wordmark-horizontal-white.svg" alt="" style="width:70%" /></div>
+  </DoDont>
+  <DoDont kind="do" title="On busy imagery, put the monogram on its plate." bg="dark">
+    <div style="display:grid;place-items:center;width:100%;height:7rem;border-radius:8px;background:repeating-conic-gradient(from 20deg,var(--ag-color-rose-500) 0 12deg,var(--ag-color-cyan-500) 12deg 30deg,var(--ag-color-mint-500) 30deg 41deg,var(--ag-color-violet-500) 41deg 60deg)"><img src="/brand/logo/monogram-gradient-on-dark.svg" alt="" style="width:4.5rem" /></div>
+  </DoDont>
+  <DoDont kind="do" title="Use the on-light gradient or mono dark on paper." bg="light">
+    <img src="/brand/logo/wordmark-horizontal-gradient-on-light.svg" alt="" style="width:80%" />
+  </DoDont>
+</DoDontGrid>
+
+## Using the files
+
+<Tabs>
+  <TabItem label="HTML">
+```html
+<a href="https://albertgreen.life" aria-label="Albert Green — home">
+  <img src="/brand/logo/wordmark-horizontal-gradient-on-dark.svg"
+       alt="Albert Green" width="229" height="36" />
+</a>
+```
+  </TabItem>
+  <TabItem label="Theme-aware">
+```html
+<picture>
+  <source srcset="/brand/logo/wordmark-horizontal-gradient-on-light.svg"
+          media="(prefers-color-scheme: light)" />
+  <img src="/brand/logo/wordmark-horizontal-gradient-on-dark.svg" alt="Albert Green" />
+</picture>
+```
+  </TabItem>
+  <TabItem label="Favicons">
+```html
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/brand/png/monogram-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/brand/png/monogram-180.png" />
+```
+  </TabItem>
+</Tabs>
+
+Regenerate everything after a font or color change with `npm run logos` (Python `fonttools`, `brotli`, `uharfbuzz`; PNGs via `sharp`). See [Assets & downloads](/assets/) for the full file list.

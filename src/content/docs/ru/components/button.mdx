@@ -1,0 +1,119 @@
+---
+title: Кнопка
+description: Основная, вторичная и ghost-кнопки моно-капсом с циановым кольцом фокуса.
+---
+
+import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import Button from '~/components/brand/Button.astro';
+
+Кнопки запускают действия и ведут к следующему шагу. Подписи — короткие глаголы **моно-капсом**: они читаются как команды.
+
+<Preview title="Варианты — тёмная и светлая тема" split>
+  <Button icon="arrow">Проекты</Button>
+  <Button variant="secondary">Написать</Button>
+  <Button variant="ghost">Стек</Button>
+</Preview>
+
+## Варианты
+
+| Вариант | Когда | Токены |
+| --- | --- | --- |
+| **Основная** | Одно главное действие на экране («Смотреть проекты», «Отправить»). Одна на секцию. | `button.primary-bg` → `action.primary.bg` (`violet.600`), `button.primary-fg` (белый, 5,47:1) |
+| **Вторичная** | Альтернатива рядом с основной («Написать»). | Прозрачная, `button.secondary-border` → `border.strong`, текст `text.primary` |
+| **Ghost** | Негромкие действия внутри контента («Смотреть стек», «Копировать»). | Без обводки, `text.secondary`, заливка при наведении `bg.card-hover` |
+
+Размеры: **md** (по умолчанию, высота 44 px — удобная цель для пальца) и **sm** (36 px) для плотных строк и сайдбара. Класс `ag-btn--block` растягивает кнопку на всю ширину на мобиле.
+
+<Preview title="Размеры и полная ширина" layout="column">
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;align-items:center">
+    <Button icon="arrow">Средняя</Button>
+    <Button size="sm" icon="arrow">Малая</Button>
+    <Button variant="secondary" size="sm">Малая вторичная</Button>
+  </div>
+  <Button block icon="send">Отправить сообщение</Button>
+</Preview>
+
+## Анатомия
+
+1. **Контейнер** — `radius.md` (8 px), обводка 1 px, отступы `0.95rem 1.7rem`, минимальная высота 2,75 rem.
+2. **Подпись** — JetBrains Mono 700, размер `label.mono-sm`, трекинг `.16em`, прописные.
+3. **Иконка** (необязательно, справа) — 1,1 em, `currentColor`. Стрелки сдвигаются на 3 px вправо при наведении.
+
+## Состояния
+
+<Preview title="Покой · наведение · фокус · недоступна">
+  <Button icon="arrow">Покой</Button>
+  <Button icon="arrow" class="is-hover">Наведение</Button>
+  <Button icon="arrow" class="is-focus">Фокус</Button>
+  <Button icon="arrow" disabled>Недоступна</Button>
+</Preview>
+
+<Preview title="Состояния вторичной и ghost">
+  <Button variant="secondary">Покой</Button>
+  <Button variant="secondary" class="is-hover">Наведение</Button>
+  <Button variant="secondary" class="is-focus">Фокус</Button>
+  <Button variant="ghost" class="is-hover">Ghost hover</Button>
+  <Button variant="ghost" disabled>Недоступна</Button>
+</Preview>
+
+- **Наведение (основная):** заливка темнеет до `action.primary.bg-hover` (`violet.700`, 7,01:1) и появляется фирменное свечение. На живом сайте кнопка светлела до `#6c63ff`, и белый текст переставал проходить по контрасту.
+- **Фокус:** обводка 2 px Signal Cyan со смещением 2 px — видна в обеих темах (≥ 3:1). Только при фокусе с клавиатуры (`:focus-visible`).
+- **Недоступна:** прозрачная заливка, `border.subtle`, `text.disabled`, `cursor: not-allowed`. Лучше объяснить, почему действие недоступно, чем просто выключить кнопку.
+
+## Доступность
+
+- `<button>` — для действий, `<a href>` — для переходов. Никогда не `<div>`.
+- Подпись понятна вне контекста: «Смотреть проекты», а не «Нажмите здесь». Кнопкам только с иконкой нужен `aria-label`.
+- Недоступные ссылки получают `aria-disabled="true"` и теряют `href`; кнопки — атрибут `disabled`.
+- Цель касания — не меньше 44 × 44 px для `md` и 36 px для `sm` (выше минимума WCAG 2.5.8 в 24 px).
+- Стрелка — декоративная (`aria-hidden="true"`).
+
+## Код
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+---
+import Button from '~/components/brand/Button.astro';
+---
+<Button href="/ru/work/" icon="arrow">Смотреть проекты</Button>
+<Button variant="secondary" href="/ru/contact/">Написать</Button>
+<Button variant="ghost" size="sm">Копировать</Button>
+<Button type="submit" block icon="send">Отправить сообщение</Button>
+```
+  </TabItem>
+  <TabItem label="HTML">
+```html
+<a class="ag-btn ag-btn--primary" href="/ru/work/">
+  <span>Смотреть проекты</span>
+  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+    <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+  </svg>
+</a>
+<button class="ag-btn ag-btn--secondary" type="button">Написать</button>
+<button class="ag-btn ag-btn--ghost ag-btn--sm" type="button" disabled>Копировать</button>
+```
+  </TabItem>
+  <TabItem label="CSS (фрагмент)">
+```css
+.ag-btn--primary {
+  --_bg: var(--ag-button-primary-bg);
+  --_fg: var(--ag-button-primary-fg);
+  --_bd: var(--ag-button-primary-border);
+}
+.ag-btn--primary:hover {
+  --_bg: var(--ag-button-primary-bg-hover);
+  box-shadow: var(--ag-shadow-glow);
+}
+.ag-btn:focus-visible {
+  outline: var(--ag-focus-ring-width) solid var(--ag-focus-ring-color);
+  outline-offset: var(--ag-focus-ring-offset);
+}
+```
+  </TabItem>
+</Tabs>
+
+<Aside type="tip">
+Полные стили — в `src/styles/brand.css`. Каждое значение там — токен `--ag-*`, поэтому кнопка следует теме без дополнительного кода.
+</Aside>

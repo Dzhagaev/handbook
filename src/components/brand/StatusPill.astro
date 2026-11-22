@@ -1,0 +1,9 @@
+---
+interface Props { state?: 'online' | 'busy' | 'offline' }
+const { state = 'online' } = Astro.props;
+---
+
+<span class:list={['ag-status', state !== 'online' && `ag-status--${state}`]} role="status">
+  <span class="ag-status__dot" aria-hidden="true"></span>
+  <span><slot /></span>
+</span>

@@ -1,0 +1,68 @@
+---
+title: Eyebrow & section heading
+description: The cyan mono eyebrow with its leading rule, and the eyebrow + display heading pair that opens every section.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import Eyebrow from '~/components/brand/Eyebrow.astro';
+import SectionHeading from '~/components/brand/SectionHeading.astro';
+
+Every section on albertgreen.life opens the same way: a short **eyebrow** in cyan mono caps with a thin rule, then a big **display heading**, often with one word in the accent gradient. It works like a file path followed by a title.
+
+<Preview title="Section heading" split>
+  <SectionHeading eyebrow="Selected work">Products <span class="ag-hl">in production</span></SectionHeading>
+</Preview>
+
+## Eyebrow
+
+<Preview title="Eyebrow — leading rule and centered">
+  <Eyebrow>About me</Eyebrow>
+  <Eyebrow center>Let’s build</Eyebrow>
+  <Eyebrow>Systems architect · Full-stack engineer</Eyebrow>
+</Preview>
+
+- **Type:** JetBrains Mono 700, `label.mono` (0.78 rem), tracking `.32em`, uppercase, `text.signal`.
+- **Rule:** 1 px line, `eyebrow.rule-width` (32 px; range 24–48), current color at 60 % opacity. Centered eyebrows get a rule on both sides.
+- **Copy:** two to four words. A label, not a sentence. No trailing punctuation.
+
+## Section heading
+
+- **Heading:** display family, `heading.1` (fluid 2.6–4.2 rem), line height .98, tracking `.03em` (`.01em` for Cyrillic), uppercase, `text.primary`.
+- **Highlight:** wrap one or two words in `.ag-hl` to apply `gradient.highlight`. One highlight per heading.
+- **Lead** (optional): `body.lg`, weight 300, `text.secondary`, max 36 rem.
+
+<Preview title="With lead, centered" layout="center">
+  <SectionHeading eyebrow="Let’s build" center lead="Whether it’s an architecture review or a rescue, send me a message and let’s talk it through.">Have a <span class="ag-hl">complex</span> system in mind?</SectionHeading>
+</Preview>
+
+<Preview title="Russian — Oswald takes over Cyrillic automatically">
+  <div lang="ru"><SectionHeading eyebrow="Избранные проекты">Продукты <span class="ag-hl">в продакшене</span></SectionHeading></div>
+</Preview>
+
+## Accessibility
+
+- The eyebrow is a `<p>`, not a heading — it doesn’t create an outline level. The heading carries the semantics (`h2` for sections, `h3` inside them).
+- Wrap eyebrow and heading in a `<header>` so they read as one unit.
+- Uppercase is applied with CSS (`text-transform`), so screen readers get normal casing. Write the source text in sentence case.
+- Gradient text keeps a solid fallback color: `.ag-hl` uses `color: transparent` only together with `background-clip: text`.
+
+## Code
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+<SectionHeading eyebrow="Selected work">
+  Products <span class="ag-hl">in production</span>
+</SectionHeading>
+```
+  </TabItem>
+  <TabItem label="HTML">
+```html
+<header class="ag-section-heading">
+  <p class="ag-eyebrow">Selected work</p>
+  <h2 class="ag-heading">Products <span class="ag-hl">in production</span></h2>
+</header>
+```
+  </TabItem>
+</Tabs>

@@ -1,0 +1,89 @@
+---
+title: Form field
+description: Labeled text inputs and textareas with hint, error, and disabled states.
+---
+
+import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import FormField from '~/components/brand/FormField.astro';
+import Button from '~/components/brand/Button.astro';
+
+Forms on brand sites are short — usually just the contact form. Every field has a **visible label**, an optional hint, and an inline error.
+
+<Preview title="Contact form" layout="column">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem">
+    <FormField id="demo-name" label="Your name" autocomplete="name" required />
+    <FormField id="demo-email" label="Email" type="email" autocomplete="email" required hint="I reply within one business day." />
+  </div>
+  <FormField id="demo-msg" label="Tell me about your project" multiline required />
+  <div><Button type="button" icon="send">Send message</Button></div>
+</Preview>
+
+## States
+
+<Preview title="Rest · hover · focus · error · disabled" layout="grid">
+  <FormField id="s-rest" label="Rest" placeholder="name@company.com" />
+  <div class="ag-field"><label class="ag-field__label" for="s-hover">Hover</label><input id="s-hover" class="ag-field__input is-hover" placeholder="name@company.com" /></div>
+  <div class="ag-field"><label class="ag-field__label" for="s-focus">Focus</label><input id="s-focus" class="ag-field__input is-focus" value="albert@" /></div>
+  <FormField id="s-error" label="Error" value="albert@" error="Enter a full email address, like name@company.com." />
+  <FormField id="s-disabled" label="Disabled" value="info@albertgreen.life" disabled />
+</Preview>
+
+<Preview title="Dark and light" split>
+  <FormField id="split-email" label="Email" value="albert@" error="Enter a full email address." />
+</Preview>
+
+| State | Border | Extra |
+| --- | --- | --- |
+| Rest | `input.border` → `border.control` (≥ 3:1) | `input.bg` |
+| Hover | `violet.400` | — |
+| Focus | `input.border-focus` (cyan) | 1 px inner + 4 px soft indigo halo |
+| Error | `input.border-error` (`text.danger`) | Message with icon in `text.danger`, `aria-invalid="true"` |
+| Disabled | `border.subtle` | `text.disabled`, `cursor: not-allowed` |
+
+## Anatomy
+
+1. **Label** — `body.sm`, weight 500, `text.primary`. Required fields add a rose asterisk plus hidden “(required)” text.
+2. **Input** — 44 px min height, padding `0.85rem 1rem`, `radius.md`, body font 0.95 rem.
+3. **Hint** — 0.82 rem, `text.secondary`, connected with `aria-describedby`.
+4. **Error** — 0.82 rem, weight 500, `text.danger`, alert icon; replaces nothing (the hint stays).
+
+## Content
+
+- Labels are nouns or short questions: “Email”, “Tell me about your project.” Not placeholders.
+- Errors say how to fix it: “Enter a full email address, like name@company.com.” Not “Invalid input.”
+- Validate on submit and on blur — not on every keystroke.
+
+## Accessibility
+
+<Aside type="caution" title="Changed from the live site">
+The current contact form hides its labels (`.sr`) and relies on placeholders. Placeholders disappear on input and are low-contrast. The system requires visible labels (WCAG 3.3.2).
+</Aside>
+
+- `<label for>` matches the input `id`; hint and error are linked with `aria-describedby`.
+- Errors set `aria-invalid="true"`; on submit, move focus to the first invalid field and announce a summary in a polite live region.
+- Use the right `type` and `autocomplete` (`name`, `email`) so browsers and password managers can help.
+- The input border meets 3:1 against its background in both themes (WCAG 1.4.11).
+
+## Code
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+<FormField id="email" label="Email" type="email" autocomplete="email" required
+  hint="I reply within one business day."
+  error={errors.email} />
+```
+  </TabItem>
+  <TabItem label="HTML">
+```html
+<div class="ag-field">
+  <label class="ag-field__label" for="email">Email<span class="ag-field__req" aria-hidden="true">*</span></label>
+  <input class="ag-field__input" id="email" name="email" type="email" autocomplete="email" required
+         aria-invalid="true" aria-describedby="email-hint email-error" />
+  <p class="ag-field__hint" id="email-hint">I reply within one business day.</p>
+  <p class="ag-field__error" id="email-error"><!-- icon -->Enter a full email address.</p>
+</div>
+```
+  </TabItem>
+</Tabs>

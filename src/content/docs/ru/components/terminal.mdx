@@ -1,0 +1,75 @@
+---
+title: Терминальный блок
+description: Панели в стиле shell для промптов, системных фактов и шкал возможностей.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import Terminal from '~/components/brand/Terminal.astro';
+import CapabilityBars from '~/components/brand/CapabilityBars.astro';
+
+Терминальный блок — самая буквальная метафора бренда: короткая и честная сводка. Используйте его для вступления («whoami»), системных фактов или панели возможностей — но не для настоящих примеров кода (для них обычные блоки кода).
+
+<Preview title="Терминал" layout="column">
+  <Terminal title="~/albertgreen.life" caret lines={[
+    '$ whoami',
+    'Albert Green — архитектор систем · full-stack инженер',
+    '$ sys.architecture()',
+    '<span class="ag-terminal__key">продукты</span>   4 в продакшене',
+    '<span class="ag-terminal__key">записи</span>     33,8 млн+ синхронизируются ежедневно',
+    '<span class="ag-terminal__key">аптайм</span>     <span class="ag-terminal__ok">● мониторинг 24/7</span>',
+    '$ ',
+  ]} />
+</Preview>
+
+## Шкалы возможностей
+
+Панель `~/capabilities` на сайте — тот же терминальный блок, только вместо вывода — шкалы.
+
+<Preview title="Шкалы возможностей" layout="column">
+  <CapabilityBars items={[{ label: 'Архитектура систем', value: 98 }, { label: 'Бэкенд и API', value: 97 }, { label: 'DevOps и SRE', value: 95 }, { label: 'Фронтенд', value: 86 }]} />
+</Preview>
+
+## Анатомия
+
+1. **Рамка** — `terminal.bg` (`bg.surface`), обводка 1 px `terminal.border`, `terminal.radius` (8 px).
+2. **Заголовок** — моно `caption`, `text.secondary`, мятная иконка терминала и заголовок в виде пути (`~/capabilities`).
+3. **Тело** — JetBrains Mono 0,82 rem, интерлиньяж 1,75, `pre-wrap`: на телефоне строки переносятся, а не прокручиваются.
+4. **Элементы внутри** — промпт `~ $` цветом `terminal.prompt` (циан), ключи — `text.link`, успех — `text.success`, комментарии — `text.secondary`.
+5. **Курсор** (необязательно) — циановый блок, мигает раз в 1,1 с; при reduced motion неподвижен.
+
+## Как писать для терминала
+
+- Команды правдоподобные: `whoami`, `ls ~/projects`, `sys.architecture()`. Не выдумывайте флаги, которые выглядят сломанными.
+- Вывод — факты: цифры, статусы, названия. Строки — до ~60 знаков.
+- Промпт не выделяется (`user-select: none`), чтобы можно было скопировать только команду.
+
+## Доступность
+
+- Блок — `<figure>` с `<figcaption>`; тело — `<pre>`, поэтому пробелы сохраняются, а скринридер читает его одним куском.
+- Цвет никогда не единственный сигнал: «● мониторинг» — это слово, а не только мята.
+- Шкалы используют `role="meter"` с `aria-valuenow`, `aria-valuemin`, `aria-valuemax` и подписью.
+
+## Код
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+<Terminal title="~/albertgreen.life" caret lines={[
+  '$ whoami',
+  'Albert Green — архитектор систем · full-stack инженер',
+]} />
+
+<CapabilityBars items={[{ label: 'Архитектура систем', value: 98 }]} />
+```
+  </TabItem>
+  <TabItem label="HTML">
+```html
+<figure class="ag-terminal">
+  <figcaption class="ag-terminal__bar"><!-- svg --><span>~/albertgreen.life</span></figcaption>
+  <pre class="ag-terminal__body"><span class="ag-terminal__prompt">~ $</span> whoami
+Albert Green — архитектор систем · full-stack инженер</pre>
+</figure>
+```
+  </TabItem>
+</Tabs>

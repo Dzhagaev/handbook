@@ -1,0 +1,62 @@
+---
+title: Status pill
+description: “Open to new projects” — a mono pill with a pulsing mint dot.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import StatusPill from '~/components/brand/StatusPill.astro';
+
+The status pill tells visitors, at a glance, whether Albert is taking on work — or whether a product is live.
+
+<Preview title="Status pill" split>
+  <StatusPill>Open to new projects</StatusPill>
+</Preview>
+
+## States
+
+<Preview title="online · busy · offline">
+  <StatusPill>Open to new projects</StatusPill>
+  <StatusPill state="busy">Booked until March</StatusPill>
+  <StatusPill state="offline">Not taking projects</StatusPill>
+</Preview>
+
+| State | Dot | Animation | Copy |
+| --- | --- | --- | --- |
+| **online** | `status.online` (mint; `mint.800` on light) | Pulse, 2 s | “Open to new projects” / «Открыт к новым проектам» |
+| **busy** | `rose.500` | None | “Booked until …” |
+| **offline** | `ink.500` | None | “Not taking projects” |
+
+Mint is reserved for this meaning. Don’t use the pulsing dot for decoration.
+
+## Anatomy
+
+1. **Container** — `radius.pill`, 1 px `status.border`, `bg.surface`, padding `0.45rem 1rem`.
+2. **Dot** — 7 px circle with an 8 px glow in its own color.
+3. **Label** — mono `caption`, tracking `.04em`, `status.fg`.
+
+## Accessibility
+
+- The pill has `role="status"` so a change (e.g., after a CMS update) is announced politely; the dot is `aria-hidden`.
+- Meaning never relies on color alone — the label always states the status.
+- The pulse stops under `prefers-reduced-motion`.
+- On narrow screens (below 760 px) the site hides the pill in the header; repeat the status in the contact section so it’s never lost.
+
+## Code
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+<StatusPill>Open to new projects</StatusPill>
+<StatusPill state="busy">Booked until March</StatusPill>
+```
+  </TabItem>
+  <TabItem label="HTML">
+```html
+<span class="ag-status" role="status">
+  <span class="ag-status__dot" aria-hidden="true"></span>
+  <span>Open to new projects</span>
+</span>
+```
+  </TabItem>
+</Tabs>

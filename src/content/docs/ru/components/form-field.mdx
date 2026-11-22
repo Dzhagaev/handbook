@@ -1,0 +1,90 @@
+---
+title: Поле формы
+description: Текстовые поля и textarea с видимой подписью, подсказкой, ошибкой и недоступным состоянием.
+---
+
+import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import FormField from '~/components/brand/FormField.astro';
+import Button from '~/components/brand/Button.astro';
+
+Формы на сайтах бренда короткие — обычно это только форма связи. У каждого поля есть **видимая подпись**, необязательная подсказка и ошибка прямо под полем.
+
+<Preview title="Форма связи" layout="column">
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem">
+    <FormField id="ru-demo-name" label="Ваше имя" autocomplete="name" required requiredLabel="обязательно" />
+    <FormField id="ru-demo-email" label="Email" type="email" autocomplete="email" required requiredLabel="обязательно" hint="Отвечаю в течение рабочего дня." />
+  </div>
+  <FormField id="ru-demo-msg" label="Расскажите о проекте" multiline required requiredLabel="обязательно" />
+  <div><Button type="button" icon="send">Отправить</Button></div>
+</Preview>
+
+## Состояния
+
+<Preview title="Покой · наведение · фокус · ошибка · недоступно" layout="grid">
+  <FormField id="ru-s-rest" label="Покой" placeholder="name@company.com" />
+  <div class="ag-field"><label class="ag-field__label" for="ru-s-hover">Наведение</label><input id="ru-s-hover" class="ag-field__input is-hover" placeholder="name@company.com" /></div>
+  <div class="ag-field"><label class="ag-field__label" for="ru-s-focus">Фокус</label><input id="ru-s-focus" class="ag-field__input is-focus" value="albert@" /></div>
+  <FormField id="ru-s-error" label="Ошибка" value="albert@" error="Введите адрес полностью, например name@company.com." />
+  <FormField id="ru-s-disabled" label="Недоступно" value="info@albertgreen.life" disabled />
+</Preview>
+
+<Preview title="Тёмная и светлая тема" split>
+  <FormField id="ru-split-email" label="Email" value="albert@" error="Введите адрес полностью." />
+</Preview>
+
+| Состояние | Обводка | Дополнительно |
+| --- | --- | --- |
+| Покой | `input.border` → `border.control` (≥ 3:1) | `input.bg` |
+| Наведение | `violet.400` | — |
+| Фокус | `input.border-focus` (циан) | Внутренняя линия 1 px + мягкий индиго-ореол 4 px |
+| Ошибка | `input.border-error` (`text.danger`) | Сообщение с иконкой в `text.danger`, `aria-invalid="true"` |
+| Недоступно | `border.subtle` | `text.disabled`, `cursor: not-allowed` |
+
+## Анатомия
+
+1. **Подпись** — `body.sm`, начертание 500, `text.primary`. У обязательных полей — розовая звёздочка и скрытый текст «(обязательно)».
+2. **Поле** — минимальная высота 44 px, отступы `0.85rem 1rem`, `radius.md`, body-шрифт 0,95 rem.
+3. **Подсказка** — 0,82 rem, `text.secondary`, связана через `aria-describedby`.
+4. **Ошибка** — 0,82 rem, начертание 500, `text.danger`, иконка; подсказка при этом остаётся.
+
+## Тексты
+
+- Подписи — существительные или короткие вопросы: «Email», «Расскажите о проекте». Не плейсхолдеры.
+- Ошибка говорит, как исправить: «Введите адрес полностью, например name@company.com». Не «Неверный ввод».
+- Проверяйте при отправке и при уходе с поля — не на каждое нажатие клавиши.
+
+## Доступность
+
+<Aside type="caution" title="Изменение относительно живого сайта">
+В текущей форме связи подписи скрыты (`.sr`), а вместо них — плейсхолдеры. Плейсхолдеры исчезают при вводе и плохо контрастируют. Система требует видимых подписей (WCAG 3.3.2).
+</Aside>
+
+- `<label for>` совпадает с `id` поля; подсказка и ошибка привязаны через `aria-describedby`.
+- Ошибка ставит `aria-invalid="true"`; при отправке переводите фокус на первое поле с ошибкой и озвучивайте сводку в вежливом live-регионе.
+- Указывайте правильные `type` и `autocomplete` (`name`, `email`), чтобы браузер и менеджеры паролей могли помочь.
+- Обводка поля даёт не меньше 3:1 к фону в обеих темах (WCAG 1.4.11).
+
+## Код
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+<FormField id="email" label="Email" type="email" autocomplete="email" required
+  requiredLabel="обязательно"
+  hint="Отвечаю в течение рабочего дня."
+  error={errors.email} />
+```
+  </TabItem>
+  <TabItem label="HTML">
+```html
+<div class="ag-field">
+  <label class="ag-field__label" for="email">Email<span class="ag-field__req" aria-hidden="true">*</span></label>
+  <input class="ag-field__input" id="email" name="email" type="email" autocomplete="email" required
+         aria-invalid="true" aria-describedby="email-hint email-error" />
+  <p class="ag-field__hint" id="email-hint">Отвечаю в течение рабочего дня.</p>
+  <p class="ag-field__error" id="email-error"><!-- иконка -->Введите адрес полностью.</p>
+</div>
+```
+  </TabItem>
+</Tabs>

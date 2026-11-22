@@ -1,0 +1,98 @@
+---
+title: Card & project card
+description: Content cards for services and features, and project cards for products in production.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import Card from '~/components/brand/Card.astro';
+import ProjectCard from '~/components/brand/ProjectCard.astro';
+
+## Card
+
+A translucent panel for a service, a capability, or a feature: icon, title, two lines of copy.
+
+<Preview title="Cards" layout="grid">
+  <Card title="System architecture" icon="layers" interactive>From a napkin sketch to a design that holds up under real-world load.</Card>
+  <Card title="Backend at scale" icon="server" interactive>APIs, queues, and pipelines that chew through tens of millions of records a day.</Card>
+  <Card title="Security & privacy" icon="shield" interactive>Hidden origins, encryption at rest, hardened Linux, censorship-resistant protocols.</Card>
+</Preview>
+
+### Anatomy
+
+1. **Container** — `card.bg` (white at 3.5 % on dark), 1 px `card.border`, `card.radius` (12 px), padding 32/24 px.
+2. **Icon tile** (optional) — 48 px, `radius.lg`, cyan line icon on a faint indigo gradient.
+3. **Title** — body family 600, 1.08 rem, `text.primary`.
+4. **Body** — `body.sm`, line height 1.7, `text.secondary`.
+5. **Top rule** — 2 px `gradient.rule`, visible on hover only.
+
+### States
+
+<Preview title="Rest · hover · light theme" layout="grid">
+  <Card title="Rest" icon="cpu">bg.card + border.subtle.</Card>
+  <Card title="Hover" icon="cpu" class="is-hover">border.strong + shadow.glow + 4 px lift + top rule.</Card>
+  <div data-theme="light" style="padding:1rem;border-radius:12px;background:var(--ag-color-bg-canvas)"><Card title="Light theme" icon="cpu" class="is-hover">Same tokens, light values.</Card></div>
+</Preview>
+
+Static cards don’t react to hover. Add `ag-card--interactive` only when the whole card does something, and use `ag-card--link` (an `<a>`) when it navigates.
+
+## Project card
+
+Shows a product in production: media, a mono tag line, the product name in display type, one line of description, and “Details →”.
+
+<Preview title="Project cards" layout="grid">
+  <ProjectCard tag="Infrastructure · SRE" name="Private cloud" line="Multi-server infrastructure I design and run solo — zero exposed origins." href="#project-card" />
+  <ProjectCard tag="Real-time · SaaS" name="Ghostmark" line="Catches deleted YouTube & Twitch comments in real time." href="#project-card" more="Details" />
+</Preview>
+
+- **Media:** 16 : 9 (16 : 10 for screenshots), top-cropped, slight zoom on hover. No screenshot? Use the node network.
+- **Tag:** mono 700 caption, uppercase, tracking `.16em`, `text.signal`. Two or three categories separated by `·`.
+- **Name:** display 2.1 rem — keep the product’s own spelling (`iNCRYPTO`, `РОСИНДАСТРИ`).
+- **More:** mono caps in `text.emphasis` with an arrow — the one place rose is used as a call to action.
+
+## Accessibility
+
+- A linked card is a single `<a>`: its whole text becomes the link name, so keep it short. Don’t nest other links or buttons inside.
+- If a card needs several actions, make the card a plain `<article>` and put real buttons in it.
+- Images inside project cards need meaningful `alt` (“iNCRYPTO — exchange page”); the node network is `aria-hidden`.
+- Hover lift is removed under reduced motion; focus shows the same state as hover plus the cyan ring.
+
+## Code
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+<Card title="Backend at scale" icon="server" interactive>
+  APIs, queues, and pipelines that chew through tens of millions of records a day.
+</Card>
+
+<ProjectCard
+  tag="Fintech · Crypto"
+  name="iNCRYPTO"
+  line="Instant crypto swaps at the best rate across Binance & Bybit"
+  href="/work/incrypto/"
+  image="/img/work/incrypto-sm.webp"
+  alt="iNCRYPTO — exchange page"
+/>
+```
+  </TabItem>
+  <TabItem label="HTML">
+```html
+<article class="ag-card ag-card--interactive">
+  <span class="ag-card__icon"><!-- svg --></span>
+  <h3 class="ag-card__title">Backend at scale</h3>
+  <p class="ag-card__body">APIs, queues, and pipelines…</p>
+</article>
+
+<a class="ag-card ag-card--link ag-project" href="/work/incrypto/">
+  <span class="ag-project__media"><img src="…" alt="iNCRYPTO — exchange page" /></span>
+  <span class="ag-project__body">
+    <span class="ag-project__tag">Fintech · Crypto</span>
+    <span class="ag-project__name">iNCRYPTO</span>
+    <span class="ag-project__line">Instant crypto swaps…</span>
+    <span class="ag-project__more">Details <!-- arrow svg --></span>
+  </span>
+</a>
+```
+  </TabItem>
+</Tabs>

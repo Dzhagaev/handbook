@@ -1,0 +1,20 @@
+---
+interface Props { current?: 'en' | 'ru'; label?: string }
+const { current = 'en', label = 'Language' } = Astro.props;
+---
+
+<div class="ag-lang" role="group" aria-label={label} data-ag-lang>
+  <button type="button" lang="en" aria-pressed={current === 'en' ? 'true' : 'false'}>EN</button>
+  <button type="button" lang="ru" aria-pressed={current === 'ru' ? 'true' : 'false'}>RU</button>
+</div>
+
+<script>
+  // Demo behaviour: a real site swaps content or navigates to the other locale.
+  document.querySelectorAll<HTMLElement>('[data-ag-lang]').forEach((group) => {
+    group.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button');
+      if (!btn) return;
+      group.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    });
+  });
+</script>

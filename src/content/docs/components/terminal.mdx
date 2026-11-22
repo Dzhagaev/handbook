@@ -1,0 +1,75 @@
+---
+title: Terminal block
+description: Shell-style panels for prompts, system facts, and capability bars.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import Terminal from '~/components/brand/Terminal.astro';
+import CapabilityBars from '~/components/brand/CapabilityBars.astro';
+
+The terminal block is the brand’s most literal metaphor: a short, honest readout. Use it for an intro (“whoami”), system facts, or a capability panel — not for real code samples (those use regular code blocks).
+
+<Preview title="Terminal" layout="column">
+  <Terminal title="~/albertgreen.life" caret lines={[
+    '$ whoami',
+    'Albert Green — systems architect · full-stack engineer',
+    '$ sys.architecture()',
+    '<span class="ag-terminal__key">products</span>   4 live in production',
+    '<span class="ag-terminal__key">records</span>    33.8M+ synced daily',
+    '<span class="ag-terminal__key">uptime</span>     <span class="ag-terminal__ok">● monitored 24/7</span>',
+    '$ ',
+  ]} />
+</Preview>
+
+## Capability bars
+
+The site’s `~/capabilities` panel is a terminal block with meters instead of output.
+
+<Preview title="Capability bars" layout="column">
+  <CapabilityBars items={[{ label: 'System architecture', value: 98 }, { label: 'Backend & APIs', value: 97 }, { label: 'DevOps & SRE', value: 95 }, { label: 'Frontend', value: 86 }]} />
+</Preview>
+
+## Anatomy
+
+1. **Frame** — `terminal.bg` (`bg.surface`), 1 px `terminal.border`, `terminal.radius` (8 px).
+2. **Title bar** — mono `caption`, `text.secondary`, a mint terminal icon, and a path-like title (`~/capabilities`).
+3. **Body** — JetBrains Mono 0.82 rem, line height 1.75, `pre-wrap` so lines wrap on phones instead of scrolling.
+4. **Tokens inside** — prompt `~ $` in `terminal.prompt` (cyan), keys in `text.link`, success in `text.success`, comments in `text.secondary`.
+5. **Caret** (optional) — a cyan block that blinks at 1.1 s; static under reduced motion.
+
+## Writing for the terminal
+
+- Commands are real-ish: `whoami`, `ls ~/projects`, `sys.architecture()`. Don’t invent fake flags that look broken.
+- Output is facts: numbers, statuses, names. Keep lines under ~60 characters.
+- The prompt is not selectable (`user-select: none`) so visitors can copy the command alone.
+
+## Accessibility
+
+- The block is a `<figure>` with a `<figcaption>` title; the body is a `<pre>` so whitespace is preserved and screen readers read it as one block.
+- Color is never the only signal — “● monitored” carries a word, not just mint.
+- Meters use `role="meter"` with `aria-valuenow`, `aria-valuemin`, `aria-valuemax`, and a label.
+
+## Code
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+<Terminal title="~/albertgreen.life" caret lines={[
+  '$ whoami',
+  'Albert Green — systems architect · full-stack engineer',
+]} />
+
+<CapabilityBars items={[{ label: 'System architecture', value: 98 }]} />
+```
+  </TabItem>
+  <TabItem label="HTML">
+```html
+<figure class="ag-terminal">
+  <figcaption class="ag-terminal__bar"><!-- svg --><span>~/albertgreen.life</span></figcaption>
+  <pre class="ag-terminal__body"><span class="ag-terminal__prompt">~ $</span> whoami
+Albert Green — systems architect · full-stack engineer</pre>
+</figure>
+```
+  </TabItem>
+</Tabs>

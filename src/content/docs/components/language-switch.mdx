@@ -1,0 +1,72 @@
+---
+title: Language switch
+description: The EN / RU segmented control.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import LangSwitch from '~/components/brand/LangSwitch.astro';
+
+Every Albert Green site is bilingual. The switch sits in the top bar, to the right of the status pill.
+
+<Preview title="Language switch — try it">
+  <LangSwitch />
+  <LangSwitch current="ru" label="Язык" />
+</Preview>
+
+<Preview title="Dark and light" split>
+  <LangSwitch />
+</Preview>
+
+## Anatomy
+
+1. **Track** — `radius.pill`, 1 px `border.subtle`, `bg.surface`, 3 px inner padding.
+2. **Segments** — mono 700 `caption`, tracking `.1em`, min 44 × 32 px.
+3. **Active segment** — `action.primary.bg` fill with `text.on-action` (5.47:1). The live site’s translucent indigo-to-cyan gradient is replaced with the solid fill so contrast holds in both themes.
+
+## Behavior
+
+- **Two languages, two segments.** Labels are ISO codes in caps: `EN`, `RU`. No flags — languages are not countries.
+- **Separate URLs** (`/` and `/ru/`) are preferred over swapping text in place: they’re shareable, indexable, and work without JavaScript. Use `<a>` with `aria-current="true"` for that pattern.
+- On first visit, pick the language from `Accept-Language`, then remember the choice.
+
+## States
+
+| State | Style |
+| --- | --- |
+| Rest | `text.secondary` |
+| Hover | `text.primary` |
+| Active | `action.primary.bg` + `text.on-action` |
+| Focus | 2 px cyan ring around the segment |
+
+## Accessibility
+
+- Toggle pattern: a `role="group"` with `aria-label="Language"` and `<button aria-pressed>` segments.
+- Link pattern: `<nav aria-label="Language">` with links; mark the current one `aria-current="true"` and give each link a `lang` and `hreflang` attribute.
+- Each segment carries `lang` so screen readers pronounce “RU” correctly.
+
+## Code
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+<LangSwitch current="en" label="Language" />
+```
+  </TabItem>
+  <TabItem label="HTML — toggle">
+```html
+<div class="ag-lang" role="group" aria-label="Language">
+  <button type="button" lang="en" aria-pressed="true">EN</button>
+  <button type="button" lang="ru" aria-pressed="false">RU</button>
+</div>
+```
+  </TabItem>
+  <TabItem label="HTML — links">
+```html
+<nav class="ag-lang" aria-label="Language">
+  <a href="/" lang="en" hreflang="en" aria-current="true">EN</a>
+  <a href="/ru/" lang="ru" hreflang="ru">RU</a>
+</nav>
+```
+  </TabItem>
+</Tabs>

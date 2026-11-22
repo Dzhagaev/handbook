@@ -1,0 +1,93 @@
+---
+title: Типографика
+description: Bebas Neue, Outfit и JetBrains Mono, кириллицу закрывают Oswald и Manrope. Стеки, фоллбэки по письменностям и fluid-шкала.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import TypeScale from '~/components/docs/TypeScale.astro';
+import DoDont from '~/components/docs/DoDont.astro';
+import DoDontGrid from '~/components/docs/DoDontGrid.astro';
+
+Три голоса, у каждого своя работа. **Display** говорит громко узкими прописными. **Body** спокойно объясняет геометрическим гротеском. **Mono** подписывает всё так, как это делает терминал. Каждое семейство подобрано в пару по письменности, чтобы английский и русский выглядели как один бренд.
+
+<Aside type="tip" title="Решено 2026-11-22">
+Наборный шрифт остаётся парой: **Outfit для латиницы, Manrope для кириллицы**. Унифицировать текст на Manrope не будем.
+</Aside>
+
+## Семейства
+
+<div class="not-content" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1rem;margin-block:1.5rem">
+  <div class="ag-card">
+    <span class="ag-project__tag">Display</span>
+    <span style="font-family:var(--ag-font-family-display);font-size:4rem;line-height:1;color:var(--ag-color-text-primary)">Aa Яя</span>
+    <p class="ag-card__body"><b>Bebas Neue</b> 400 (латиница) → <b>Oswald</b> 500/600 (кириллица). Всегда прописными.</p>
+  </div>
+  <div class="ag-card">
+    <span class="ag-project__tag">Body</span>
+    <span style="font-family:var(--ag-font-family-body);font-weight:300;font-size:4rem;line-height:1;color:var(--ag-color-text-primary)">Aa Яя</span>
+    <p class="ag-card__body"><b>Outfit</b> 300–700 (латиница) → <b>Manrope</b> 300–700 (кириллица).</p>
+  </div>
+  <div class="ag-card">
+    <span class="ag-project__tag">Mono</span>
+    <span style="font-family:var(--ag-font-family-mono);font-size:3.4rem;line-height:1.1;color:var(--ag-color-text-primary)">Aa Яя</span>
+    <p class="ag-card__body"><b>JetBrains Mono</b> 400/700 — одно семейство на обе письменности.</p>
+  </div>
+</div>
+
+## Стеки и фоллбэки по письменностям
+
+Шрифты — self-hosted WOFF2-сабсеты с `unicode-range`, ровно как на albertgreen.life. Браузер скачивает только нужные странице письменности: английская страница никогда не грузит Oswald и Manrope, русская грузит их для кириллицы, а латинские слова, цифры и знаки по-прежнему набирает Bebas, Outfit и JetBrains Mono.
+
+| Токен | Стек | Латиница | Кириллица |
+| --- | --- | --- | --- |
+| `font.family.display` | `'Bebas Neue', 'Oswald', 'Arial Narrow', sans-serif` | Bebas Neue 400 | Oswald 500 / 600 |
+| `font.family.body` | `'Outfit', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif` | Outfit 300–700 | Manrope 300–700 |
+| `font.family.mono` | `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace` | JetBrains Mono 400 / 700 | JetBrains Mono 400 / 700 |
+
+<Aside type="note" title="Синтетический жирный отключён">
+У Bebas Neue одно начертание. Display-стили запрашивают вес 600 (чтобы Oswald взял настоящий SemiBold для кириллицы) и ставят `font-synthesis-weight: none`, чтобы латиница не получила размазанный искусственный жирный. Кириллица в display чуть шире — трекинг уменьшается с `.03em` до `.01em` под `:lang(ru)`.
+</Aside>
+
+## Шкала
+
+Fluid-шкала от корня 16 px. Размеры текста и UI идут с шагом примерно **1,25 (большая терция)**; display-размеры свободнее и масштабируются от ширины экрана через `clamp()`. В каждой строке — образец на английском и русском в реальных токенах.
+
+<TypeScale />
+
+## Правила
+
+- **Минимальные размеры.** Обычный текст — не меньше `body.sm` (0,9 rem ≈ 14,4 px). До `caption` (0,68 rem ≈ 11 px) можно опускаться только моно-капсу.
+- **Прописные — только для display и моно-меток.** Никогда не набирайте капсом абзацы.
+- **Длина строки.** Абзацы — не шире `layout.prose` (680 px, около 70 знаков).
+- **Начертания.** 300 для лидов, 400 для текста, 600 для заголовков карточек. 300 — не мельче 1 rem.
+- **Цифры.** Показатели — Bebas Neue с табличными цифрами. По-русски: `33,8 млн+`, `580+`, `~5 млн`.
+- **Кавычки и тире.** По-русски — «ёлочки» и длинное тире с пробелами — вот так. По-английски — “лапки” и em dash с пробелами.
+
+<DoDontGrid>
+  <DoDont kind="do" title="Сочетайте циановый моно-надзаголовок с display-заголовком капсом." bg="dark">
+    <div lang="ru"><p class="ag-eyebrow">Обо мне</p><p class="ag-display" style="margin:0;font-size:2.4rem;line-height:1;color:var(--ag-color-ink-100)">Сложные задачи, <span class="ag-hl">чистые</span> системы.</p></div>
+  </DoDont>
+  <DoDont kind="dont" title="Набирать длинные абзацы display или моно-капсом." bg="dark">
+    <p lang="ru" style="margin:0;font-family:var(--ag-font-family-display);font-size:1.4rem;line-height:1.1;color:var(--ag-color-ink-100)">Думаю потоками данных и сценариями отказов, пишу на том языке, которого требует задача, и сам держу инфраструктуру от начала до конца.</p>
+  </DoDont>
+  <DoDont kind="dont" title="Подмешивать другие гарнитуры, даже «для одного слова»." bg="dark">
+    <p style="margin:0;font-family:Georgia,serif;font-size:2rem;font-style:italic;color:var(--ag-color-ink-100)">Системы, которые держат</p>
+  </DoDont>
+</DoDontGrid>
+
+## В коде
+
+```css
+.section-title {
+  font-family: var(--ag-font-family-display);
+  font-size: var(--ag-font-size-heading-1);
+  line-height: var(--ag-font-line-height-heading-1);
+  letter-spacing: var(--ag-font-tracking-heading);
+  font-weight: var(--ag-font-weight-semibold);
+  font-synthesis-weight: none;
+  text-transform: uppercase;
+}
+:lang(ru) .section-title { letter-spacing: var(--ag-font-tracking-heading-ru); }
+```
+
+Чтобы раздавать шрифты самостоятельно, скопируйте `src/styles/fonts.css` и WOFF2-файлы из `src/assets/fonts/`. Все пять семейств распространяются по лицензии SIL Open Font License 1.1.

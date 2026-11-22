@@ -1,0 +1,12 @@
+---
+import Icon, { type IconName } from './Icon.astro';
+interface Props { title: string; icon?: IconName; href?: string; interactive?: boolean; class?: string }
+const { title, icon, href, interactive = false, class: extra } = Astro.props;
+const Tag = href ? 'a' : 'article';
+---
+
+<Tag class:list={['ag-card', href && 'ag-card--link', interactive && 'ag-card--interactive', extra]} href={href}>
+  {icon && <span class="ag-card__icon"><Icon name={icon} /></span>}
+  <h3 class="ag-card__title">{title}</h3>
+  <p class="ag-card__body"><slot /></p>
+</Tag>

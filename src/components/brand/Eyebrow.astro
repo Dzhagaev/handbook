@@ -1,0 +1,6 @@
+---
+interface Props { center?: boolean; as?: 'p' | 'span' | 'div' }
+const { center = false, as: Tag = 'p' } = Astro.props;
+---
+
+<Tag class:list={['ag-eyebrow', center && 'ag-eyebrow--center']}><slot /></Tag>

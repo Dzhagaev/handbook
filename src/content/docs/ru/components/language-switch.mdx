@@ -1,0 +1,72 @@
+---
+title: Переключатель языка
+description: Сегментированный переключатель EN / RU.
+---
+
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import Preview from '~/components/docs/Preview.astro';
+import LangSwitch from '~/components/brand/LangSwitch.astro';
+
+Каждый сайт Albert Green двуязычный. Переключатель стоит в верхней панели, справа от плашки статуса.
+
+<Preview title="Переключатель — попробуйте">
+  <LangSwitch current="ru" label="Язык" />
+  <LangSwitch label="Language" />
+</Preview>
+
+<Preview title="Тёмная и светлая тема" split>
+  <LangSwitch current="ru" label="Язык" />
+</Preview>
+
+## Анатомия
+
+1. **Дорожка** — `radius.pill`, обводка 1 px `border.subtle`, `bg.surface`, внутренний отступ 3 px.
+2. **Сегменты** — моно 700 `caption`, трекинг `.1em`, минимум 44 × 32 px.
+3. **Активный сегмент** — заливка `action.primary.bg` с `text.on-action` (5,47:1). Полупрозрачный градиент индиго → циан с живого сайта заменён сплошной заливкой, чтобы контраст держался в обеих темах.
+
+## Поведение
+
+- **Два языка — два сегмента.** Подписи — ISO-коды капсом: `EN`, `RU`. Без флагов: язык — не страна.
+- **Отдельные URL** (`/` и `/ru/`) лучше подмены текста на месте: ими можно делиться, их индексируют, они работают без JavaScript. Для этого варианта используйте `<a>` с `aria-current="true"`.
+- При первом визите язык выбирается по `Accept-Language`, затем запоминается.
+
+## Состояния
+
+| Состояние | Стиль |
+| --- | --- |
+| Покой | `text.secondary` |
+| Наведение | `text.primary` |
+| Активен | `action.primary.bg` + `text.on-action` |
+| Фокус | Циановое кольцо 2 px вокруг сегмента |
+
+## Доступность
+
+- Вариант-переключатель: `role="group"` с `aria-label="Язык"` и сегменты `<button aria-pressed>`.
+- Вариант-ссылки: `<nav aria-label="Язык">` со ссылками; текущая отмечена `aria-current="true"`, у каждой — атрибуты `lang` и `hreflang`.
+- Каждый сегмент несёт `lang`, чтобы скринридер правильно произносил «EN».
+
+## Код
+
+<Tabs>
+  <TabItem label="Astro">
+```astro
+<LangSwitch current="ru" label="Язык" />
+```
+  </TabItem>
+  <TabItem label="HTML — переключатель">
+```html
+<div class="ag-lang" role="group" aria-label="Язык">
+  <button type="button" lang="en" aria-pressed="false">EN</button>
+  <button type="button" lang="ru" aria-pressed="true">RU</button>
+</div>
+```
+  </TabItem>
+  <TabItem label="HTML — ссылки">
+```html
+<nav class="ag-lang" aria-label="Язык">
+  <a href="/" lang="en" hreflang="en">EN</a>
+  <a href="/ru/" lang="ru" hreflang="ru" aria-current="true">RU</a>
+</nav>
+```
+  </TabItem>
+</Tabs>
