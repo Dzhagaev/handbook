@@ -1,0 +1,8 @@
+node_modules
+dist
+site
+.astro
+docs-internal
+.git
+.github
+*.log

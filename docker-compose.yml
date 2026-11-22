@@ -1,0 +1,30 @@
+# Brand guide — static site behind Traefik.
+# Requires the external `proxy` network that Traefik is attached to.
+# Set TRAEFIK_CERTRESOLVER to the resolver name configured in Traefik (e.g. `letsencrypt`).
+services:
+  brand:
+    build: .
+    image: albertgreen/brand:latest
+    container_name: albertgreen-brand
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    networks:
+      - proxy
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=proxy
+      - traefik.http.routers.brand.rule=Host(`brand.albertgreen.life`)
+      - traefik.http.routers.brand.entrypoints=websecure
+      - traefik.http.routers.brand.tls=true
+      - traefik.http.routers.brand.tls.certresolver=${TRAEFIK_CERTRESOLVER:-letsencrypt}
+      - traefik.http.services.brand.loadbalancer.server.port=8080
+
+networks:
+  proxy:
+    external: true
