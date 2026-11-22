@@ -1,0 +1,27 @@
+---
+import Icon from '../brand/Icon.astro';
+import CaseMedia from './CaseMedia.astro';
+import { page } from '../../lib/url';
+import { caseName, type Case } from '../../data/cases';
+interface Props { c: Case; lang: 'en' | 'ru' }
+const { c, lang } = Astro.props;
+---
+
+<a class="ag-card ag-card--link ag-project ag-case-card" href={page(`/work/${c.id}/`, lang)}>
+  <span class="ag-project__media ag-case-card__media"><CaseMedia c={c} lang={lang} /></span>
+  <span class="ag-project__body">
+    <span class="ag-project__tag">{c.tags[lang].join(' · ')}</span>
+    <span class="ag-project__name">{caseName(c, lang)}</span>
+    <span class="ag-project__line">{c.line[lang]}</span>
+    <span class="ag-project__more">{lang === 'ru' ? 'Разбор кейса' : 'Read the case'}<Icon name="arrow" /></span>
+  </span>
+</a>
+
+<style>
+  .ag-case-card__media { aspect-ratio: auto; }
+  .ag-case-card .ag-project__body { flex: 1; }
+  .ag-case-card .ag-project__more { margin-top: auto; padding-top: var(--ag-space-12); }
+  .ag-case-card:hover :global(.ag-media__stage img) { transform: scale(1.03); }
+  .ag-case-card :global(.ag-media__stage img) { transition: transform var(--ag-motion-duration-reveal) var(--ag-motion-ease-standard); }
+  @media (prefers-reduced-motion: reduce) { .ag-case-card:hover :global(.ag-media__stage img) { transform: none; } }
+</style>

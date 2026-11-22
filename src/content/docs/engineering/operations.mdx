@@ -1,0 +1,83 @@
+---
+title: Running production
+description: How Albert Green runs production systems — observability before launch, encrypted point-in-time backups with tested restores, small reversible deploys, calm incident response, and a rollback plan for every risky change.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+
+I don't hand systems over the wall. Everything in [Work](/handbook/work/) is something I build **and** operate — on a [private cloud](/handbook/work/private-cloud/) I run solo, with alerts that reach me 24/7. That changes how you build: every decision is made by the person who'll be woken up by it.
+
+## Observability before launch
+
+A service is **not live** until it has three things:
+
+1. **Metrics** — request rate, errors, latency, saturation, plus the numbers that matter to that product (sync duration and row counts, capture lag, settlement state).
+2. **Dashboards** — one screen that says whether the service is healthy, readable by a tired person.
+3. **Alerts** — routed through Alertmanager, tied to symptoms users would feel, each with a clear owner (me) and a first step.
+
+The stack is **Prometheus, Grafana, and Alertmanager**, with Loki and Sentry when logs and application errors need their own view.
+
+<Aside type="tip" title="Alert on symptoms, not on noise">
+An alert that fires every day trains you to ignore it. Every alert should be actionable; if it isn't, it gets fixed or deleted.
+</Aside>
+
+## Backups and point-in-time recovery
+
+Backups exist for one moment: the restore. So they're designed backwards from it.
+
+- **Point-in-time recovery.** PostgreSQL is backed up with **pgBackRest**, continuously enough to restore to just before a mistake — not just to last night.
+- **Encrypted.** Backups are encrypted, so the backup store isn't the easiest way into the data.
+- **Off the box.** A backup on the same server as the database is a copy, not a backup.
+- **Tested.** A backup counts only once it has been restored. Restores are rehearsed, timed, and written down as a runbook.
+
+## Deploys
+
+<Steps>
+
+1. **Small changes.** A deploy should be easy to read and easy to undo. Big-bang releases hide the change that broke things.
+
+2. **Same gates every time.** Tests, linters, type checks, and project-specific gates (contrast, security, schema checks) run before anything ships — for my code and for code written with [AI agents](/handbook/engineering/ai/) alike.
+
+3. **Containers, built the same way everywhere.** Docker images built from the repository, routed by Traefik, behind the edge.
+
+4. **Health checks after the deploy.** A deploy isn't done when the container starts; it's done when the health checks and the dashboards say the service behaves.
+
+5. **A way back.** Every risky change ships with a rollback plan written *before* the deploy — including how to undo data migrations, which are the part people forget.
+
+</Steps>
+
+## Risk labels
+
+Every operation gets a label before it runs:
+
+| Label | Meaning | Rule |
+| --- | --- | --- |
+| **Read-only** | Looks, doesn't touch | Run freely |
+| **Reversible** | Changes state, can be undone | Run with a known undo |
+| **Destructive** | Deletes, migrates, or affects production in a way that can't be trivially undone | Explicit human sign-off, a rollback plan, and a fresh backup |
+
+## Incidents
+
+When something breaks, the order is always the same:
+
+<Steps>
+
+1. **Stop the bleeding.** Roll back, fail over, or switch off the feature. Root cause can wait; users can't.
+
+2. **Communicate.** Say what's affected and when the next update comes — even if the update is "still investigating."
+
+3. **Find the cause.** With the system stable, work out what actually happened, from metrics and logs rather than from memory.
+
+4. **Fix the class, not the instance.** The follow-up isn't "fix that bug," it's "make that kind of failure impossible or loud."
+
+5. **Write it down.** A short, blameless write-up: timeline, impact, cause, and what changes. That is where most good engineering rules come from.
+
+</Steps>
+
+## What "operated" means in practice
+
+- **24/7 alerting** on every production system.
+- **Encrypted point-in-time backups** with tested restores.
+- **Zero-downtime data loads** on the largest platform — [РОСИНДАСТРИ](/handbook/work/rosindustry/) syncs 33.8M+ records daily without maintenance windows.
+- **Full-disk encryption with network-bound unlock**, so servers reboot unattended and pulled disks are useless.
+- **Self-hosted email and Matrix**, so alerts and incident communication stay on owned infrastructure.

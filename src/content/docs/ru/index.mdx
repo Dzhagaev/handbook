@@ -1,0 +1,75 @@
+---
+title: Albert Green Handbook
+description: 'Как Albert Green проектирует, строит и сопровождает платформы, где критичны данные и безопасность: кейсы, инженерные стандарты и формат работы.'
+template: splash
+tableOfContents: false
+hero:
+  title: Albert Green Handbook
+---
+
+import Stat from '~/components/brand/Stat.astro';
+import Grid from '~/components/docs/Grid.astro';
+import SectionHeading from '~/components/brand/SectionHeading.astro';
+import Pillar from '~/components/hub/Pillar.astro';
+import CaseGrid from '~/components/hub/CaseGrid.astro';
+import CtaBand from '~/components/hub/CtaBand.astro';
+import Terminal from '~/components/brand/Terminal.astro';
+
+<Grid min="9.5rem">
+  <Stat value="33.8M+" label="записей госреестра синхронизируются каждый день — 12,5 млн компаний и 21,3 млн ИП" icon="db" accent />
+  <Stat value="~5M" label="запросов в сутки на самой крупной платформе" icon="pulse" />
+  <Stat value="580+" label="региональных поддоменов из одной кодовой базы" icon="globe" />
+  <Stat value="6" label="систем в продакшене: спроектированы, построены и работают под моим управлением" icon="server" />
+</Grid>
+
+<div class="hub-section">
+<SectionHeading eyebrow="Чем я занимаюсь" lead="Три направления — и один человек, который отвечает за все. В этом и смысл: между схемой, кодом, серверами и дежурством нет передачи дел из рук в руки.">Три <span class="ag-hl">опоры</span></SectionHeading>
+</div>
+
+<div class="hub-pillars not-content">
+  <Pillar n="01" icon="db" title="Архитектура данных" proof="33.8M+ записей · ежедневно · загрузки без простоя" href="/handbook/ru/engineering/data/" more="Как я проектирую данные">
+    Модели и конвейеры данных, рассчитанные на десятки миллионов строк с первого дня: схема, индексы, стратегия загрузки и бэкапы проектируются вместе, а не прикручиваются потом.
+  </Pillar>
+  <Pillar n="02" icon="shield" title="Безопасность и приватность by design" proof="E2EE по умолчанию · VPN без логов · скрытые origin" href="/handbook/ru/engineering/security/" more="Базовая безопасность">
+    Безопасность — свойство архитектуры, а не надстройка. То, что система не собирает, не утечёт; то, что она не открывает наружу, не атакуют.
+  </Pillar>
+  <Pillar n="03" icon="pulse" title="Системы и эксплуатация" proof="Частное облако · алерты 24/7 · шифрованные PITR-бэкапы" href="/handbook/ru/engineering/operations/" more="Эксплуатация">
+    Строю и сам эксплуатирую: собственное облако на нескольких серверах в дата-центрах ЕС, мониторинг и алерты круглосуточно, а восстановление из бэкапа проверено, а не предполагается.
+  </Pillar>
+</div>
+
+<div class="hub-section">
+<SectionHeading eyebrow="Избранные проекты" lead="Каждая система здесь работает в продакшене. В каждом кейсе — сложная часть задачи, архитектура и компромиссы, на которых она держится.">Шесть систем, <span class="ag-hl">один владелец</span></SectionHeading>
+</div>
+
+<CaseGrid />
+
+<div class="hub-section hub-split">
+<div>
+<SectionHeading eyebrow="Как я строю">Архитектор ведёт, <span class="ag-hl">ИИ ускоряет</span></SectionHeading>
+
+С ИИ-агентами я работаю так, как техлид работает с сильной командой: пишу дизайн-документ, ограничения и критерии приёмки; агенты реализуют задачу узкими волнами под моим ревью; ничего не попадает в main, пока не пройдёт те же проверки, что и код любого инженера.
+
+На выходе — скорость небольшой команды без накладных расходов на координацию, и один человек, который отвечает за каждую строку в продакшене. Этот хендбук собран так же.
+
+[Как я работаю с ИИ →](/handbook/ru/engineering/ai/)
+
+</div>
+<div class="not-content">
+<Terminal title="~/handbook/process" lines={[
+  '$ design-note --constraints --acceptance',
+  '<span class="ag-terminal__muted"># архитектура — за мной</span>',
+  '$ agents run --wave 1 --scope api',
+  '$ review --wave 1',
+  '<span class="ag-terminal__key">нужны правки</span> → wave 1b',
+  '$ gates tests lint types contrast security',
+  '<span class="ag-terminal__ok">✓ все проверки зелёные</span>',
+  '$ deploy --health-check --rollback-plan',
+  '<span class="ag-terminal__ok">✓ healthy</span>',
+]} />
+</div>
+</div>
+
+<CtaBand title="Нужна система, которая выдержит?" primary={{ href: '/handbook/ru/work-with-me/', label: 'Обсудить проект' }} secondary={{ href: '/handbook/ru/about/', label: 'Обо мне' }}>
+  Аудит архитектуры, платформы с нуля, спасение систем, которые уже горят, и роль архитектора на частичной занятости. Пишите на [info@albertgreen.life](mailto:info@albertgreen.life).
+</CtaBand>

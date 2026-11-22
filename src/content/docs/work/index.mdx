@@ -1,0 +1,22 @@
+---
+title: Work
+description: Six production systems — designed, built, and operated by Albert Green. Each case covers the hard part, the architecture, the trade-offs, and the results.
+tableOfContents: false
+---
+
+import CaseGrid from '~/components/hub/CaseGrid.astro';
+
+Six systems, all **live in production**, all designed, built, and run by me — from the database schema to the edge. Five are products I founded and lead; the sixth is the private cloud they all run on.
+
+Every case follows the same structure: **context → the hard part → architecture → key decisions and trade-offs → security notes → results → stack.** Numbers are the real ones. Diagrams are simplified on purpose: they show how the system is shaped, not where it lives.
+
+<CaseGrid />
+
+## What they have in common
+
+- **One owner for the whole stack.** Schema, code, infrastructure, security, and on-call sit with the same person, so nothing falls into the gap between teams.
+- **Data first.** Each system started from its data model and its failure modes, not from a framework.
+- **Security as architecture.** Hidden origins, encryption at rest, no data that doesn't need to exist.
+- **Operated, not just shipped.** Monitoring, 24/7 alerting, and encrypted point-in-time backups are part of the launch, not a follow-up ticket.
+
+Want something like this built — or fixed? See [Work with me](/handbook/work-with-me/).

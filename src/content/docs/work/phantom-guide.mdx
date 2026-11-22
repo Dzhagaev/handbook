@@ -1,0 +1,97 @@
+---
+title: phantom.guide
+description: Case study — a privacy-first messenger on the open Matrix protocol. No phone number or email, end-to-end encryption in every chat by default, content-free push, and encrypted group calls.
+---
+
+import CaseHeader from '~/components/hub/CaseHeader.astro';
+import ArchDiagram from '~/components/hub/ArchDiagram.astro';
+
+<CaseHeader id="phantom-guide" />
+
+## Context
+
+Most messengers ask for a phone number before you can say hello, and a phone number is an identity. phantom.guide doesn't. An account is an **address and a password — no phone, no email**.
+
+It runs on the open **Matrix** protocol. **Every chat, including groups, is end-to-end encrypted by default.** Group calls and video rooms are encrypted too. And because it's Matrix, it **federates with the wider Matrix network**: users can talk to people on other servers without leaving the app.
+
+## The hard part
+
+Building a messenger is a solved problem. Building one that leaks as little as possible is not — because most leaks don't come from the encryption. They come from everything around it:
+
+- **Push notifications** usually carry the message preview through third-party push services.
+- **Link previews** are often generated on the server, which means the server fetches — and therefore sees — the links you send.
+- **Profiles** are typically visible to anyone who can look up your address.
+- **Sign-up** usually demands a phone or email that ties the account to a real identity.
+- **The web front door** is the easiest place to inject a script that reads what the user types.
+
+The work was closing each of those paths without breaking what makes a messenger usable.
+
+## Architecture
+
+<ArchDiagram
+  title="phantom.guide — homeserver and calls"
+  layers={[
+    { kind: 'client', label: 'Clients', nodes: [{ label: 'Element', sub: 'Matrix client' }, { label: 'Sign-up site', sub: 'Vite · EN/RU · strict CSP' }], via: 'HTTPS · E2EE payloads' },
+    { kind: 'app', label: 'Identity', nodes: [{ label: 'Matrix Authentication Service', sub: 'OIDC sign-in' }], via: 'tokens' },
+    { kind: 'app', label: 'Homeserver', nodes: [{ label: 'Synapse', sub: 'self-hosted · federation' }, { label: 'LiveKit', sub: 'encrypted group calls · video rooms' }], via: 'persist' },
+    { kind: 'data', label: 'Data', nodes: [{ label: 'PostgreSQL', sub: 'encrypted events · account metadata' }], via: 'federation' },
+    { kind: 'ops', label: 'Network', nodes: [{ label: 'Matrix federation', sub: 'other homeservers' }] },
+  ]}
+  caption="Simplified. The server stores and relays encrypted events it cannot read. Configuration details and server names are intentionally left out."
+/>
+
+## Key decisions & trade-offs
+
+### Matrix instead of a proprietary protocol
+
+Matrix brings audited end-to-end encryption, mature clients (Element), and federation. Building a custom protocol would have meant inventing cryptography — the one thing you should never do alone.
+
+**Trade-off:** less control over the protocol's roadmap and the client's every behavior. In return, users get encryption that has been reviewed by far more people than any single team could muster, and an exit: their messages aren't locked into one vendor.
+
+### Self-hosted homeserver with modern sign-in
+
+Synapse runs on infrastructure I operate, and sign-in goes through the **Matrix Authentication Service over OIDC**. Accounts are an address and a password, with no phone or email attached.
+
+**Trade-off:** account recovery is harder without an email or phone on file. That is the honest price of not collecting them.
+
+### Close the side channels, not just the main one
+
+- **Content-free push:** notifications say *that* something arrived, never *what*.
+- **No server-side link previews:** the server never fetches the links users send.
+- **Profiles visible only to chat partners:** strangers can't enumerate who you are.
+
+**Trade-off:** each one removes a small convenience. Each one also removes a way for message content or metadata to leave the encrypted channel.
+
+### Encrypted calls on LiveKit
+
+Group calls and video rooms run on LiveKit with encryption, so voice and video get the same treatment as text.
+
+**Trade-off:** one more real-time service to operate and monitor — and real-time media is unforgiving of bad networks. That's an operations cost, and operations is the part I do every day.
+
+### A strict CSP on the sign-up site
+
+The bilingual sign-up site ships with a **strict Content Security Policy**, so the page where people create accounts can't load or run scripts it wasn't built with.
+
+**Trade-off:** every third-party widget is off the table. For a privacy product, that's a feature.
+
+## Security notes
+
+- End-to-end encryption in every chat, including groups, **on by default** — nobody has to remember to turn it on.
+- No phone number or email at sign-up; OIDC sign-in via Matrix Authentication Service.
+- Content-free push notifications; no server-side link previews; profiles visible only to chat partners.
+- Encrypted group calls and video rooms.
+- Strict CSP on the sign-up site; the homeserver runs on the same hardened [private cloud](/handbook/work/private-cloud/) as the other products.
+
+## Results
+
+- Live in production: a **privacy-first messenger** on the open Matrix protocol.
+- **E2EE in every chat by default**, with encrypted group calls and video rooms.
+- **No phone, no email** — an account is an address and a password.
+- **Federates** with the wider Matrix network.
+- Bilingual sign-up site with a **strict CSP**.
+
+## Stack
+
+Matrix · Synapse · MAS · Element · LiveKit · PostgreSQL · Vite
+
+Related: [Security baseline](/handbook/engineering/security/) · [Phantom VPN](/handbook/work/phantom-vpn/)

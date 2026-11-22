@@ -1,0 +1,81 @@
+---
+/** Case-study header: meta line, lede, screenshot or brand card, and the summary card. */
+import CaseMedia from './CaseMedia.astro';
+import Icon from '../brand/Icon.astro';
+import { langOf, pick } from '../../lib/i18n';
+import { getCase, status, type CaseId } from '../../data/cases';
+interface Props { id: CaseId }
+const lang = langOf(Astro);
+const c = getCase(Astro.props.id);
+---
+
+<div class="ag-case not-content">
+  <p class="ag-case__meta">
+    <span class="dot" aria-hidden="true"></span>
+    <span>{status[lang]}</span>
+    {c.domain && <><span class="sep" aria-hidden="true">/</span><a href={`https://${c.domain}`} rel="noopener">{c.domain}</a></>}
+  </p>
+  <p class="ag-case__lede">{c.line[lang]}</p>
+
+  <figure class="ag-case__shot">
+    <CaseMedia c={c} lang={lang} size="lg" eager />
+  </figure>
+
+  <dl class="ag-case__summary">
+    <div><dt>{pick(lang, 'Role', 'Роль')}</dt><dd>{c.role[lang]}</dd></div>
+    <div><dt>{pick(lang, 'Status', 'Статус')}</dt><dd><span class="ok">{status[lang]}</span></dd></div>
+    <div>
+      <dt>{pick(lang, 'Link', 'Ссылка')}</dt>
+      <dd>
+        {c.domain ? (
+          <a href={`https://${c.domain}`} rel="noopener">{c.domain}<Icon name="ext" /></a>
+        ) : (
+          pick(lang, 'Not public — it hosts everything else', 'Не публичная — на ней работает всё остальное')
+        )}
+      </dd>
+    </div>
+    <div><dt>{pick(lang, 'Tags', 'Теги')}</dt><dd>{c.tags[lang].join(' · ')}</dd></div>
+    <div class="wide">
+      <dt>{pick(lang, 'Stack', 'Стек')}</dt>
+      <dd><ul class="ag-chips">{c.stack.map((s) => <li class="ag-chip">{s}</li>)}</ul></dd>
+    </div>
+  </dl>
+</div>
+
+<style>
+  .ag-case { margin-bottom: var(--ag-space-40); }
+  .ag-case__meta {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; margin: 0 0 var(--ag-space-16);
+    font-family: var(--ag-font-family-mono); font-size: var(--ag-font-size-caption); font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--ag-color-text-secondary);
+  }
+  .ag-case__meta .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ag-color-status-online); box-shadow: 0 0 8px var(--ag-color-status-online); }
+  .ag-case__meta .sep { color: var(--ag-color-border-strong); }
+  .ag-case__meta a { color: var(--ag-color-text-signal); text-decoration: none; }
+  .ag-case__meta a:hover { text-decoration: underline; }
+  .ag-case__lede {
+    margin: 0 0 var(--ag-space-32); max-width: 44rem;
+    font-size: var(--ag-font-size-body-lg); font-weight: 300; line-height: var(--ag-font-line-height-body-lg); color: var(--ag-color-text-primary);
+  }
+  .ag-case__shot {
+    margin: 0 0 var(--ag-space-24); border: 1px solid var(--ag-color-border-strong); border-radius: var(--ag-radius-lg); overflow: hidden;
+    box-shadow: var(--ag-shadow-card);
+  }
+  .ag-case__summary {
+    display: flex; flex-wrap: wrap; gap: 1px; margin: 0;
+    border: 1px solid var(--ag-color-border-subtle); border-radius: var(--ag-radius-lg); overflow: hidden;
+    background: var(--ag-color-border-subtle);
+  }
+  .ag-case__summary > div { flex: 1 1 10.5rem; min-width: 0; padding: var(--ag-space-16) var(--ag-space-20); background: var(--ag-color-bg-surface); }
+  .ag-case__summary > .wide { flex-basis: 100%; }
+  .ag-case__summary dt {
+    margin: 0 0 0.35rem; font-family: var(--ag-font-family-mono); font-size: var(--ag-font-size-caption); font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--ag-color-text-signal);
+  }
+  .ag-case__summary dd { margin: 0; font-size: 0.92rem; line-height: 1.5; color: var(--ag-color-text-primary); }
+  .ag-case__summary dd a { display: inline-flex; align-items: center; gap: 0.3rem; color: var(--ag-color-text-link); text-decoration: none; }
+  .ag-case__summary dd a:hover { color: var(--ag-color-text-signal); text-decoration: underline; }
+  .ag-case__summary dd a :global(svg) { width: 0.9em; height: 0.9em; }
+  .ag-case__summary .ok { color: var(--ag-color-text-success); font-weight: 600; }
+  .ag-case__summary .ag-chips { margin-top: 0.15rem; }
+</style>

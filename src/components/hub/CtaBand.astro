@@ -1,0 +1,42 @@
+---
+import Button from '../brand/Button.astro';
+interface Props { title: string; primary: { href: string; label: string }; secondary?: { href: string; label: string } }
+const { title, primary, secondary } = Astro.props;
+---
+
+<div class="ag-cta-wrap not-content"><section class="ag-cta">
+  <div>
+    <h2 class="ag-cta__title">{title}</h2>
+    <p class="ag-cta__text"><slot /></p>
+  </div>
+  <div class="ag-cta__actions">
+    <Button href={primary.href} icon="arrow">{primary.label}</Button>
+    {secondary && <Button href={secondary.href} variant="secondary">{secondary.label}</Button>}
+  </div>
+</section></div>
+
+<style>
+  .ag-cta-wrap { container-type: inline-size; margin-block: var(--ag-space-64) var(--ag-space-16); }
+  .ag-cta {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--ag-space-24) var(--ag-space-40); align-items: center;
+    padding: var(--ag-space-40);
+    border: 1px solid var(--ag-color-border-strong); border-radius: var(--ag-radius-lg); overflow: hidden;
+    background: radial-gradient(ellipse at 0% 0%, var(--ag-color-alpha-violet-200), transparent 60%), var(--ag-color-bg-surface);
+  }
+  .ag-cta::before { content: ''; position: absolute; inset: 0 0 auto; height: 2px; background: var(--ag-gradient-rule); }
+  .ag-cta__title {
+    margin: 0; font-family: var(--ag-font-family-display); font-weight: 600; font-synthesis-weight: none;
+    font-size: var(--ag-font-size-heading-2); line-height: 1.05; letter-spacing: var(--ag-font-tracking-heading); text-transform: uppercase;
+    color: var(--ag-color-text-primary);
+  }
+  :lang(ru) .ag-cta__title { letter-spacing: var(--ag-font-tracking-heading-ru); }
+  .ag-cta__text { margin: var(--ag-space-12) 0 0; max-width: 36rem; color: var(--ag-color-text-secondary); line-height: 1.65; }
+  .ag-cta__actions { display: flex; flex-wrap: wrap; gap: var(--ag-space-12); }
+  @container (max-width: 52rem) {
+    .ag-cta { grid-template-columns: minmax(0, 1fr); padding: var(--ag-space-32); }
+  }
+  @container (max-width: 30rem) {
+    .ag-cta { padding: var(--ag-space-24) var(--ag-space-20); }
+    .ag-cta__actions :global(.ag-btn) { flex: 1 1 100%; }
+  }
+</style>

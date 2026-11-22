@@ -1,0 +1,83 @@
+---
+title: How I use AI
+description: Architect-led, AI-augmented engineering. Albert Green owns the architecture; AI agents implement in scoped, reviewed waves behind the same gates as any engineer — and every line in production stays his responsibility.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import Terminal from '~/components/brand/Terminal.astro';
+
+Short version: **I use AI agents as a throughput multiplier under an engineering process I own.** They write a lot of code. They don't decide what to build, how the system is shaped, or what's good enough to ship. That's my job, and it stays my job.
+
+The name for it is **architect-led, AI-augmented engineering**. Here's what that means in practice.
+
+## I own the architecture
+
+Models don't decide what to build or how the system is shaped. Before any agent writes a line, I write the **design note**: the problem, the constraints, the data model, the failure modes, and the **acceptance criteria** — what "done" means, in terms a reviewer can check.
+
+That note is the contract. An agent that drifts from it gets sent back, the same way a pull request that ignores the design gets sent back.
+
+## Agents work in reviewed waves
+
+<Steps>
+
+1. **Split the work into scoped tracks.** Each track is small enough to review properly: one service, one migration, one component — with its own inputs, outputs, and tests.
+
+2. **Implement in waves.** Agents work on tracks in parallel where the tracks don't touch, in sequence where they do.
+
+3. **Review every wave.** I read the diff, run it, and check it against the design note. Anything that doesn't meet the bar goes back with specific changes requested. Then it's reviewed again.
+
+4. **Nothing merges unreviewed.** Not a config change, not a "trivial" fix, not a test.
+
+</Steps>
+
+## Same gates as any engineer
+
+AI-written code doesn't get a lighter process. It gets exactly the one human-written code gets:
+
+- **Tests, linters, type checks** on every change.
+- **Project-specific gates** — contrast checks for UI, security checks, schema checks.
+- **Visual review** for anything a person will look at, at real sizes, in both themes.
+- **Health checks after deploy**, and a **rollback plan** for anything risky.
+
+If a gate is red, it doesn't matter who — or what — wrote the code.
+
+## Hard limits
+
+These don't bend for convenience:
+
+- **Secrets never go into prompts or logs.** Credentials, keys, tokens, and private data stay out of every AI tool's context.
+- **Destructive and production-affecting operations require explicit human sign-off.** Agents can propose a migration; they don't run one against production.
+- **Every operation is risk-labeled** — read-only, reversible, or destructive — before it runs. The label decides how much ceremony it gets.
+- **No unverifiable claims.** If a number or a fact can't be checked against a source, it doesn't go into code, docs, or copy.
+
+<Aside type="caution" title="Accountability doesn't delegate">
+Whatever tool wrote a line, I'm the one who answers for it in production. That's why the process looks like this.
+</Aside>
+
+## What it buys
+
+A single architect shipping at the pace of a small team — **without the coordination tax**. No hand-offs between people who each hold part of the picture, no meetings to re-synchronize intent, no "I thought you were handling that." The architecture stays in one head, the implementation scales out, and accountability stays exactly where it was.
+
+## Example: this handbook
+
+This site was built this way. I set the information architecture, the brand rules, the token structure, and the acceptance criteria; agents implemented in reviewed waves.
+
+<Terminal title="~/handbook" lines={[
+  '$ npm run check',
+  '<span class="ag-terminal__muted">tokens   </span> W3C DTCG → CSS, SCSS, JS, Tailwind',
+  '<span class="ag-terminal__muted">contrast </span> <span class="ag-terminal__ok">82/82 pairs pass WCAG 2.2 AA</span>',
+  '<span class="ag-terminal__muted">types    </span> <span class="ag-terminal__ok">astro check — 0 errors</span>',
+  '<span class="ag-terminal__muted">build    </span> <span class="ag-terminal__ok">static site, EN + RU</span>',
+  '$ review screenshots --widths 1440,390 --themes dark,light',
+]} />
+
+- **Design tokens** in three layers (primitive → semantic → component), built into CSS, SCSS, JS, and a Tailwind preset.
+- **A contrast gate in CI**: 82 of 82 text and UI color pairs pass WCAG 2.2 AA, in both themes, or the build fails.
+- **Screenshot review** at desktop and phone widths, dark and light, before anything is called done.
+- **Publication rules** checked before every commit: no hosts, addresses, ports, or private names anywhere in the source.
+
+See the [brand system](/handbook/brand/) for the result.
+
+## AI in client work
+
+Beyond my own process, I build **LLM-powered products and agents, Telegram bots, and automation that removes the busywork** — on the same principles: a clear design, explicit limits on what the model may do, retrieval (RAG) over your own data where it helps, and a human in the loop wherever a mistake would be expensive. See [Work with me](/handbook/work-with-me/).

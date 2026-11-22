@@ -1,0 +1,19 @@
+---
+title: Stack
+description: The languages, frameworks, datastores, infrastructure, observability, security, Web3, frontend, and AI tools Albert Green works with.
+---
+
+import StackGroups from '~/components/hub/StackGroups.astro';
+
+The tools I work with, grouped by layer. No skill bars and no ratings — the [case studies](/handbook/work/) show what each one is used for in production, and that's a better measure than a percentage.
+
+<StackGroups />
+
+## How I choose
+
+- **Boring by default.** PostgreSQL, Redis, Linux, Docker, and Prometheus cover most of what most systems need. They've failed in public for years, and that history is documentation.
+- **One more datastore is one more system.** ClickHouse, Elasticsearch, Kafka, or RabbitMQ come in when a specific requirement calls for them — never by fashion. Each new piece has to be backed up, monitored, secured, and understood at 3 a.m.
+- **The language follows the problem.** Python for product backends and data work, Go and Rust where performance or a small, predictable footprint matters, TypeScript on the frontend, SQL everywhere.
+- **Open protocols over walled gardens.** Matrix for messaging, OIDC for sign-in, standard VPN protocols — so users and clients are never locked in.
+
+See [Engineering principles](/handbook/engineering/) for the reasoning behind these choices.

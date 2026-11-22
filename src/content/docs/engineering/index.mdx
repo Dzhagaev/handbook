@@ -1,0 +1,78 @@
+---
+title: Engineering principles
+description: The ten principles behind every system Albert Green designs and runs — data first, failure modes, boring technology, security by architecture, observability before launch, tested restores, and one owner.
+---
+
+import Principle from '~/components/hub/Principle.astro';
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+These are the rules I actually build by. They aren't aspirations: each one exists because ignoring it eventually costs someone a night, a dataset, or a customer. They apply to every system in [Work](/handbook/work/), and they're what you get when you [work with me](/handbook/work-with-me/).
+
+<Principle n="01" title="Data first">
+
+The data model outlives every framework, every UI, and usually every team that touches it. I design the schema, the access patterns, and the growth curve before I pick a web framework — because a bad model is the one mistake you can't refactor away on a Friday.
+
+</Principle>
+
+<Principle n="02" title="Design for the failure, not the demo">
+
+Every design note lists how the system fails: what happens when the queue backs up, the upstream API times out, the disk fills, or a deploy goes wrong halfway. If I can't describe the failure mode, I don't understand the system yet.
+
+</Principle>
+
+<Principle n="03" title="Boring technology, on purpose">
+
+PostgreSQL, Redis, Linux, Docker, Prometheus. I reach for tools with a decade of failure stories behind them, because those stories are documentation. Novelty has to buy something specific — and it rarely does.
+
+</Principle>
+
+<Principle n="04" title="Security is a property of the architecture">
+
+Hidden origins, encryption at rest, end-to-end encryption, no-logs by construction. The strongest controls aren't features added at the end; they're shapes the system takes from the start. The best data to protect is data you never collected. [Security baseline →](/handbook/engineering/security/)
+
+</Principle>
+
+<Principle n="05" title="Observability before launch">
+
+A service isn't live until it has metrics, a dashboard, and an alert that would wake a human if it broke. "We'll add monitoring later" means you'll find out about the outage from your users. [Running production →](/handbook/engineering/operations/)
+
+</Principle>
+
+<Principle n="06" title="Backups are tested restores">
+
+Nobody needs backups. Everybody needs restores. Backups are encrypted, support point-in-time recovery, and are only trusted once they've been restored. The question is never "do we have a dump?" — it's "how far back, and how fast?"
+
+</Principle>
+
+<Principle n="07" title="One owner, end to end">
+
+Systems break at the seams between teams: the schema the backend didn't expect, the deploy ops didn't know about, the alert nobody owned. I hold the whole contour — data, code, infrastructure, security, operations — so the seams don't exist. Decisions get made by the person who'll be paged at 3 a.m. for them.
+
+</Principle>
+
+<Principle n="08" title="Small, reversible changes">
+
+Ship in small steps, each with a health check and a way back. Anything destructive or production-affecting gets labeled as such, gets a rollback plan, and gets an explicit human sign-off. Speed comes from making changes cheap to undo, not from skipping the checks.
+
+</Principle>
+
+<Principle n="09" title="Write it down first">
+
+Every non-trivial change starts as a short design note: the problem, the constraints, the options considered, and how we'll know it works. It takes an hour and saves a week. It's also what makes [AI-augmented engineering](/handbook/engineering/ai/) safe: agents implement a decision, they don't make one.
+
+</Principle>
+
+<Principle n="10" title="Facts over adjectives">
+
+"Fast," "secure," and "scalable" mean nothing without a number or a mechanism attached. I describe systems in requests per day, records per sync, and controls that exist — and I expect the same from every tool, vendor, and pull request.
+
+</Principle>
+
+## Go deeper
+
+<CardGrid>
+  <LinkCard title="How I design data systems" description="Modeling, loads at scale, pooling, queues, and backups." href="/handbook/engineering/data/" />
+  <LinkCard title="Security baseline" description="The controls every system gets by default." href="/handbook/engineering/security/" />
+  <LinkCard title="Running production" description="Observability, PITR backups, deploys, incidents, rollback." href="/handbook/engineering/operations/" />
+  <LinkCard title="How I use AI" description="Architect-led, AI-augmented — and still accountable." href="/handbook/engineering/ai/" />
+</CardGrid>

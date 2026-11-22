@@ -1,0 +1,23 @@
+---
+import { langOf } from '../../lib/i18n';
+import { stack } from '../../data/stack';
+const lang = langOf(Astro);
+---
+
+<div class="ag-stackg not-content">
+  {
+    stack.map((g) => (
+      <section class="ag-stackg__row">
+        <h3 class="ag-stackg__k">{g.label[lang]}</h3>
+        <ul class="ag-chips">{g.items.map((i) => <li class="ag-chip">{i}</li>)}</ul>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .ag-stackg { margin-block: var(--ag-space-24); border-top: 1px solid var(--ag-color-border-subtle); }
+  .ag-stackg__row { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: var(--ag-space-12) var(--ag-space-24); padding-block: var(--ag-space-20); border-bottom: 1px solid var(--ag-color-border-subtle); }
+  .ag-stackg__k { margin: 0.35rem 0 0; font-family: var(--ag-font-family-mono); font-size: var(--ag-font-size-caption); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ag-color-text-signal); }
+  @media (max-width: 40rem) { .ag-stackg__row { grid-template-columns: minmax(0, 1fr); } .ag-stackg__k { margin: 0; } }
+</style>

@@ -1,0 +1,88 @@
+---
+title: Security baseline
+description: The security controls every system Albert Green builds gets by default — at the pattern level. Collect less, expose nothing, encrypt everything at rest and in transit, and keep secrets out of code, logs, and prompts.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+Security is a property of the architecture, not a layer you add before launch. This is the baseline every system I build starts from — the default, not the premium tier. It's written at the pattern level on purpose: a public checklist should help you, not an attacker.
+
+<Aside type="note" title="Scope">
+This is a baseline, not a compliance framework. Regulated work adds its own requirements on top; this is the floor I don't go below.
+</Aside>
+
+## 1. Collect less
+
+The data you never store can't leak, be subpoenaed, or be misused.
+
+- [ ] Every stored field has a reason. If nobody can name it, it doesn't get a column.
+- [ ] No phone or email when the product doesn't need them — [phantom.guide](/handbook/work/phantom-guide/) accounts are an address and a password.
+- [ ] No traffic logs where the product promises privacy — [Phantom VPN](/handbook/work/phantom-vpn/) is no-logs by construction.
+- [ ] No accounts where the product doesn't need them — [iNCRYPTO](/handbook/work/incrypto/) works without sign-up.
+
+## 2. Expose nothing you don't have to
+
+- [ ] Origins are hidden behind the edge and **accept web traffic from the edge only**.
+- [ ] Admin and internal tools are never on the public internet.
+- [ ] Default-deny firewalls; every open path has an owner and a reason.
+- [ ] No server names, addresses, ports, or versions in public docs, error pages, or headers.
+
+## 3. Encrypt at rest and in transit
+
+- [ ] **TLS everywhere**, including between internal services where the network isn't fully trusted; **mTLS** where both sides must prove who they are.
+- [ ] **Full-disk encryption** on every server (LUKS), with **network-bound unlock** (Clevis) so reboots don't need a human and pulled disks are useless.
+- [ ] **Encrypted backups**, so the backup store isn't the soft target.
+- [ ] **End-to-end encryption** where the server shouldn't be able to read content at all.
+
+## 4. Close the side channels
+
+Encryption protects the main channel. Leaks usually happen beside it.
+
+- [ ] Push notifications carry no message content.
+- [ ] No server-side link previews in private messaging.
+- [ ] Profiles and metadata visible only to the people who need them.
+- [ ] Logs record events, not payloads — no tokens, no message bodies, no personal data.
+
+## 5. Lock down the web front door
+
+- [ ] A strict **Content Security Policy**: the page runs only the scripts it was built with.
+- [ ] `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `frame-ancestors`, and HSTS set deliberately, not left at defaults.
+- [ ] No third-party scripts on pages that handle sign-up, payment, or private data.
+
+This handbook is served with the same headers.
+
+## 6. Identity and access
+
+- [ ] Modern sign-in (**OIDC / OAuth 2.0**) instead of home-grown session schemes where it fits.
+- [ ] Least privilege for services and people; separate credentials per service.
+- [ ] Containers run without unnecessary capabilities and with read-only filesystems where possible.
+- [ ] Workloads isolated in containers and virtual machines (KVM) according to their risk.
+
+## 7. Secrets
+
+- [ ] Secrets never live in code, in the repository, in logs — or in prompts to AI tools.
+- [ ] Each secret has one purpose and can be rotated without a redeploy marathon.
+- [ ] Access to production secrets is limited to what runs in production.
+
+## 8. Change control
+
+- [ ] Every change is labeled by risk: **read-only**, **reversible**, or **destructive**.
+- [ ] Destructive and production-affecting operations require explicit human sign-off and a rollback plan.
+- [ ] Dependencies are pinned and updated deliberately, not by accident.
+
+## 9. Detect and recover
+
+- [ ] Metrics and **24/7 alerting** on every production service.
+- [ ] **Encrypted point-in-time backups** with tested restores.
+- [ ] A written path back for every risky change — see [Running production](/handbook/engineering/operations/).
+
+## Where you can see it
+
+| Control | Where it's live |
+| --- | --- |
+| Hidden origins, edge-only traffic | [Private cloud](/handbook/work/private-cloud/) |
+| Full-disk encryption with network-bound unlock | [Private cloud](/handbook/work/private-cloud/) |
+| E2EE by default, content-free push, no server-side previews | [phantom.guide](/handbook/work/phantom-guide/) |
+| Strict CSP on a sign-up site | [phantom.guide](/handbook/work/phantom-guide/) |
+| No-logs, three protocols including VLESS-Reality | [Phantom VPN](/handbook/work/phantom-vpn/) |
+| No sign-up, automated settlement | [iNCRYPTO](/handbook/work/incrypto/) |

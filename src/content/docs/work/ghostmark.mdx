@@ -1,0 +1,82 @@
+---
+title: Ghostmark
+description: Case study — a real-time SaaS that captures every YouTube and Twitch comment the moment it appears, with timestamps, full text, instant Telegram alerts, and XLS/PDF export.
+---
+
+import CaseHeader from '~/components/hub/CaseHeader.astro';
+import ArchDiagram from '~/components/hub/ArchDiagram.astro';
+
+<CaseHeader id="ghostmark" />
+
+## Context
+
+Comments disappear. Creators delete them, moderators hide them, platforms filter them — and once they're gone, there is no record of what was said. Ghostmark keeps that record.
+
+It captures **every YouTube and Twitch comment the moment it appears**, with a **timestamp and the full text**. When something you're watching for shows up, you get an **instant Telegram notification**. When you need the record for a report, a dispute, or your own analysis, you **export it to XLS or PDF**.
+
+## The hard part
+
+The product only has value if capture is complete. That makes it a real-time systems problem dressed as a SaaS:
+
+- **You can't capture later.** A comment that's deleted before you saw it is lost for good. The pipeline has to keep up with the stream as it happens, not catch up afterwards.
+- **Two platforms, two shapes.** YouTube comments and Twitch chat arrive differently and at very different rates. Both have to land in one consistent record.
+- **Bursts are the normal case.** A popular stream or a viral video produces comments in spikes. Ingest has to absorb the spike without dropping data or slowing down everyone else's monitors.
+- **Alerts are only useful if they're instant.** A notification ten minutes late is an archive entry, not an alert.
+
+## Architecture
+
+<ArchDiagram
+  title="Ghostmark — capture pipeline"
+  layers={[
+    { kind: 'client', label: 'Sources', nodes: [{ label: 'YouTube', sub: 'video comments' }, { label: 'Twitch', sub: 'stream chat' }], via: 'continuous capture' },
+    { kind: 'app', label: 'Ingest', nodes: [{ label: 'Capture workers', sub: 'async Python' }, { label: 'API', sub: 'FastAPI' }], via: 'buffered writes' },
+    { kind: 'async', label: 'Fan-out', nodes: [{ label: 'Redis', sub: 'buffering · fan-out' }, { label: 'Telegram alerts', sub: 'aiogram' }], via: 'persist' },
+    { kind: 'data', label: 'Data', nodes: [{ label: 'PostgreSQL', sub: 'timestamped comment record (asyncpg)' }], via: 'read' },
+    { kind: 'edge', label: 'Product', nodes: [{ label: 'Web app', sub: 'Vite' }, { label: 'Export', sub: 'XLS · PDF' }] },
+  ]}
+  caption="Simplified. Capture runs independently of the web app, so a slow report never slows ingest. Platform access details and rate-limit handling are intentionally left out."
+/>
+
+## Key decisions & trade-offs
+
+### Async end to end
+
+Capture is almost entirely waiting on the network. FastAPI and asyncpg keep the whole path asynchronous, so one process holds many concurrent streams without a thread per source.
+
+**Trade-off:** async code is less forgiving — one blocking call stalls everything sharing the loop. The rule is simple and enforced in review: nothing blocking on the capture path.
+
+### Absorb bursts before the database
+
+Comments go through Redis before they're written to PostgreSQL. Spikes are absorbed in memory and written in batches, so the database sees a steady flow instead of the shape of the internet.
+
+**Trade-off:** a short window where a comment is buffered but not yet persisted. The window is kept small, and nothing is acknowledged as captured until it's durable.
+
+### Capture separated from presentation
+
+The capture workers and the web app share data, not processes. Someone generating a large PDF export can't slow down capture for everyone else.
+
+**Trade-off:** more moving parts to deploy and monitor. That's the right side of the trade for a product whose only promise is "nothing gets missed."
+
+### Telegram for alerts
+
+Alerts go where people already are. aiogram delivers notifications to Telegram the moment a matching comment lands, with no separate app to install.
+
+**Trade-off:** dependency on one messaging platform. The full record stays in the web app and exports, so Telegram is a delivery channel, not the system of record.
+
+## Security notes
+
+- The service captures public comments; it stores what was publicly posted and when, nothing more.
+- User accounts and monitoring settings live separately from the captured comment record.
+- Origins sit behind the edge on the shared [private cloud](/handbook/work/private-cloud/), with monitoring, alerting, and encrypted backups.
+
+## Results
+
+- Live in production: **real-time capture** of YouTube and Twitch comments the moment they appear.
+- Every comment stored with a **timestamp and full text**.
+- **Instant Telegram notifications** and **XLS/PDF export** of the record.
+
+## Stack
+
+Python · FastAPI · asyncpg · PostgreSQL · Redis · aiogram · Vite
+
+Related: [How I design data systems](/handbook/engineering/data/) · [Running production](/handbook/engineering/operations/)

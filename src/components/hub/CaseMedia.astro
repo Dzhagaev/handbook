@@ -1,0 +1,66 @@
+---
+/** Product screenshot in a browser frame, or a brand card when there is no public screenshot. */
+import NodeNetwork from '../brand/NodeNetwork.astro';
+import { withBase } from '../../lib/url';
+import { caseName, type Case } from '../../data/cases';
+interface Props { c: Case; lang: 'en' | 'ru'; size?: 'sm' | 'lg'; eager?: boolean }
+const { c, lang, size = 'sm', eager = false } = Astro.props;
+const seed = [...c.id].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 50;
+---
+
+<span class:list={['ag-media', `ag-media--${size}`]}>
+  <span class="ag-media__bar" aria-hidden="true">
+    <i></i><i></i><i></i>
+    <span>{c.domain ?? (lang === 'ru' ? 'частная инфраструктура' : 'private infrastructure')}</span>
+  </span>
+  <span class="ag-media__stage">
+    {
+      c.shot ? (
+        <img
+          src={withBase(`/assets/work/${c.shot}${size === 'sm' ? '-sm' : ''}.webp`)}
+          alt={c.alt?.[lang] ?? ''}
+          width={size === 'sm' ? 640 : 1200}
+          height={size === 'sm' ? 400 : 750}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+        />
+      ) : (
+        <span class="ag-media__brand" data-theme="dark" role="img" aria-label={caseName(c, lang)}>
+          <NodeNetwork seed={seed} class="ag-media__net" />
+          <span class="ag-media__name">{caseName(c, lang)}<b>.</b></span>
+          <span class="ag-media__mark">{c.mark}</span>
+        </span>
+      )
+    }
+  </span>
+</span>
+
+<style>
+  .ag-media { display: flex; flex-direction: column; overflow: hidden; background: var(--ag-color-bg-surface); }
+  .ag-media__bar {
+    display: flex; align-items: center; gap: 0.35rem; padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid var(--ag-color-border-subtle); background: var(--ag-color-bg-raised);
+    font-family: var(--ag-font-family-mono); font-size: 0.68rem; color: var(--ag-color-text-secondary);
+  }
+  .ag-media__bar i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--ag-color-border-strong); flex: none; }
+  .ag-media__bar span { margin-left: 0.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ag-media__stage { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; }
+  .ag-media__stage img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+  .ag-media__brand {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.6rem;
+    background: radial-gradient(ellipse at 50% 40%, var(--ag-color-violet-950), var(--ag-color-ink-950) 70%);
+  }
+  .ag-media__net { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.9; }
+  .ag-media__name {
+    position: relative; font-family: var(--ag-font-family-display); font-weight: 600; font-synthesis-weight: none;
+    font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1; letter-spacing: 0.03em; text-transform: uppercase;
+    background: var(--ag-gradient-brand); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .ag-media--lg .ag-media__name { font-size: clamp(2.6rem, 7vw, 4.8rem); }
+  .ag-media__name b { -webkit-text-fill-color: var(--ag-color-cyan-500); color: var(--ag-color-cyan-500); font-weight: inherit; }
+  .ag-media__mark {
+    position: relative; padding: 0.25rem 0.7rem; border: 1px solid var(--ag-color-alpha-violet-420); border-radius: 999px;
+    font-family: var(--ag-font-family-mono); font-size: 0.66rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--ag-color-cyan-300); background: var(--ag-color-ink-950);
+  }
+</style>

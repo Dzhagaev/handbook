@@ -1,0 +1,76 @@
+---
+title: Albert Green Handbook
+description: How Albert Green designs, builds, and runs data-intensive, security-critical platforms — case studies, engineering standards, and how to work together.
+template: splash
+tableOfContents: false
+pagefind: true
+hero:
+  title: Albert Green Handbook
+---
+
+import Stat from '~/components/brand/Stat.astro';
+import Grid from '~/components/docs/Grid.astro';
+import SectionHeading from '~/components/brand/SectionHeading.astro';
+import Pillar from '~/components/hub/Pillar.astro';
+import CaseGrid from '~/components/hub/CaseGrid.astro';
+import CtaBand from '~/components/hub/CtaBand.astro';
+import Terminal from '~/components/brand/Terminal.astro';
+
+<Grid min="9.5rem">
+  <Stat value="33.8M+" label="registry records synced every day — 12.5M companies and 21.3M sole proprietors" icon="db" accent />
+  <Stat value="~5M" label="requests a day on the largest platform" icon="pulse" />
+  <Stat value="580+" label="regional subdomains served from one codebase" icon="globe" />
+  <Stat value="6" label="systems in production, designed, built, and run by me" icon="server" />
+</Grid>
+
+<div class="hub-section">
+<SectionHeading eyebrow="What I do" lead="Three things, held by one person. That's the point: there are no hand-offs between the schema, the code, the servers, and the pager.">Three <span class="ag-hl">pillars</span></SectionHeading>
+</div>
+
+<div class="hub-pillars not-content">
+  <Pillar n="01" icon="db" title="Data architecture" proof="33.8M+ records · daily · zero-downtime loads" href="/handbook/engineering/data/" more="How I design data systems">
+    Data models and pipelines built for tens of millions of rows from day one — schema, indexes, load strategy, and backups designed together, not bolted on.
+  </Pillar>
+  <Pillar n="02" icon="shield" title="Security & privacy by design" proof="E2EE by default · no-logs VPN · hidden origins" href="/handbook/engineering/security/" more="Security baseline">
+    Security as a property of the architecture, not a layer on top. What the system never collects can't leak; what it never exposes can't be attacked.
+  </Pillar>
+  <Pillar n="03" icon="pulse" title="Systems & operations" proof="Private cloud · 24/7 alerting · encrypted PITR backups" href="/handbook/engineering/operations/" more="Running production">
+    I build it and I run it: my own multi-server cloud in EU data centers, monitoring and alerting around the clock, and restores that are tested, not assumed.
+  </Pillar>
+</div>
+
+<div class="hub-section">
+<SectionHeading eyebrow="Selected work" lead="Every system here is live in production. Each case covers the hard part, the architecture, and the trade-offs behind it.">Six systems, <span class="ag-hl">one owner</span></SectionHeading>
+</div>
+
+<CaseGrid />
+
+<div class="hub-section hub-split">
+<div>
+<SectionHeading eyebrow="How I build">Architect-led, <span class="ag-hl">AI-augmented</span></SectionHeading>
+
+I use AI agents the way a lead uses a strong team: I write the design note, the constraints, and the acceptance criteria; the agents implement in scoped, reviewed waves; nothing merges until it passes the same gates any engineer's code would.
+
+The result is the throughput of a small team without the coordination tax — and one person accountable for every line in production. This handbook was built the same way.
+
+[How I use AI →](/handbook/engineering/ai/)
+
+</div>
+<div class="not-content">
+<Terminal title="~/handbook/process" lines={[
+  '$ design-note --constraints --acceptance',
+  '<span class="ag-terminal__muted"># I own the architecture</span>',
+  '$ agents run --wave 1 --scope api',
+  '$ review --wave 1',
+  '<span class="ag-terminal__key">changes requested</span> → wave 1b',
+  '$ gates tests lint types contrast security',
+  '<span class="ag-terminal__ok">✓ all gates green</span>',
+  '$ deploy --health-check --rollback-plan',
+  '<span class="ag-terminal__ok">✓ healthy</span>',
+]} />
+</div>
+</div>
+
+<CtaBand title="Have a system that has to hold?" primary={{ href: '/handbook/work-with-me/', label: 'Work with me' }} secondary={{ href: '/handbook/about/', label: 'About me' }}>
+  Architecture reviews, platforms built from zero, rescues of systems that are already on fire, and fractional architect roles. Write to [info@albertgreen.life](mailto:info@albertgreen.life).
+</CtaBand>

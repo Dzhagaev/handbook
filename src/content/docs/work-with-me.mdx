@@ -1,0 +1,110 @@
+---
+title: Work with me
+description: Four ways to work with Albert Green — architecture review, build from zero, rescue and stabilize, or fractional architect — and the process behind each.
+---
+
+import Engagement from '~/components/hub/Engagement.astro';
+import CtaBand from '~/components/hub/CtaBand.astro';
+import { Steps } from '@astrojs/starlight/components';
+
+I work with founders and teams who have a system that **has to hold**: a lot of data, money or private information moving through it, and no tolerance for "we'll fix it after launch." Four ways to engage, depending on where you are.
+
+## Engagements
+
+<Engagement
+  n="01"
+  title="Architecture review"
+  duration="Typically 1–2 weeks"
+  when="You're about to build, scale, or raise — and you want an independent read on whether the design will survive real data, real traffic, and a real attacker."
+  includes={[
+    'Walk-through of the system, its data, and its constraints',
+    'Review of the data model, infrastructure, and security posture',
+    'Failure-mode analysis: what breaks first, and how badly',
+    'Review of observability, backups, and deploy process',
+  ]}
+  outcome={[
+    'A written report with findings ranked by risk',
+    'Concrete recommendations and the trade-off behind each',
+    'A prioritized plan your team can execute',
+  ]}
+/>
+
+<Engagement
+  n="02"
+  title="Build from zero"
+  duration="Typically 2–6 months"
+  when="You have a product that needs a platform behind it — and you want it designed by someone who will also run it, so it's built for the first outage, not just the first demo."
+  includes={[
+    'Discovery and a design note with acceptance criteria',
+    'Data model, services, and infrastructure built in reviewed waves',
+    'Security baseline, monitoring, alerting, and backups from day one',
+    'Launch with health checks and a rollback plan',
+  ]}
+  outcome={[
+    'A production system, live',
+    'Documentation, runbooks, and architecture notes',
+    'Either a handover to your team or ongoing operation',
+  ]}
+/>
+
+<Engagement
+  n="03"
+  title="Rescue & stabilize"
+  duration="Typically 2–8 weeks"
+  when="The system is live and fragile: outages, slow queries, failed loads, missing backups, or nobody left who understands it."
+  includes={[
+    'Fast triage: stop the bleeding first',
+    'Observability added where the system is blind',
+    'Fixes ordered by risk: data safety, then availability, then speed',
+    'Backups verified by an actual restore',
+  ]}
+  outcome={[
+    'A stable system with alerts that mean something',
+    'A written account of what was wrong and what changed',
+    'A roadmap for what to fix next, and what can wait',
+  ]}
+/>
+
+<Engagement
+  n="04"
+  title="Fractional architect"
+  duration="Ongoing, monthly"
+  when="You need senior architecture judgment on an ongoing basis, but not a full-time hire — or your team needs someone to own the hard decisions."
+  includes={[
+    'Design reviews and design notes for significant changes',
+    'Ownership of architecture, security, and operations standards',
+    'Code and infrastructure review for the risky parts',
+    'On-call guidance and incident leadership when it matters',
+  ]}
+  outcome={[
+    'Decisions made, written down, and owned',
+    'A team that ships with fewer surprises',
+    'Standards that outlast the engagement',
+  ]}
+/>
+
+Durations are typical ranges; the real scope comes out of discovery. Pricing is discussed per project.
+
+## Process
+
+<Steps>
+
+1. **Discovery.** A conversation about the problem, the constraints, and what success looks like. Then I read whatever exists — code, schemas, dashboards, incident notes.
+
+2. **Design note.** A short written document: the problem, the constraints, the options I considered, the one I recommend and why, and the acceptance criteria. You review it before anything gets built.
+
+3. **Build in reviewed waves.** The work is split into scoped tracks and delivered in waves. Every wave is reviewed against the design note and passes the same gates — tests, type checks, security checks, visual review — before it merges. See [How I use AI](/handbook/engineering/ai/).
+
+4. **Launch, then hand over or operate.** Launch comes with monitoring, alerting, backups, and a rollback plan. Afterwards, either your team takes it over with documentation and runbooks, or I keep running it.
+
+</Steps>
+
+## What I don't do
+
+- **Sell hours without an outcome.** Every engagement has a defined deliverable.
+- **Skip the boring parts.** Monitoring, backups, and security are part of the work, not extras.
+- **Hide behind a team.** The person you talk to is the person who designs, builds, and answers for the system.
+
+<CtaBand title="Tell me about your system" primary={{ href: 'https://albertgreen.life/#contact', label: 'Contact form' }} secondary={{ href: 'mailto:info@albertgreen.life', label: 'Email me' }}>
+  A few lines are enough: what the system does, where it hurts, and when you need it fixed. Write to [info@albertgreen.life](mailto:info@albertgreen.life) or use the form on albertgreen.life.
+</CtaBand>

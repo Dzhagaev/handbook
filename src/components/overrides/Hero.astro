@@ -1,0 +1,9 @@
+---
+/* Two splash heroes: the handbook home (about the person) and the brand overview (about the brand). */
+import BrandHero from '../docs/BrandHero.astro';
+import HubHero from '../hub/HubHero.astro';
+const id = Astro.locals.starlightRoute.id;
+const isBrand = /(^|\/)brand$/.test(id);
+---
+
+{isBrand ? <BrandHero /> : <HubHero />}

@@ -1,0 +1,93 @@
+---
+title: Private cloud
+description: Case study — the multi-server infrastructure in EU data centers that every product runs on, designed, built, and operated solo. Hidden origins, full-disk encryption with network-bound unlock, 24/7 alerting, encrypted PITR backups.
+---
+
+import CaseHeader from '~/components/hub/CaseHeader.astro';
+import ArchDiagram from '~/components/hub/ArchDiagram.astro';
+
+<CaseHeader id="private-cloud" />
+
+## Context
+
+Every product in this handbook runs on infrastructure I designed, built, and operate on my own: **several servers in EU data centers**, with no managed platform in between.
+
+That includes the boring parts most teams rent: **self-hosted email and Matrix**, the monitoring stack, the alerting, and the backups. I'm the architect and the only operator, which means I'm also the person the pager wakes up.
+
+## The hard part
+
+Running your own infrastructure isn't hard because of any one technology. It's hard because nobody else is there:
+
+- **Every layer is yours** — hardware encryption, hypervisor, containers, routing, TLS, databases, backups, monitoring. A gap anywhere is a gap everywhere.
+- **The attack surface is the whole internet.** A public server is scanned within minutes of going online. The safest origin is one the internet can't reach directly.
+- **Disks leave data centers.** Drives get replaced and servers get decommissioned. Data at rest has to be useless to whoever ends up holding the hardware — without someone typing a passphrase at every reboot.
+- **A backup you haven't restored is a hope, not a backup.** Recovery has to work at 3 a.m., performed by one tired person.
+
+## Architecture
+
+<ArchDiagram
+  title="Private cloud — layers"
+  layers={[
+    { kind: 'client', label: 'Internet', nodes: [{ label: 'Users of every product' }], via: 'HTTPS' },
+    { kind: 'edge', label: 'Edge', nodes: [{ label: 'Cloudflare', sub: 'the only public entry point' }], via: 'edge traffic only' },
+    { kind: 'app', label: 'Routing', nodes: [{ label: 'Traefik', sub: 'routing · TLS' }], via: 'containers' },
+    { kind: 'app', label: 'Workloads', nodes: [{ label: 'Docker', sub: 'product services' }, { label: 'KVM', sub: 'isolated virtual machines' }, { label: 'Email · Matrix', sub: 'self-hosted' }], via: 'storage' },
+    { kind: 'data', label: 'Data & disks', nodes: [{ label: 'LUKS', sub: 'full-disk encryption' }, { label: 'Clevis', sub: 'network-bound unlock' }, { label: 'pgBackRest', sub: 'encrypted PITR backups' }], via: 'metrics · alerts' },
+    { kind: 'ops', label: 'Observability', nodes: [{ label: 'Prometheus', sub: 'metrics' }, { label: 'Grafana', sub: 'dashboards' }, { label: 'Alertmanager', sub: '24/7 alerts' }] },
+  ]}
+  caption="Simplified. Several servers in EU data centers, all on Linux. Providers, server names, addresses, ports, and network layout are intentionally left out."
+/>
+
+## Key decisions & trade-offs
+
+### Hidden origins: the edge is the only door
+
+Origin servers sit behind Cloudflare and **accept web traffic from the edge only**. Scanning the internet won't find them, and an attacker can't skip past the edge to hit an origin directly.
+
+**Trade-off:** a hard dependency on the edge provider for public traffic. For a solo operator, removing an entire class of direct attacks is worth far more than the independence.
+
+### Full-disk encryption that unlocks itself — in the right place
+
+Disks are encrypted with **LUKS** and unlocked with **Clevis** using network-bound disk encryption. A server reboots unattended in its own network; a disk pulled out of it is just noise.
+
+**Trade-off:** more moving parts in the boot path, and an unlock dependency that has to be designed so it doesn't become a single point of failure. That design work is done once; the protection applies to every byte at rest.
+
+### Own the boring services
+
+Email and Matrix are self-hosted rather than rented. That keeps communications — including alerts and incident chatter — on infrastructure I control.
+
+**Trade-off:** email is notoriously unforgiving to run. It's also the service where control matters most, so it's worth the effort.
+
+### Observability before anything goes live
+
+**Prometheus, Grafana, and Alertmanager** cover every server and service, with alerts **24/7**. A service isn't "launched" until it has metrics, dashboards, and an alert that would wake me up if it broke.
+
+**Trade-off:** monitoring is itself a system to run. It's the one system whose absence makes all the others unsafe.
+
+### Backups you can restore to a point in time
+
+PostgreSQL is backed up with **pgBackRest**: **encrypted**, with **point-in-time recovery**. The question a backup has to answer isn't "do we have last night's dump?" but "can we restore to five minutes before the mistake?"
+
+**Trade-off:** storage and operational overhead compared with a nightly dump. Restores are rehearsed, because a backup is only as good as the last time it was restored.
+
+## Security notes
+
+- No origin accepts web traffic except from the edge.
+- All disks encrypted at rest (LUKS), with network-bound unlock (Clevis).
+- Workloads isolated in containers and KVM virtual machines.
+- Encrypted, point-in-time backups for PostgreSQL.
+- Self-hosted email and Matrix: operational communication stays on owned infrastructure.
+- Nothing in this handbook names a provider, host, address, or port — that's a rule, not an oversight.
+
+## Results
+
+- **Every product** — РОСИНДАСТРИ, iNCRYPTO, Phantom VPN, Ghostmark, phantom.guide — runs on it.
+- **Several servers in EU data centers**, designed, built, and operated solo.
+- Hidden origins, full-disk encryption with network-bound unlock, encrypted PITR backups.
+- **24/7 alerting** with Prometheus, Grafana, and Alertmanager.
+
+## Stack
+
+Linux · Docker · KVM · Traefik · Cloudflare · Prometheus · Grafana · Alertmanager · LUKS · pgBackRest
+
+Related: [Running production](/handbook/engineering/operations/) · [Security baseline](/handbook/engineering/security/)

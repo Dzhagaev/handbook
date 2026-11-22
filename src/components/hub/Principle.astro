@@ -1,0 +1,31 @@
+---
+interface Props { n: string; title: string; id?: string }
+const { n, title, id } = Astro.props;
+---
+
+<section class="ag-principle not-content" id={id}>
+  <span class="ag-principle__n" aria-hidden="true">{n}</span>
+  <div class="ag-principle__body">
+    <h3 class="ag-principle__title">{title}</h3>
+    <div class="ag-principle__text"><slot /></div>
+  </div>
+</section>
+
+<style>
+  .ag-principle {
+    display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--ag-space-16);
+    padding-block: var(--ag-space-24); border-bottom: 1px solid var(--ag-color-border-subtle);
+  }
+  .ag-principle:first-of-type { border-top: 1px solid var(--ag-color-border-subtle); }
+  .ag-principle__n {
+    font-family: var(--ag-font-family-display); font-size: 3rem; line-height: 0.9; letter-spacing: 0.02em;
+    background: var(--ag-gradient-highlight); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .ag-principle__title { margin: 0 0 var(--ag-space-8); font-size: 1.2rem; font-weight: 600; line-height: 1.35; color: var(--ag-color-text-primary); }
+  .ag-principle__text { color: var(--ag-color-text-secondary); line-height: 1.7; }
+  .ag-principle__text :global(p) { margin: 0; }
+  .ag-principle__text :global(p + p) { margin-top: var(--ag-space-8); }
+  .ag-principle__text :global(strong) { color: var(--ag-color-text-primary); font-weight: 600; }
+  .ag-principle__text :global(a) { color: var(--ag-color-text-link); }
+  @media (max-width: 40rem) { .ag-principle { grid-template-columns: 3rem minmax(0, 1fr); gap: var(--ag-space-12); } .ag-principle__n { font-size: 2.2rem; } }
+</style>

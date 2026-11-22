@@ -1,0 +1,53 @@
+---
+/** One engagement model on Work with me: when, what's included, what you get, how long. */
+import { langOf, pick } from '../../lib/i18n';
+interface Props { n: string; title: string; when: string; includes: string[]; outcome: string[]; duration: string }
+const { n, title, when, includes, outcome, duration } = Astro.props;
+const lang = langOf(Astro);
+---
+
+<article class="ag-eng not-content">
+  <header class="ag-eng__head">
+    <span class="ag-eng__n">{n}</span>
+    <h3 class="ag-eng__title">{title}</h3>
+    <span class="ag-eng__dur">{duration}</span>
+  </header>
+  <p class="ag-eng__when"><b>{pick(lang, 'When', 'Когда')}</b>{when}</p>
+  <div class="ag-eng__cols">
+    <div>
+      <p class="ag-eng__k">{pick(lang, 'What’s included', 'Что входит')}</p>
+      <ul>{includes.map((i) => <li>{i}</li>)}</ul>
+    </div>
+    <div>
+      <p class="ag-eng__k">{pick(lang, 'What you get', 'Что на выходе')}</p>
+      <ul>{outcome.map((i) => <li>{i}</li>)}</ul>
+    </div>
+  </div>
+</article>
+
+<style>
+  .ag-eng {
+    margin-block: var(--ag-space-20); padding: var(--ag-space-24) var(--ag-space-24) var(--ag-space-20);
+    border: 1px solid var(--ag-color-border-subtle); border-radius: var(--ag-radius-lg); background: var(--ag-color-bg-card);
+  }
+  .ag-eng__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ag-space-8) var(--ag-space-16); margin-bottom: var(--ag-space-12); }
+  .ag-eng__n { font-family: var(--ag-font-family-mono); font-size: var(--ag-font-size-caption); font-weight: 700; letter-spacing: 0.16em; color: var(--ag-color-text-signal); }
+  .ag-eng__title {
+    margin: 0; flex: 1 1 auto; font-family: var(--ag-font-family-display); font-weight: 600; font-synthesis-weight: none;
+    font-size: 2rem; line-height: 1; letter-spacing: 0.03em; text-transform: uppercase; color: var(--ag-color-text-primary);
+  }
+  :lang(ru) .ag-eng__title { letter-spacing: 0.01em; font-size: 1.8rem; }
+  .ag-eng__dur {
+    padding: 0.25rem 0.7rem; border: 1px solid var(--ag-color-border-strong); border-radius: 999px;
+    font-family: var(--ag-font-family-mono); font-size: var(--ag-font-size-caption); color: var(--ag-color-text-primary); white-space: nowrap;
+  }
+  .ag-eng__when { margin: 0 0 var(--ag-space-16); color: var(--ag-color-text-primary); line-height: 1.65; }
+  .ag-eng__when b, .ag-eng__k {
+    display: block; margin: 0 0 0.35rem; font-family: var(--ag-font-family-mono); font-size: var(--ag-font-size-caption); font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--ag-color-text-secondary);
+  }
+  .ag-eng__cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--ag-space-8) var(--ag-space-24); }
+  .ag-eng ul { margin: 0; padding-left: 1.1rem; color: var(--ag-color-text-secondary); font-size: 0.92rem; line-height: 1.65; }
+  .ag-eng li + li { margin-top: 0.2rem; }
+  .ag-eng li::marker { color: var(--ag-color-text-signal); }
+</style>

@@ -1,0 +1,92 @@
+---
+title: РОСИНДАСТРИ
+description: Case study — a nationwide B2B platform for Russian industry that syncs the entire government business registry every day, serves 580+ regional subdomains from one codebase, and handles ~5M requests a day.
+---
+
+import CaseHeader from '~/components/hub/CaseHeader.astro';
+import ArchDiagram from '~/components/hub/ArchDiagram.astro';
+import Stat from '~/components/brand/Stat.astro';
+import Grid from '~/components/docs/Grid.astro';
+
+<CaseHeader id="rosindustry" />
+
+## Context
+
+РОСИНДАСТРИ is a nationwide B2B platform for Russian industry. One site does four jobs: a product catalog, a supplier directory, tenders, and background checks on companies before you sign with them.
+
+The background checks are the reason the data matters. A buyer who looks up a supplier needs the registry record as it stands today, not as it stood last quarter. So the platform carries the entire government business registry — **12.5M companies and 21.3M sole proprietors** — and syncs it **every day**.
+
+## The hard part
+
+Any one of these is routine. All three at once is the actual problem:
+
+- **Volume.** 33.8M+ registry records is a dataset where a missing index, a bad query plan, or a naive bulk update shows up as minutes of lock contention, not milliseconds.
+- **Frequency.** The sync isn't a one-time import. It runs daily, forever, so every inefficiency is paid again tomorrow — and a sync that falls behind compounds.
+- **No downtime.** The site serves ~5M requests a day while the data underneath it changes. Users can't see half-loaded records, and a load can't be allowed to slow down the pages people are actually reading.
+
+Add 580+ regional subdomains that must all come from one codebase, and every change ships to every region at the same moment.
+
+## Architecture
+
+<ArchDiagram
+  title="РОСИНДАСТРИ — request and data paths"
+  layers={[
+    { kind: 'client', label: 'Clients', nodes: [{ label: 'Visitors', sub: '580+ regional subdomains' }], via: 'HTTPS' },
+    { kind: 'edge', label: 'Edge', nodes: [{ label: 'Cloudflare', sub: 'edge · TLS' }, { label: 'Traefik', sub: 'routing to containers' }], via: 'edge traffic only' },
+    { kind: 'app', label: 'Application', nodes: [{ label: 'Django', sub: 'catalog · suppliers · tenders · checks' }], via: 'tasks' },
+    { kind: 'async', label: 'Background', nodes: [{ label: 'Celery workers', sub: 'registry sync · heavy jobs' }, { label: 'Redis', sub: 'queue · cache' }], via: 'pooled connections' },
+    { kind: 'data', label: 'Data', nodes: [{ label: 'PgBouncer', sub: 'connection pooling' }, { label: 'PostgreSQL', sub: '33.8M+ registry records' }], via: 'metrics · backups' },
+    { kind: 'ops', label: 'Operations', nodes: [{ label: 'Prometheus', sub: '24/7 alerting' }, { label: 'Encrypted PITR backups', sub: 'point-in-time restore' }] },
+  ]}
+  caption="Simplified. Every service runs in Docker; the web tier and the registry sync run as separate processes. Hosts, network layout, and versions are intentionally left out."
+/>
+
+## Key decisions & trade-offs
+
+### The sync lives off the request path
+
+The registry load runs as background work on Celery workers, never inside a web request. Pages keep answering while millions of rows move underneath them.
+
+**Trade-off:** two runtimes to deploy, monitor, and reason about instead of one. Worth it — the alternative is a site whose latency depends on what the importer is doing.
+
+### PostgreSQL as the system of record, behind a pooler
+
+All registry and platform data lives in one relational database, with PgBouncer in front of it. Relational constraints keep 33.8M+ records honest; the pooler keeps a high request rate from turning into thousands of idle backend connections.
+
+**Trade-off:** a pooler is one more moving part, and it constrains how the application may use database sessions. That discipline is cheaper than running out of connections at peak.
+
+### One codebase for 580+ regions
+
+Every regional subdomain is the same application with different data and routing — not 580 deployments. A fix ships once and lands everywhere.
+
+**Trade-off:** blast radius. A bad release also lands everywhere, so releases carry health checks and a rollback plan as a matter of course.
+
+### Zero-downtime loads as a hard requirement
+
+Data loads are designed so that visitors never see the platform in a half-updated state and the site never goes into maintenance mode for an import. This was a requirement from the first day, not an optimization added later, because retrofitting it onto a running platform is far more expensive.
+
+**Trade-off:** more engineering per load path. In return, the sync can run every day without anyone scheduling around it.
+
+## Security notes
+
+- Origins are hidden behind Cloudflare and accept web traffic from the edge only — see [Private cloud](/handbook/work/private-cloud/).
+- Backups are encrypted and support point-in-time restore, so recovery doesn't depend on the last nightly dump.
+- 24/7 alerting means problems page a person instead of waiting to be noticed by users.
+
+## Results
+
+<Grid min="9.5rem">
+  <Stat value="33.8M+" label="registry records kept current every day" icon="db" accent />
+  <Stat value="~5M" label="requests a day" icon="pulse" />
+  <Stat value="580+" label="regional subdomains, one codebase" icon="globe" />
+  <Stat value="0" label="downtime for the daily data loads" icon="check" />
+</Grid>
+
+- The entire government business registry — 12.5M companies and 21.3M sole proprietors — synced daily.
+- Zero-downtime data loads, encrypted point-in-time backups, and 24/7 alerting in production.
+
+## Stack
+
+Python · Django · PostgreSQL · PgBouncer · Celery · Redis · Docker · Traefik · Cloudflare · Prometheus
+
+Related: [How I design data systems](/handbook/engineering/data/) · [Running production](/handbook/engineering/operations/)

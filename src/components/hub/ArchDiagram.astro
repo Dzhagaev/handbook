@@ -1,0 +1,110 @@
+---
+/**
+ * Layered architecture diagram on brand tokens.
+ * Layers read top to bottom (edge → app → async → data → ops); `via` labels the hop into the next layer.
+ * Plain HTML, so it reflows on phones, reads in both themes, and is fully accessible as a list.
+ */
+import { langOf, pick } from '../../lib/i18n';
+type Kind = 'client' | 'edge' | 'app' | 'async' | 'data' | 'ops';
+interface Node { label: string; sub?: string }
+interface Layer { kind: Kind; label: string; nodes: Node[]; via?: string }
+interface Props { title: string; layers: Layer[]; caption?: string }
+const { title, layers, caption } = Astro.props;
+const lang = langOf(Astro);
+---
+
+<figure class="ag-arch not-content">
+  <header class="ag-arch__head">
+    <span class="ag-arch__title">{title}</span>
+    <span class="ag-arch__tag">{pick(lang, 'Simplified', 'Упрощённо')}</span>
+  </header>
+  <ol class="ag-arch__layers">
+    {
+      layers.map((l, i) => (
+        <li class="ag-arch__layer" data-kind={l.kind}>
+          <span class="ag-arch__label">
+            <i aria-hidden="true" />
+            {l.label}
+          </span>
+          <ul class="ag-arch__nodes">
+            {l.nodes.map((n) => (
+              <li class="ag-arch__node">
+                <b>{n.label}</b>
+                {n.sub && <span>{n.sub}</span>}
+              </li>
+            ))}
+          </ul>
+          {l.via && i < layers.length - 1 && (
+            <span class="ag-arch__via">
+              <svg viewBox="0 0 12 20" width="12" height="20" aria-hidden="true">
+                <path d="M6 0v17M1.5 12.5 6 17l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" />
+              </svg>
+              {l.via}
+            </span>
+          )}
+        </li>
+      ))
+    }
+  </ol>
+  {caption && <figcaption class="ag-arch__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .ag-arch {
+    margin: var(--ag-space-32) 0; border: 1px solid var(--ag-color-border-strong); border-radius: var(--ag-radius-lg);
+    background-color: var(--ag-color-bg-surface);
+    background-image:
+      linear-gradient(var(--ag-color-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--ag-color-grid) 1px, transparent 1px);
+    background-size: 24px 24px; overflow: hidden;
+  }
+  .ag-arch__head {
+    display: flex; justify-content: space-between; align-items: center; gap: var(--ag-space-12); flex-wrap: wrap;
+    padding: var(--ag-space-12) var(--ag-space-20); border-bottom: 1px solid var(--ag-color-border-subtle); background: var(--ag-color-bg-raised);
+    font-family: var(--ag-font-family-mono); font-size: var(--ag-font-size-caption); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .ag-arch__title { color: var(--ag-color-text-primary); }
+  .ag-arch__tag { padding: 0.15rem 0.55rem; border: 1px solid var(--ag-color-border-strong); border-radius: 999px; color: var(--ag-color-text-secondary); font-size: 0.62rem; }
+  .ag-arch__layers { list-style: none; margin: 0; padding: var(--ag-space-20) var(--ag-space-20) var(--ag-space-24); display: flex; flex-direction: column; }
+  .ag-arch__layer {
+    --k: var(--ag-color-text-secondary);
+    position: relative; display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--ag-space-8) var(--ag-space-16); align-items: start;
+    margin: 0;
+  }
+  .ag-arch__layer[data-kind='edge'] { --k: var(--ag-color-text-signal); }
+  .ag-arch__layer[data-kind='app'] { --k: var(--ag-color-text-link); }
+  .ag-arch__layer[data-kind='async'] { --k: var(--ag-color-text-emphasis); }
+  .ag-arch__layer[data-kind='data'] { --k: var(--ag-color-text-success); }
+  .ag-arch__label {
+    display: flex; align-items: center; gap: 0.5rem; padding-top: 0.7rem;
+    font-family: var(--ag-font-family-mono); font-size: var(--ag-font-size-caption); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--k);
+  }
+  .ag-arch__label i { width: 0.5rem; height: 0.5rem; border-radius: 2px; background: var(--k); flex: none; }
+  .ag-arch__nodes { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--ag-space-8); }
+  .ag-arch__node {
+    display: flex; flex-direction: column; gap: 0.1rem; margin: 0; min-width: min(100%, 10.5rem);
+    padding: 0.55rem 0.8rem; border: 1px solid var(--ag-color-border-subtle); border-inline-start: 3px solid var(--k);
+    border-radius: var(--ag-radius-md); background: var(--ag-color-bg-canvas);
+  }
+  .ag-arch__node b { font-size: 0.9rem; font-weight: 600; line-height: 1.3; color: var(--ag-color-text-primary); }
+  .ag-arch__node span { font-family: var(--ag-font-family-mono); font-size: 0.7rem; line-height: 1.4; color: var(--ag-color-text-secondary); }
+  .ag-arch__via {
+    grid-column: 2; display: flex; align-items: center; gap: 0.5rem; padding: 0.35rem 0 0.45rem 0.6rem;
+    font-family: var(--ag-font-family-mono); font-size: 0.7rem; color: var(--ag-color-text-secondary);
+  }
+  .ag-arch__via svg { flex: none; color: var(--ag-color-border-strong); }
+  .ag-arch__layer:not(:has(.ag-arch__via)) { margin-bottom: var(--ag-space-16); }
+  .ag-arch__layer:last-child { margin-bottom: 0; }
+  .ag-arch__caption {
+    padding: var(--ag-space-12) var(--ag-space-20); border-top: 1px solid var(--ag-color-border-subtle);
+    font-size: 0.82rem; line-height: 1.55; color: var(--ag-color-text-secondary); background: var(--ag-color-bg-surface);
+  }
+  @media (max-width: 40rem) {
+    .ag-arch__layers { padding: var(--ag-space-16) var(--ag-space-12) var(--ag-space-20); }
+    .ag-arch__layer { grid-template-columns: minmax(0, 1fr); gap: var(--ag-space-8); }
+    .ag-arch__label { padding-top: 0; }
+    .ag-arch__via { grid-column: 1; }
+    .ag-arch__node { flex: 1 1 8.5rem; min-width: 0; }
+  }
+</style>

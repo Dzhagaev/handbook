@@ -1,0 +1,85 @@
+---
+title: Phantom VPN
+description: Case study — a no-logs VPN bought, configured, and managed entirely inside Telegram, with OpenVPN, Phantom Protocol, and VLESS-Reality in every subscription.
+---
+
+import CaseHeader from '~/components/hub/CaseHeader.astro';
+import ArchDiagram from '~/components/hub/ArchDiagram.astro';
+
+<CaseHeader id="phantom-vpn" />
+
+## Context
+
+Phantom VPN is a no-logs VPN that lives entirely inside Telegram. There is no website account and no app store listing to get through: you open the bot, pay, and get a working configuration **in under a minute**.
+
+Every subscription includes **three protocols — OpenVPN, Phantom Protocol, and VLESS-Reality** — so a user can switch when one is blocked or slow on their network. Payment is in **Telegram Stars or crypto**.
+
+## The hard part
+
+A VPN is a privacy product first and a networking product second. The difficult parts follow from that order:
+
+- **No logs has to be true by construction.** "We don't log" is a policy; a system that has nowhere to put traffic logs is an architecture. The second is the only version worth promising.
+- **Three protocols, one subscription.** OpenVPN, Phantom Protocol, and VLESS-Reality have different configuration models and different failure modes. The user should see one product, not three.
+- **A chat window is the whole UI.** Purchase, configuration, renewal, and support all happen in Telegram, so the bot is the product — and it has to stay fast and correct under concurrent use.
+- **Payments without a card form.** Telegram Stars and crypto each settle differently, and access has to follow payment state precisely: paid means working, expired means off.
+
+## Architecture
+
+<ArchDiagram
+  title="Phantom VPN — control plane and data plane"
+  layers={[
+    { kind: 'client', label: 'Clients', nodes: [{ label: 'Telegram', sub: 'purchase · config · renewal' }, { label: 'VPN clients', sub: 'any supported app' }], via: 'bot updates' },
+    { kind: 'app', label: 'Control plane', nodes: [{ label: 'Telegram bot', sub: 'aiogram' }, { label: 'Subscription API', sub: 'FastAPI · SQLAlchemy' }], via: 'provisioning' },
+    { kind: 'edge', label: 'Data plane', nodes: [{ label: 'OpenVPN' }, { label: 'Phantom Protocol' }, { label: 'VLESS-Reality', sub: 'Xray' }], via: 'state' },
+    { kind: 'data', label: 'State', nodes: [{ label: 'Redis', sub: 'sessions · short-lived state' }, { label: 'Subscription records', sub: 'accounts · plans · payments' }], via: 'metrics' },
+    { kind: 'ops', label: 'Operations', nodes: [{ label: 'Monitoring & alerting', sub: 'shared private cloud' }] },
+  ]}
+  caption="Simplified. The control plane (who has access) is separate from the data plane (where traffic flows). Node locations, addresses, and protocol parameters are intentionally left out."
+/>
+
+## Key decisions & trade-offs
+
+### Separate the control plane from the data plane
+
+The bot and the subscription API decide *who* may connect. The protocol servers only carry traffic. Neither needs the other's data to do its job.
+
+**Trade-off:** provisioning becomes an explicit step between two systems instead of a single database write. In exchange, the parts that touch user traffic hold no billing or identity data, and the parts that hold billing data never see traffic.
+
+### Three protocols in every plan
+
+Bundling OpenVPN, Phantom Protocol, and VLESS-Reality costs more to run than a single protocol. It's also why the product keeps working on networks that actively interfere with VPN traffic — VLESS-Reality exists for exactly that case.
+
+**Trade-off:** three configuration paths to generate, test, and keep in sync. That work happens once, in provisioning, so the user just picks a protocol.
+
+### Telegram as the entire interface
+
+Putting the product in Telegram removes sign-up forms, passwords, and app-store dependencies. Configuration arrives in the same chat where you paid.
+
+**Trade-off:** the product depends on a platform it doesn't control. Subscription state lives in the backend, not in the chat, so the bot is a thin interface over it rather than the system of record.
+
+### No-logs as a design constraint
+
+There is no traffic log to subpoena, leak, or misconfigure because the system was never designed to produce one. Operational monitoring tracks the health of servers, not what users do.
+
+**Trade-off:** less data for debugging individual connections. Problems are diagnosed from service health and aggregate signals instead.
+
+## Security notes
+
+- No traffic logs by design; what isn't recorded can't be disclosed.
+- No passwords or email: identity is the Telegram account the user already has.
+- Payment state drives access; expired subscriptions stop working automatically.
+- VLESS-Reality is included specifically for networks that try to detect and block VPN traffic.
+- Secrets and protocol keys stay out of code and logs; infrastructure runs on the same hardened [private cloud](/handbook/work/private-cloud/) as the other products.
+
+## Results
+
+- Live in production: a no-logs VPN bought, configured, and managed **entirely inside Telegram**.
+- **Three protocols in every subscription** — OpenVPN, Phantom Protocol, and VLESS-Reality.
+- Payments in **Telegram Stars and crypto**.
+- From opening the bot to a working configuration in **under a minute**.
+
+## Stack
+
+Python · FastAPI · SQLAlchemy · Redis · aiogram · OpenVPN · Xray (VLESS-Reality)
+
+Related: [Security baseline](/handbook/engineering/security/) · [phantom.guide](/handbook/work/phantom-guide/)

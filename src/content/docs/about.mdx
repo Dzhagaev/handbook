@@ -1,0 +1,64 @@
+---
+title: About
+description: Albert Green — systems architect for data-intensive, security-critical platforms. One person holding the whole contour, from the database schema to the edge.
+---
+
+import { CardGrid, Card } from '@astrojs/starlight/components';
+import Button from '~/components/brand/Button.astro';
+
+<div class="hub-about not-content">
+  <figure class="hub-about__photo">
+    <img src="/handbook/assets/portrait.webp" alt="Albert Green" width="840" height="966" loading="eager" />
+  </figure>
+  <div class="hub-about__text">
+    <p class="ag-eyebrow">Systems Architect · Data · Security · Infrastructure</p>
+    <p class="hub-about__lead">I architect and run systems where data volume and security are non-negotiable — from the database schema to the edge. Six production systems, designed, built, and operated by me.</p>
+    <div class="hub-about__cta">
+      <Button href="/handbook/work-with-me/" icon="arrow">Work with me</Button>
+      <Button href="mailto:info@albertgreen.life" variant="secondary" icon="mail">Email me</Button>
+    </div>
+  </div>
+</div>
+
+## What I do
+
+I'm a **systems architect for data-intensive, security-critical platforms**. In practice that means three things:
+
+- **Data architecture.** Models and pipelines for tens of millions of records — like the daily sync of the entire government business registry (33.8M+ records) behind [РОСИНДАСТРИ](/handbook/work/rosindustry/).
+- **Security and privacy by design.** Systems where protection is part of the shape, not a layer on top — an end-to-end encrypted messenger with no phone or email ([phantom.guide](/handbook/work/phantom-guide/)), a no-logs VPN ([Phantom VPN](/handbook/work/phantom-vpn/)), and infrastructure whose origins the internet can't reach.
+- **Systems and operations.** I run what I build: a [private cloud](/handbook/work/private-cloud/) across several servers in EU data centers, with 24/7 alerting and encrypted point-in-time backups.
+
+Five of those systems are products I founded and lead as architect and lead developer. The sixth is the cloud they all run on, which I operate alone.
+
+## Why one owner
+
+Most systems don't fail inside a component. They fail **at the seams**: the schema the backend didn't expect, the deploy operations didn't know about, the security review that happened after launch, the alert that nobody owned.
+
+I hold the whole contour of responsibility — **data model, code, infrastructure, security, and operations**. There are no hand-offs between teams for things to fall through. And every decision is made with one question in mind: who will bring this system back up at 3 a.m.? The answer is me, so the system is built to make that easy.
+
+## How I work
+
+<CardGrid>
+  <Card title="Design note first" icon="document">
+    Problem, constraints, data model, failure modes, acceptance criteria. An hour of writing that saves a week of rework.
+  </Card>
+  <Card title="Reviewed waves" icon="list-format">
+    Work ships in small, scoped tracks. Each is reviewed and sent back until it meets the bar — including code written with AI agents.
+  </Card>
+  <Card title="Same gates, every time" icon="approve-check">
+    Tests, type checks, security and contrast gates, visual review, health checks, and a rollback plan for anything risky.
+  </Card>
+  <Card title="Facts over adjectives" icon="information">
+    Requests per day, records per sync, controls that exist. If it can't be measured or checked, it doesn't get claimed.
+  </Card>
+</CardGrid>
+
+More in [Engineering principles](/handbook/engineering/) and [How I use AI](/handbook/engineering/ai/).
+
+## Contact
+
+- **Email:** [info@albertgreen.life](mailto:info@albertgreen.life)
+- **Contact form:** [albertgreen.life/#contact](https://albertgreen.life/#contact)
+- **Main site:** [albertgreen.life](https://albertgreen.life)
+
+I reply in English or Russian.

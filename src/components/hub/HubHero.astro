@@ -1,0 +1,97 @@
+---
+import Button from '../brand/Button.astro';
+import { langOf, pick } from '../../lib/i18n';
+import { page } from '../../lib/url';
+const lang = langOf(Astro);
+const rows = pick(
+  lang,
+  [
+    ['role', 'systems architect'],
+    ['focus', 'data · security · infrastructure'],
+    ['systems', '6 in production'],
+    ['owns', 'schema → code → infra → on-call'],
+    ['method', 'architect-led, AI-augmented'],
+  ],
+  [
+    ['роль', 'архитектор систем'],
+    ['фокус', 'данные · безопасность · инфраструктура'],
+    ['системы', '6 в продакшене'],
+    ['зона', 'схема → код → инфра → дежурство'],
+    ['метод', 'архитектор + ИИ под ревью'],
+  ],
+);
+---
+
+<section class="hub-hero not-content">
+  <div class="hub-hero__text">
+    <p class="ag-eyebrow">{pick(lang, 'Systems Architect · Data · Security · Infrastructure', 'Архитектор систем · Данные · Безопасность · Инфраструктура')}</p>
+    <h1 id="_top" class="hub-hero__title">
+      {
+        lang === 'ru' ? (
+          <>Системы, где данные и безопасность <span class="ag-hl">не&nbsp;обсуждаются</span></>
+        ) : (
+          <>Systems where data and security are <span class="ag-hl">non&#8209;negotiable</span></>
+        )
+      }
+    </h1>
+    <p class="hub-hero__lead">
+      {pick(
+        lang,
+        'I architect and run systems where data volume and security are non-negotiable — from the database schema to the edge. Six production systems, designed, built, and operated by me.',
+        'Проектирую и сопровождаю системы, где объём данных и безопасность не обсуждаются, — от схемы базы данных до edge. Шесть систем в продакшене: спроектированы, построены и работают под моим управлением.',
+      )}
+    </p>
+    <div class="hub-hero__cta">
+      <Button href={page('/work/', lang)} icon="arrow">{pick(lang, 'See the work', 'Смотреть проекты')}</Button>
+      <Button href={page('/work-with-me/', lang)} variant="secondary">{pick(lang, 'Work with me', 'Обсудить проект')}</Button>
+    </div>
+  </div>
+
+  <figure class="ag-terminal hub-hero__term" aria-label={pick(lang, 'Summary', 'Кратко')}>
+    <figcaption class="ag-terminal__bar">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="m7 9 3 3-3 3M13 15h4" /></svg>
+      <span>~/handbook</span>
+    </figcaption>
+    <div class="ag-terminal__body hub-hero__body">
+      <p><span class="ag-terminal__prompt">~ $</span> whoami --long</p>
+      <dl>
+        {rows.map(([k, v]) => (<div><dt>{k}</dt><dd>{v}</dd></div>))}
+      </dl>
+      <p><span class="ag-terminal__prompt">~ $</span> <span class="ag-terminal__ok">status</span> <span class="ag-terminal__muted">{pick(lang, '# all systems operational', '# все системы в строю')}</span><span class="ag-terminal__caret" aria-hidden="true"></span></p>
+    </div>
+  </figure>
+</section>
+
+<style>
+  .hub-hero {
+    display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--ag-space-48); align-items: center;
+    padding-block: var(--ag-space-24) var(--ag-space-48);
+  }
+  .hub-hero__title {
+    margin: 0 0 var(--ag-space-24); font-family: var(--ag-font-family-display); font-weight: 600; font-synthesis-weight: none;
+    font-size: clamp(2.9rem, 6.2vw, 5.6rem); line-height: 0.95; letter-spacing: 0.01em; text-transform: uppercase; text-wrap: balance;
+    color: var(--ag-color-text-primary);
+  }
+  :lang(ru) .hub-hero__title { font-size: clamp(2.5rem, 5.2vw, 4.6rem); line-height: 1.02; letter-spacing: 0; }
+  .hub-hero__lead {
+    max-width: 38rem; margin: 0; font-size: var(--ag-font-size-body-lg); font-weight: 300; line-height: var(--ag-font-line-height-body-lg);
+    color: var(--ag-color-text-secondary);
+  }
+  .hub-hero__cta { display: flex; flex-wrap: wrap; gap: var(--ag-space-12); margin-top: var(--ag-space-32); }
+  .hub-hero__term { margin: 0; box-shadow: var(--ag-shadow-glow), var(--ag-shadow-card); }
+  .hub-hero__body { white-space: normal; font-size: 0.8rem; }
+  .hub-hero__body p { margin: 0; }
+  .hub-hero__body dl { margin: var(--ag-space-12) 0; display: grid; gap: 0.2rem; }
+  .hub-hero__body dl div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--ag-space-8); }
+  .hub-hero__body dt { color: var(--ag-color-text-link); }
+  .hub-hero__body dd { margin: 0; color: var(--ag-color-text-primary); }
+  @media (max-width: 62rem) {
+    .hub-hero { grid-template-columns: minmax(0, 1fr); gap: var(--ag-space-32); }
+    .hub-hero__term { max-width: 32rem; }
+  }
+  @media (max-width: 30rem) {
+    .hub-hero { padding-top: var(--ag-space-8); }
+    .hub-hero__cta :global(.ag-btn) { flex: 1 1 100%; }
+    .hub-hero__body dl div { grid-template-columns: 4.6rem minmax(0, 1fr); }
+  }
+</style>

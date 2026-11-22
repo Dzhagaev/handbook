@@ -1,0 +1,75 @@
+---
+title: How I design data systems
+description: How Albert Green designs data models and pipelines for tens of millions of records — schema first, loads off the request path, pooling, queues, and backups designed in from day one.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+
+The largest system I run keeps **33.8M+ government registry records** current **every day** while serving **~5M requests a day** — with zero-downtime loads. This page is the method behind that, written as patterns rather than recipes. The details of any one client's system stay with that client.
+
+## Start from the questions, not the tables
+
+A schema is an answer to a list of questions. Before I draw a single table, I write down:
+
+- **What will be read, by whom, how often, and how fresh does it have to be?** A supplier lookup that must reflect today's registry is a different problem from an analytics view that can lag by an hour.
+- **What will be written, in what shape, and how fast does it arrive?** A daily bulk load, a stream of comments, and a single payment are three different write paths.
+- **What does growth look like?** Not "will it scale" — the actual curve. Records per day, retention, and the size of the biggest table in a year.
+- **What must never be wrong?** Balances, order states, and legal records get constraints in the database, not just checks in the code.
+
+The answers decide the model. The model decides almost everything else.
+
+## Let the database enforce the truth
+
+I use **PostgreSQL** as the system of record unless there's a specific reason not to. Relational constraints, transactions, and a planner you can reason about are worth more than any amount of application-level validation.
+
+- **Constraints over conventions.** Foreign keys, unique keys, `NOT NULL`, and check constraints catch the bug the test suite didn't imagine.
+- **Explicit states.** Anything with a lifecycle — an order, a subscription, a sync run — gets an explicit state and allowed transitions. Implicit state is where money goes missing.
+- **Indexes for the queries you actually run.** Designed from the read patterns above, verified against real query plans, and revisited when the patterns change.
+
+## Keep heavy work off the request path
+
+A request should do the least work that produces a correct response. Everything else moves to background workers — **Celery** on Django, async workers on FastAPI — coordinated through **Redis**.
+
+That's what lets a platform sync tens of millions of rows a day while pages keep answering in normal time: the web tier and the loader don't compete inside the same request.
+
+## Bulk loads without downtime
+
+Loading a large dataset into a live system is where most data platforms show their seams. The rules I hold to:
+
+1. **Visitors never see a half-loaded state.** A load either becomes visible as a whole or not at all.
+2. **Loads are repeatable.** Running the same load twice produces the same result. A failed run can be restarted without manual cleanup.
+3. **Loads are measured.** Duration, row counts, and failures are metrics with alerts — a sync that silently stops is worse than one that loudly fails.
+4. **Loads respect the live workload.** Batch sizes and timing are chosen so that importing data never degrades the pages people are reading.
+
+## Connections are a budget
+
+Every database connection costs memory on the server. Under real traffic, a fleet of web and worker processes can exhaust that budget long before CPU or disk become a problem. **PgBouncer** in front of PostgreSQL turns many client connections into a small, steady pool.
+
+<Aside type="note" title="The trade-off">
+A pooler limits what the application can rely on within a database session. I'd rather write the application to respect that than discover the connection ceiling during a traffic spike.
+</Aside>
+
+## Hot data and durable data are different things
+
+- **Redis** holds data that is hot, short-lived, or derived: live exchange rates, queues, caches, bursts of incoming events.
+- **PostgreSQL** holds anything you'd be upset to lose.
+
+The rule that keeps this safe: **nothing that represents money, identity, or a legal record lives only in memory.**
+
+## Absorb bursts before they reach the database
+
+Real-time systems — comment capture, live rates — receive data in spikes. Buffering through Redis and writing in batches lets the database see a steady flow rather than the shape of the traffic. Nothing is reported as captured until it's durable.
+
+## Backups are part of the schema
+
+A data system isn't designed until its recovery is. Every production database gets **encrypted point-in-time backups** (pgBackRest), with restores that are tested rather than assumed. See [Running production](/handbook/engineering/operations/#backups-and-point-in-time-recovery).
+
+## When to reach for something else
+
+The [stack](/handbook/engineering/stack/) includes ClickHouse, Elasticsearch, Kafka, and RabbitMQ. They earn a place when a specific requirement demands it — heavy analytical scans, full-text relevance, durable high-volume event streams, complex routing — and not before. Every extra datastore is another thing to back up, monitor, secure, and keep consistent.
+
+## In practice
+
+- [РОСИНДАСТРИ](/handbook/work/rosindustry/) — daily sync of 33.8M+ registry records, zero-downtime loads, PgBouncer, Celery.
+- [iNCRYPTO](/handbook/work/incrypto/) — live rates in Redis, orders and balances in PostgreSQL, automated settlement.
+- [Ghostmark](/handbook/work/ghostmark/) — real-time capture with burst absorption and async writes.

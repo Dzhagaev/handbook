@@ -1,0 +1,36 @@
+---
+import Icon, { type IconName } from '../brand/Icon.astro';
+interface Props { n: string; title: string; icon: IconName; proof: string; href: string; more: string }
+const { n, title, icon, proof, href, more } = Astro.props;
+---
+
+<article class="ag-card ag-pillar">
+  <div class="ag-pillar__top">
+    <span class="ag-card__icon"><Icon name={icon} /></span>
+    <span class="ag-pillar__n">{n}</span>
+  </div>
+  <h3 class="ag-card__title">{title}</h3>
+  <p class="ag-card__body"><slot /></p>
+  <p class="ag-pillar__proof"><b>{proof}</b></p>
+  <a class="ag-pillar__more" href={href}>{more}<Icon name="arrow" /></a>
+</article>
+
+<style>
+  .ag-pillar { gap: var(--ag-space-12); }
+  .ag-pillar__top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .ag-pillar__top .ag-card__icon { margin-bottom: 0; }
+  .ag-pillar__n { font-family: var(--ag-font-family-mono); font-size: var(--ag-font-size-caption); font-weight: 700; letter-spacing: 0.16em; color: var(--ag-color-text-secondary); }
+  .ag-pillar .ag-card__title { font-size: 1.2rem; }
+  .ag-pillar__proof {
+    margin: auto 0 0; padding-top: var(--ag-space-12); border-top: 1px solid var(--ag-color-border-subtle);
+    font-family: var(--ag-font-family-mono); font-size: 0.74rem; line-height: 1.6; color: var(--ag-color-text-secondary);
+  }
+  .ag-pillar__proof b { font-weight: 400; }
+  .ag-pillar__more {
+    display: inline-flex; align-items: center; gap: 0.5rem; align-self: flex-start;
+    font-family: var(--ag-font-family-mono); font-size: var(--ag-font-size-caption); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--ag-color-text-link); text-decoration: none;
+  }
+  .ag-pillar__more:hover { color: var(--ag-color-text-signal); }
+  .ag-pillar__more :global(svg) { width: 1em; height: 1em; }
+</style>
