@@ -154,3 +154,8 @@ td { padding: 1.7mm 2mm 1.7mm 0; border-bottom: .2mm solid var(--hair); vertical
 .btn.sec { border: .3mm solid var(--line3); color: var(--text) }
 .btn.pri-l { background: var(--green700); color: #fff }
 .btn.sec-l { border: .3mm solid var(--ink300); color: var(--ink) }
+
+/* dark islands on light pages */
+.on-dark { color: var(--text) }
+.on-dark .small, .on-dark .lbl, .on-dark .muted { color: var(--text2) }
+.on-dark .eyebrow { color: var(--mint) }
