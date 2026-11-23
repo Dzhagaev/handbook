@@ -12,14 +12,14 @@ import TokenTable from '~/components/docs/TokenTable.astro';
 
 | Уровень | Пример | Правило |
 | --- | --- | --- |
-| **Primitive** | `color.violet.500` = `#6c63ff` | Сырые значения. Интерфейс их напрямую не использует. |
+| **Primitive** | `color.green.500` = `#1faa72` | Сырые значения. Интерфейс их напрямую не использует. |
 | **Semantic** | `color.text.secondary` → `{color.ink.400}` | Смысл. Есть значение для тёмной и светлой темы. Используйте их. |
 | **Component** | `button.primary-bg` → `{color.action.primary.bg}` | Привязаны к одному компоненту. Сами следуют теме. |
 
 <FileTree>
 - tokens
   - primitive
-    - color.tokens.json ink, violet, cyan, rose, mint, danger, alpha, градиенты
+    - color.tokens.json ink, green, mint, cyan, rose, danger, alpha, градиенты
     - typography.tokens.json семейства, начертания, размеры, интерлиньяж, трекинг
     - space.tokens.json
     - shape.tokens.json радиусы, толщина линий
@@ -97,17 +97,17 @@ import TokenTable from '~/components/docs/TokenTable.astro';
   // Семантические и компонентные переменные указывают на CSS custom properties (следуют теме).
   background: $ag-color-bg-card;
   // Примитивы — сырые значения, удобно для вычислений и цветовых функций.
-  border: 1px solid rgba($ag-color-violet-500, 0.2);
+  border: 1px solid rgba($ag-color-green-500, 0.2);
 }
 // Карты значений тем для вычислений при сборке: $ag-dark, $ag-light
 ```
   </TabItem>
   <TabItem label="JavaScript">
 ```js
-import { tokens, lightTokens, cssVar, agColorViolet500 } from './dist/tokens.js';
+import { tokens, lightTokens, cssVar, agColorGreen500 } from './dist/tokens.js';
 
-tokens['ag-color-text-signal'];      // '#00d4ff'
-lightTokens['ag-color-text-signal']; // '#00677f'
+tokens['ag-color-text-signal'];      // '#2dffb3'
+lightTokens['ag-color-text-signal']; // '#0c5c3d'
 cssVar('color-bg-canvas');           // 'var(--ag-color-bg-canvas)'
 ```
   </TabItem>
@@ -131,7 +131,7 @@ export default {
 ```json
 {
   "ag-color-text-secondary": {
-    "value": "#878992",
+    "value": "#84918b",
     "type": "color",
     "path": "color.text.secondary",
     "layer": "semantic",

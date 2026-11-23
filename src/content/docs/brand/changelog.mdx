@@ -3,6 +3,32 @@ title: Changelog
 description: What changed in the brand and the design system.
 ---
 
+## v3.0.0 — Evergreen · 2026-11-23
+
+Green becomes the lead brand color, matching the surname. Decided by the owner on 2026-11-23; this reverses the palette decision in v1.0.0.
+
+### Decisions
+
+- **Green is the lead color.** New primitive scale `green` (50–950), core **Albert Green** `green.500` `#1faa72`.
+- **Signature Mint** (`mint.500` `#2dffb3`) is promoted from status-only to the brand signal: the full stop, eyebrows, focus and links on dark, the primary action on dark. Status “online” still uses mint.
+- **Violet is retired.** The `violet` scale and `alpha.violet-*` tokens are removed; use `green` and `alpha.green-*`.
+- **Cyan is demoted** to info callouts and data visualization only.
+
+### Changed
+
+- **Primary action:** dark — `mint.500` fill with `ink.950` text, hover `mint.300`; light — `green.700` with white text (5.79:1), hover `green.800` (8.03:1).
+- **Links:** `mint.300` on dark, `green.700` on light.
+- **Signal** (`text.signal`): `mint.500` on dark, `green.800` on light.
+- **Focus ring:** `mint.400` on dark, `green.700` on light.
+- **Gradients:** `signature` = `#ffffff` → `#d4ffec` → `mint.500` → `green.500`; `on-light` = `green.800` → `green.600`; `bar` = `mint.500` → `green.500`; `accent` = `mint.400` → `green.400`.
+- **Glow:** green `#1faa72` at α .18 / .25.
+- **Neutrals:** the `ink` scale is retinted to green-tinted graphite; canvas `ink.950` = `#020604` (“deep forest”), plate `ink.875` = `#07100c`, light text `#08110d`.
+- **Logo:** the dot is Signature Mint `#2dffb3` on dark and `green.700` `#10744d` on light; the monogram plate stroke is green `#3fc48b` at 70 %; all logo SVGs and PNGs regenerated.
+
+### Verified
+
+- Contrast gate: **82/82 pairs pass** WCAG 2.2 AA in both themes.
+
 ## v1.0.0 — Draft · 2026-11-22
 
 First systematized version, extracted from albertgreen.life (`site.css?v=5`, `fonts.css?v=2`). Status: **pending final approval**.

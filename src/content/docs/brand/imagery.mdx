@@ -11,14 +11,14 @@ import ProjectCard from '~/components/brand/ProjectCard.astro';
 import DoDont from '~/components/docs/DoDont.astro';
 import DoDontGrid from '~/components/docs/DoDontGrid.astro';
 
-The graphic language comes from the work itself: blueprints, network topologies, and terminals. Everything is drawn with lines and dots in the brand colors on deep space — no stock photography, no 3D blobs, no illustrations of people pointing at laptops.
+The graphic language comes from the work itself: blueprints, network topologies, and terminals. Everything is drawn with lines and dots in the brand colors on deep forest — no stock photography, no 3D blobs, no illustrations of people pointing at laptops.
 
 ## Blueprint grid
 
-A square grid of hairlines in Electric Indigo at **4.5 % opacity** (`--ag-color-grid`), cell **64 px** (`--ag-layout-blueprint-cell`), faded out with a radial mask so it never competes with content. This guide uses it behind every page and every preview.
+A square grid of hairlines in Albert Green at **4.5 % opacity** (`--ag-color-grid`), cell **64 px** (`--ag-layout-blueprint-cell`), faded out with a radial mask so it never competes with content. This guide uses it behind every page and every preview.
 
 <Preview title="Blueprint grid — 64 px, α .045, radial mask" layout="center">
-  <div style="width:100%;height:14rem;border-radius:var(--ag-radius-md);background-image:linear-gradient(var(--ag-color-alpha-violet-200) 1px,transparent 1px),linear-gradient(90deg,var(--ag-color-alpha-violet-200) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 80%)"></div>
+  <div style="width:100%;height:14rem;border-radius:var(--ag-radius-md);background-image:linear-gradient(var(--ag-color-alpha-green-200) 1px,transparent 1px),linear-gradient(90deg,var(--ag-color-alpha-green-200) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 80%)"></div>
 </Preview>
 
 ```css
@@ -33,7 +33,7 @@ A square grid of hairlines in Electric Indigo at **4.5 % opacity** (`--ag-color-
 
 ## Node network
 
-The “systems” motif: small dots joined by thin lines. Indigo nodes are services, cyan nodes are signals, the occasional rose node is a human touchpoint. On the site it is a slow canvas animation behind the portrait; in static media it is an SVG.
+The “systems” motif: small dots joined by thin lines. Green nodes are services, mint nodes are signals, the occasional rose node is a human touchpoint. On the site it is a slow canvas animation behind the portrait; in static media it is an SVG.
 
 <Preview title="Node network" layout="column">
   <div style="border-radius:var(--ag-radius-md);overflow:hidden;border:1px solid var(--ag-color-border-subtle)"><NodeNetwork seed={23} /></div>
@@ -57,10 +57,10 @@ Short mono strings that frame content the way a shell would. They are labels, no
 
 ## Portrait
 
-The portrait is a cut-out photo layered over the node network inside a **4 : 4.6** frame: 1 px Electric Indigo border at 70 %, the signature glow, and thin cyan-to-rose light edges. A mono caption (`sys.architecture()`) sits top-left; a stat badge may overlap the bottom-right corner.
+The portrait is a cut-out photo layered over the node network inside a **4 : 4.6** frame: 1 px green border at 70 %, the signature glow, and thin mint-to-rose light edges. A mono caption (`sys.architecture()`) sits top-left; a stat badge may overlap the bottom-right corner.
 
 <Preview title="Portrait frame (placeholder monogram shown when no photo is loaded)" layout="center">
-  <div style="position:relative;width:min(100%,16rem);aspect-ratio:4/4.6;border-radius:var(--ag-radius-sm);overflow:hidden;border:1px solid var(--ag-color-alpha-violet-700);box-shadow:var(--ag-shadow-glow)">
+  <div style="position:relative;width:min(100%,16rem);aspect-ratio:4/4.6;border-radius:var(--ag-radius-sm);overflow:hidden;border:1px solid var(--ag-color-alpha-green-700);box-shadow:var(--ag-shadow-glow)">
     <NodeNetwork seed={5} class="pf-net" />
     <img src="/handbook/assets/logo/monogram-white.svg" alt="" style="position:absolute;left:50%;top:50%;width:45%;transform:translate(-50%,-50%);opacity:.9" />
     <span class="ag-mono" style="position:absolute;left:.8rem;top:.7rem;font-size:.68rem;color:var(--ag-color-text-secondary)"><span style="color:var(--ag-color-text-signal)">sys</span>.architecture()</span>
@@ -77,7 +77,7 @@ Screenshots show real products in production. Present them consistently:
 
 - **16 : 10** crop from the top of the page, at 1200 × 750 (plus a 640 px variant). WebP.
 - Dimmed (`brightness .72`, `saturate .9`) inside cards so the overlay text stays readable; full brightness in the detail view.
-- Overlay: a mono tag line (cyan), the product name (Bebas), one line of description, and “Details →” in rose.
+- Overlay: a mono tag line (mint), the product name (Bebas), one line of description, and “Details →” in rose.
 - No device mockups, no tilted perspectives, no fake browser chrome.
 - When there is nothing to screenshot (infrastructure), use the node network instead.
 
@@ -88,10 +88,10 @@ Screenshots show real products in production. Present them consistently:
 
 ## Social and e-mail
 
-The OG image and e-mail banner already follow the system: eyebrow, wordmark, tagline with one rose phrase, monogram plate, blueprint grid, and the indigo-to-cyan bar.
+The OG image and e-mail banner already follow the system: eyebrow, wordmark, tagline with one rose phrase, monogram plate, blueprint grid, and the mint-to-green bar.
 
 <div class="not-content" style="display:grid;gap:1rem;margin-block:1.5rem">
-  <img src="/handbook/assets/og.jpg" alt="Albert Green Open Graph image: eyebrow, wordmark, tagline and AG. monogram on deep space" width="1200" height="630" style="width:100%;height:auto;border-radius:var(--ag-radius-lg);border:1px solid var(--ag-color-border-subtle)" loading="lazy" />
+  <img src="/handbook/assets/og.jpg" alt="Albert Green Open Graph image: eyebrow, wordmark, tagline and AG. monogram on deep forest" width="1200" height="630" style="width:100%;height:auto;border-radius:var(--ag-radius-lg);border:1px solid var(--ag-color-border-subtle)" loading="lazy" />
   <img src="/handbook/assets/email-banner.jpg" alt="Albert Green e-mail banner with the gradient wordmark and node network" style="width:100%;height:auto;border-radius:var(--ag-radius-lg);border:1px solid var(--ag-color-border-subtle)" loading="lazy" />
 </div>
 
@@ -100,6 +100,6 @@ The OG image and e-mail banner already follow the system: eyebrow, wordmark, tag
     <div style="width:100%;border-radius:8px;overflow:hidden"><NodeNetwork seed={42} /></div>
   </DoDont>
   <DoDont kind="dont" title="Use stock photos, 3D renders, or AI illustrations of “technology.”" bg="dark">
-    <div style="display:grid;place-items:center;width:100%;height:7rem;border-radius:8px;background:radial-gradient(circle at 30% 30%,var(--ag-color-rose-300),var(--ag-color-violet-800) 60%,var(--ag-color-cyan-400));color:var(--ag-color-ink-0);font-size:2.5rem">🤖💡🌐</div>
+    <div style="display:grid;place-items:center;width:100%;height:7rem;border-radius:8px;background:radial-gradient(circle at 30% 30%,var(--ag-color-rose-300),var(--ag-color-green-800) 60%,var(--ag-color-mint-400));color:var(--ag-color-ink-0);font-size:2.5rem">🤖💡🌐</div>
   </DoDont>
 </DoDontGrid>

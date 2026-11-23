@@ -11,7 +11,7 @@ import Preview from '~/components/docs/Preview.astro';
 import DoDont from '~/components/docs/DoDont.astro';
 import DoDontGrid from '~/components/docs/DoDontGrid.astro';
 
-The identity has two marks: the **wordmark** `ALBERT GREEN.` and the **monogram** `AG.`. Both are set in Bebas Neue and both end in a Signal Cyan full stop — the brand’s signature. “The dot means done”: a statement that compiles.
+The identity has two marks: the **wordmark** `ALBERT GREEN.` and the **monogram** `AG.`. Both are set in Bebas Neue and both end in a Signature Mint full stop — the brand’s signature. “The dot means done”: a statement that compiles.
 
 All logo files are **outlined SVG paths** generated from the self-hosted Bebas Neue subset with HarfBuzz kerning (`npm run logos`). They render identically with no fonts installed — never retype the logo in live text.
 
@@ -26,7 +26,7 @@ The primary mark. Use it wherever there is room: site headers, documents, slides
 
 - **Horizontal** (one line) is the default.
 - **Stacked** (two lines, line height .86 — the same as the hero on albertgreen.life) is for square or narrow spaces: profile headers, posters, the portrait frame.
-- The gradient is the **signature gradient** (`--ag-gradient-signature`, 120°, `#ffffff → #d9d6ff → #6c63ff → #00d4ff`) applied across the whole lockup. The full stop is always solid Signal Cyan `#00d4ff`, never part of the gradient.
+- The gradient is the **signature gradient** (`--ag-gradient-signature`, 120°, `#ffffff → #d4ffec → #2dffb3 → #1faa72`) applied across the whole lockup. The full stop is always solid Signature Mint `#2dffb3` on dark and `green.700` `#10744d` on light, never part of the gradient.
 
 ## Monogram
 
@@ -34,12 +34,12 @@ The primary mark. Use it wherever there is room: site headers, documents, slides
 
 <Grid min="13rem">
   <LogoTile file="monogram-gradient-on-dark" label="Monogram — color" bg="dark" width="7rem" png="monogram-512" />
-  <LogoTile file="monogram-white" label="Monogram — white" bg="violet" width="7rem" png="monogram-white-512" />
+  <LogoTile file="monogram-white" label="Monogram — white" bg="green" width="7rem" png="monogram-white-512" />
   <LogoTile file="monogram-dark" label="Monogram — dark" bg="light" width="7rem" png="monogram-dark-512" />
   <LogoTile file="favicon-16" label="Favicon 16 px (no dot)" bg="dark" width="4rem" png="favicon-16" />
 </Grid>
 
-The color monogram sits on its own **plate**: `--ag-color-ink-875` (`#070c1c`), a 2 px Electric Indigo stroke at 70 % opacity, and a corner radius of **22 %** of the side (14 px on a 64 px tile, `--ag-radius-plate`).
+The color monogram sits on its own **plate**: `--ag-color-ink-875` (`#07100c`), a 2 px green `#3fc48b` stroke at 70 % opacity, and a corner radius of **22 %** of the side (14 px on a 64 px tile, `--ag-radius-plate`).
 
 <Aside type="note" title="One exception: 16 px">
 At 16 px the dot turns into noise, so the favicon is `AG` without the dot — the only place the dot may be dropped. Every mark at **32 px and above** (including the e-mail signature mark, which currently ships as `AG`) uses `AG.`.
@@ -78,16 +78,16 @@ Pick the version by background, not by taste.
 
 <Grid min="20rem">
   <LogoTile file="wordmark-horizontal-gradient-on-dark" label="Gradient — dark backgrounds (primary)" bg="dark" png="wordmark-horizontal-gradient-on-dark@2x" />
-  <LogoTile file="wordmark-horizontal-gradient-on-light" label="Indigo → cyan — light backgrounds" bg="light" png="wordmark-horizontal-gradient-on-light@2x" />
-  <LogoTile file="wordmark-horizontal-white" label="White — photos, color fields" bg="violet" png="wordmark-horizontal-white@2x" />
-  <LogoTile file="wordmark-horizontal-dark" label="Dark #0b1020 — paper, print, fax" bg="paper" png="wordmark-horizontal-dark@2x" />
+  <LogoTile file="wordmark-horizontal-gradient-on-light" label="Green gradient — light backgrounds" bg="light" png="wordmark-horizontal-gradient-on-light@2x" />
+  <LogoTile file="wordmark-horizontal-white" label="White — photos, color fields" bg="green" png="wordmark-horizontal-white@2x" />
+  <LogoTile file="wordmark-horizontal-dark" label="Dark #08110d — paper, print, fax" bg="paper" png="wordmark-horizontal-dark@2x" />
 </Grid>
 
 | Background | Use | Why |
 | --- | --- | --- |
-| Deep space `#020409` – `#0b1222` | Signature gradient | The white start of the gradient needs a dark field. |
-| White / paper | `on-light` gradient (`violet.600 → cyan.700`) or mono dark | The signature gradient starts at white and disappears on paper. |
-| Photos, brand violet, busy fields | Mono white, on the plate if the image is busy | Gradients fight with images. |
+| Deep forest `#020604` – `#0b1411` | Signature gradient | The white start of the gradient needs a dark field. |
+| White / paper | `on-light` gradient (`green.800 → green.600`) or mono dark | The signature gradient starts at white and disappears on paper. |
+| Photos, brand green, busy fields | Mono white, on the plate if the image is busy | Gradients fight with images. |
 | One-color print, embossing, laser | Mono dark or mono white | No gradients in single-ink processes. |
 
 ## Misuse
@@ -109,10 +109,10 @@ Pick the version by background, not by taste.
     <img src="/handbook/assets/logo/wordmark-horizontal-gradient-on-dark.svg" alt="" style="width:80%;filter:drop-shadow(4px 4px 0 var(--ag-color-rose-500)) drop-shadow(-2px -2px 0 var(--ag-color-mint-500))" />
   </DoDont>
   <DoDont kind="dont" title="Place the mark on a busy photo without the plate." bg="dark">
-    <div style="display:grid;place-items:center;width:100%;height:7rem;border-radius:8px;background:repeating-conic-gradient(from 20deg,var(--ag-color-rose-500) 0 12deg,var(--ag-color-cyan-500) 12deg 30deg,var(--ag-color-mint-500) 30deg 41deg,var(--ag-color-violet-500) 41deg 60deg)"><img src="/handbook/assets/logo/wordmark-horizontal-white.svg" alt="" style="width:70%" /></div>
+    <div style="display:grid;place-items:center;width:100%;height:7rem;border-radius:8px;background:repeating-conic-gradient(from 20deg,var(--ag-color-rose-500) 0 12deg,var(--ag-color-cyan-500) 12deg 30deg,var(--ag-color-mint-500) 30deg 41deg,var(--ag-color-green-500) 41deg 60deg)"><img src="/handbook/assets/logo/wordmark-horizontal-white.svg" alt="" style="width:70%" /></div>
   </DoDont>
   <DoDont kind="do" title="On busy imagery, put the monogram on its plate." bg="dark">
-    <div style="display:grid;place-items:center;width:100%;height:7rem;border-radius:8px;background:repeating-conic-gradient(from 20deg,var(--ag-color-rose-500) 0 12deg,var(--ag-color-cyan-500) 12deg 30deg,var(--ag-color-mint-500) 30deg 41deg,var(--ag-color-violet-500) 41deg 60deg)"><img src="/handbook/assets/logo/monogram-gradient-on-dark.svg" alt="" style="width:4.5rem" /></div>
+    <div style="display:grid;place-items:center;width:100%;height:7rem;border-radius:8px;background:repeating-conic-gradient(from 20deg,var(--ag-color-rose-500) 0 12deg,var(--ag-color-cyan-500) 12deg 30deg,var(--ag-color-mint-500) 30deg 41deg,var(--ag-color-green-500) 41deg 60deg)"><img src="/handbook/assets/logo/monogram-gradient-on-dark.svg" alt="" style="width:4.5rem" /></div>
   </DoDont>
   <DoDont kind="do" title="Use the on-light gradient or mono dark on paper." bg="light">
     <img src="/handbook/assets/logo/wordmark-horizontal-gradient-on-light.svg" alt="" style="width:80%" />

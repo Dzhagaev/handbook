@@ -3,17 +3,17 @@
     "$type": "shadow",
     "glow-sm": {
       "$value": {
-        "color": "#6c63ff2e",
+        "color": "#1faa722e",
         "offsetX": "0px",
         "offsetY": "0px",
         "blur": "24px",
         "spread": "0px"
       },
-      "$description": "Small violet glow (α .18)."
+      "$description": "Small green glow (α .18)."
     },
     "glow-md": {
       "$value": {
-        "color": "#6c63ff40",
+        "color": "#1faa7240",
         "offsetX": "0px",
         "offsetY": "0px",
         "blur": "60px",

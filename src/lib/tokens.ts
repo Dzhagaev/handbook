@@ -44,5 +44,5 @@ export function ratio(a: string, b: string) {
 }
 /** Pick the more legible label colour for a solid swatch. */
 export function onColor(hex: string) {
-  return ratio(hex, '#ffffff') >= ratio(hex, '#0b1020') ? '#ffffff' : '#0b1020';
+  return ratio(hex, '#ffffff') >= ratio(hex, '#08110d') ? '#ffffff' : '#08110d';
 }

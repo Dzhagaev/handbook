@@ -76,7 +76,7 @@
         }
       },
       "link": {
-        "$value": "{color.violet.300}",
+        "$value": "{color.mint.300}",
         "$description": "Inline links.",
         "$extensions": {
           "life.albertgreen": {
@@ -93,7 +93,7 @@
         }
       },
       "signal": {
-        "$value": "{color.cyan.500}",
+        "$value": "{color.mint.500}",
         "$description": "Eyebrows, labels, terminal prompts.",
         "$extensions": {
           "life.albertgreen": {
@@ -161,7 +161,7 @@
         }
       },
       "on-action": {
-        "$value": "{color.ink.0}",
+        "$value": "{color.ink.950}",
         "$description": "Text on the primary action fill.",
         "$extensions": {
           "life.albertgreen": {
@@ -182,15 +182,15 @@
     },
     "border": {
       "subtle": {
-        "$value": "{color.alpha.violet-200}",
+        "$value": "{color.alpha.green-200}",
         "$description": "Decorative dividers and card outlines (non-essential)."
       },
       "strong": {
-        "$value": "{color.alpha.violet-420}",
+        "$value": "{color.alpha.green-420}",
         "$description": "Hover outlines, secondary button."
       },
       "control": {
-        "$value": "{color.violet.600}",
+        "$value": "{color.green.500}",
         "$description": "Boundaries of form controls — must meet 3:1.",
         "$extensions": {
           "life.albertgreen": {
@@ -205,7 +205,7 @@
         }
       },
       "focus": {
-        "$value": "{color.cyan.500}",
+        "$value": "{color.mint.400}",
         "$description": "Focus ring.",
         "$extensions": {
           "life.albertgreen": {
@@ -225,15 +225,15 @@
     "action": {
       "primary": {
         "bg": {
-          "$value": "{color.violet.600}",
+          "$value": "{color.mint.500}",
           "$description": "Primary button fill."
         },
         "bg-hover": {
-          "$value": "{color.violet.700}",
-          "$description": "Primary hover fill (+ glow). Changed from violet.500 — white on 500 is 4.32:1."
+          "$value": "{color.mint.300}",
+          "$description": "Primary hover fill (+ glow). Changed from green.500 — white on 500 is 4.32:1."
         },
         "border": {
-          "$value": "{color.violet.500}",
+          "$value": "{color.mint.500}",
           "$description": "Primary button outline."
         }
       },
@@ -266,11 +266,11 @@
       }
     },
     "selection": {
-      "$value": "#6c63ff73",
+      "$value": "#2dffb340",
       "$description": "Text selection."
     },
     "grid": {
-      "$value": "{color.alpha.violet-045}",
+      "$value": "{color.alpha.green-045}",
       "$description": "Blueprint grid lines."
     }
   },

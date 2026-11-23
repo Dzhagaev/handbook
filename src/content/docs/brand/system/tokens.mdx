@@ -12,14 +12,14 @@ Design tokens are the single source of truth for every value in this system. The
 
 | Layer | Example | Rule |
 | --- | --- | --- |
-| **Primitive** | `color.violet.500` = `#6c63ff` | Raw values. Never used directly by UI. |
+| **Primitive** | `color.green.500` = `#1faa72` | Raw values. Never used directly by UI. |
 | **Semantic** | `color.text.secondary` → `{color.ink.400}` | Meaning. Has a dark and a light value. Use these. |
 | **Component** | `button.primary-bg` → `{color.action.primary.bg}` | Scoped to one component. Follows the theme automatically. |
 
 <FileTree>
 - tokens
   - primitive
-    - color.tokens.json ink, violet, cyan, rose, mint, danger, alpha, gradients
+    - color.tokens.json ink, green, mint, cyan, rose, danger, alpha, gradients
     - typography.tokens.json families, weights, sizes, line heights, tracking
     - space.tokens.json
     - shape.tokens.json radius, border width
@@ -97,17 +97,17 @@ Component tokens are re-declared inside every theme block, so `var()` aliases re
   // Semantic and component variables point to CSS custom properties (theme-aware).
   background: $ag-color-bg-card;
   // Primitives are raw values — handy for maths and color functions.
-  border: 1px solid rgba($ag-color-violet-500, 0.2);
+  border: 1px solid rgba($ag-color-green-500, 0.2);
 }
 // Resolved theme maps for build-time use: $ag-dark, $ag-light
 ```
   </TabItem>
   <TabItem label="JavaScript">
 ```js
-import { tokens, lightTokens, cssVar, agColorViolet500 } from './dist/tokens.js';
+import { tokens, lightTokens, cssVar, agColorGreen500 } from './dist/tokens.js';
 
-tokens['ag-color-text-signal'];   // '#00d4ff'
-lightTokens['ag-color-text-signal']; // '#00677f'
+tokens['ag-color-text-signal'];   // '#2dffb3'
+lightTokens['ag-color-text-signal']; // '#0c5c3d'
 cssVar('color-bg-canvas');        // 'var(--ag-color-bg-canvas)'
 ```
   </TabItem>
@@ -131,7 +131,7 @@ export default {
 ```json
 {
   "ag-color-text-secondary": {
-    "value": "#878992",
+    "value": "#84918b",
     "type": "color",
     "path": "color.text.secondary",
     "layer": "semantic",

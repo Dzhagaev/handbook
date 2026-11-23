@@ -11,7 +11,7 @@ import Preview from '~/components/docs/Preview.astro';
 import DoDont from '~/components/docs/DoDont.astro';
 import DoDontGrid from '~/components/docs/DoDontGrid.astro';
 
-У айдентики два знака: **wordmark** `ALBERT GREEN.` и **монограмма** `AG.`. Оба набраны Bebas Neue и оба заканчиваются точкой цвета Signal Cyan — подписью бренда. «Точка — значит готово»: инструкция, которая скомпилировалась.
+У айдентики два знака: **wordmark** `ALBERT GREEN.` и **монограмма** `AG.`. Оба набраны Bebas Neue и оба заканчиваются точкой цвета Signature Mint — подписью бренда. «Точка — значит готово»: инструкция, которая скомпилировалась.
 
 Все файлы логотипа — **SVG с кривыми**, сгенерированные из self-hosted Bebas Neue с кернингом через HarfBuzz (`npm run logos`). Они выглядят одинаково без установленных шрифтов. Никогда не набирайте логотип живым текстом.
 
@@ -26,7 +26,7 @@ import DoDontGrid from '~/components/docs/DoDontGrid.astro';
 
 - **Горизонтальный** (в одну строку) — по умолчанию.
 - **В две строки** (интерлиньяж .86 — как в hero на albertgreen.life) — для квадратных и узких мест: шапки профилей, постеры, рамка портрета.
-- Градиент — **фирменный** (`--ag-gradient-signature`, 120°, `#ffffff → #d9d6ff → #6c63ff → #00d4ff`) на всю композицию. Точка всегда сплошная Signal Cyan `#00d4ff` и в градиент не входит.
+- Градиент — **фирменный** (`--ag-gradient-signature`, 120°, `#ffffff → #d4ffec → #2dffb3 → #1faa72`) на всю композицию. Точка всегда сплошная: Signature Mint `#2dffb3` на тёмном и `green.700` `#10744d` на светлом — и в градиент не входит.
 
 ## Монограмма
 
@@ -34,12 +34,12 @@ import DoDontGrid from '~/components/docs/DoDontGrid.astro';
 
 <Grid min="13rem">
   <LogoTile file="monogram-gradient-on-dark" label="Монограмма — цвет" bg="dark" width="7rem" png="monogram-512" />
-  <LogoTile file="monogram-white" label="Монограмма — белая" bg="violet" width="7rem" png="monogram-white-512" />
+  <LogoTile file="monogram-white" label="Монограмма — белая" bg="green" width="7rem" png="monogram-white-512" />
   <LogoTile file="monogram-dark" label="Монограмма — тёмная" bg="light" width="7rem" png="monogram-dark-512" />
   <LogoTile file="favicon-16" label="Фавикон 16 px (без точки)" bg="dark" width="4rem" png="favicon-16" />
 </Grid>
 
-Цветная монограмма стоит на **плашке**: `--ag-color-ink-875` (`#070c1c`), обводка 2 px Electric Indigo с прозрачностью 70 % и скругление **22 %** стороны (14 px на плитке 64 px, `--ag-radius-plate`).
+Цветная монограмма стоит на **плашке**: `--ag-color-ink-875` (`#07100c`), обводка 2 px зелёным `#3fc48b` с прозрачностью 70 % и скругление **22 %** стороны (14 px на плитке 64 px, `--ag-radius-plate`).
 
 <Aside type="note" title="Одно исключение: 16 px">
 На 16 px точка превращается в шум, поэтому фавикон — `AG` без точки. Это единственное место, где точку можно убрать. Все знаки **от 32 px** (включая знак в почтовой подписи, который сейчас `AG`) — с точкой: `AG.`.
@@ -78,16 +78,16 @@ import DoDontGrid from '~/components/docs/DoDontGrid.astro';
 
 <Grid min="20rem">
   <LogoTile file="wordmark-horizontal-gradient-on-dark" label="Градиент — тёмные фоны (основная)" bg="dark" png="wordmark-horizontal-gradient-on-dark@2x" />
-  <LogoTile file="wordmark-horizontal-gradient-on-light" label="Индиго → циан — светлые фоны" bg="light" png="wordmark-horizontal-gradient-on-light@2x" />
-  <LogoTile file="wordmark-horizontal-white" label="Белая — фото, цветные плашки" bg="violet" png="wordmark-horizontal-white@2x" />
-  <LogoTile file="wordmark-horizontal-dark" label="Тёмная #0b1020 — бумага, печать" bg="paper" png="wordmark-horizontal-dark@2x" />
+  <LogoTile file="wordmark-horizontal-gradient-on-light" label="Зелёный градиент — светлые фоны" bg="light" png="wordmark-horizontal-gradient-on-light@2x" />
+  <LogoTile file="wordmark-horizontal-white" label="Белая — фото, цветные плашки" bg="green" png="wordmark-horizontal-white@2x" />
+  <LogoTile file="wordmark-horizontal-dark" label="Тёмная #08110d — бумага, печать" bg="paper" png="wordmark-horizontal-dark@2x" />
 </Grid>
 
 | Фон | Версия | Почему |
 | --- | --- | --- |
-| Глубокий космос `#020409` – `#0b1222` | Фирменный градиент | Белому началу градиента нужен тёмный фон. |
-| Белый / бумага | Градиент `on-light` (`violet.600 → cyan.700`) или моно тёмная | Фирменный градиент начинается с белого и пропадает на бумаге. |
-| Фото, фирменный фиолетовый, пёстрые фоны | Моно белая, на пёстром — на плашке | Градиенты спорят с изображением. |
+| Ночной лес `#020604` – `#0b1411` | Фирменный градиент | Белому началу градиента нужен тёмный фон. |
+| Белый / бумага | Градиент `on-light` (`green.800 → green.600`) или моно тёмная | Фирменный градиент начинается с белого и пропадает на бумаге. |
+| Фото, фирменный зелёный, пёстрые фоны | Моно белая, на пёстром — на плашке | Градиенты спорят с изображением. |
 | Печать в одну краску, тиснение, лазер | Моно тёмная или моно белая | В однокрасочных процессах градиентов нет. |
 
 ## Ошибки
@@ -109,10 +109,10 @@ import DoDontGrid from '~/components/docs/DoDontGrid.astro';
     <img src="/handbook/assets/logo/wordmark-horizontal-gradient-on-dark.svg" alt="" style="width:80%;filter:drop-shadow(4px 4px 0 var(--ag-color-rose-500)) drop-shadow(-2px -2px 0 var(--ag-color-mint-500))" />
   </DoDont>
   <DoDont kind="dont" title="Ставить знак на пёстрое фото без плашки." bg="dark">
-    <div style="display:grid;place-items:center;width:100%;height:7rem;border-radius:8px;background:repeating-conic-gradient(from 20deg,var(--ag-color-rose-500) 0 12deg,var(--ag-color-cyan-500) 12deg 30deg,var(--ag-color-mint-500) 30deg 41deg,var(--ag-color-violet-500) 41deg 60deg)"><img src="/handbook/assets/logo/wordmark-horizontal-white.svg" alt="" style="width:70%" /></div>
+    <div style="display:grid;place-items:center;width:100%;height:7rem;border-radius:8px;background:repeating-conic-gradient(from 20deg,var(--ag-color-rose-500) 0 12deg,var(--ag-color-cyan-500) 12deg 30deg,var(--ag-color-mint-500) 30deg 41deg,var(--ag-color-green-500) 41deg 60deg)"><img src="/handbook/assets/logo/wordmark-horizontal-white.svg" alt="" style="width:70%" /></div>
   </DoDont>
   <DoDont kind="do" title="На пёстром фоне — монограмма на своей плашке." bg="dark">
-    <div style="display:grid;place-items:center;width:100%;height:7rem;border-radius:8px;background:repeating-conic-gradient(from 20deg,var(--ag-color-rose-500) 0 12deg,var(--ag-color-cyan-500) 12deg 30deg,var(--ag-color-mint-500) 30deg 41deg,var(--ag-color-violet-500) 41deg 60deg)"><img src="/handbook/assets/logo/monogram-gradient-on-dark.svg" alt="" style="width:4.5rem" /></div>
+    <div style="display:grid;place-items:center;width:100%;height:7rem;border-radius:8px;background:repeating-conic-gradient(from 20deg,var(--ag-color-rose-500) 0 12deg,var(--ag-color-cyan-500) 12deg 30deg,var(--ag-color-mint-500) 30deg 41deg,var(--ag-color-green-500) 41deg 60deg)"><img src="/handbook/assets/logo/monogram-gradient-on-dark.svg" alt="" style="width:4.5rem" /></div>
   </DoDont>
   <DoDont kind="do" title="На бумаге — градиент on-light или моно тёмная." bg="light">
     <img src="/handbook/assets/logo/wordmark-horizontal-gradient-on-light.svg" alt="" style="width:80%" />

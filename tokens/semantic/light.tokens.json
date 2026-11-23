@@ -77,7 +77,7 @@
         }
       },
       "link": {
-        "$value": "{color.violet.700}",
+        "$value": "{color.green.700}",
         "$description": "Inline links.",
         "$extensions": {
           "life.albertgreen": {
@@ -94,7 +94,7 @@
         }
       },
       "signal": {
-        "$value": "{color.cyan.800}",
+        "$value": "{color.green.800}",
         "$description": "Eyebrows, labels, terminal prompts.",
         "$extensions": {
           "life.albertgreen": {
@@ -186,7 +186,7 @@
         "$description": "Decorative dividers and card outlines (non-essential)."
       },
       "strong": {
-        "$value": "{color.violet.200}",
+        "$value": "{color.green.200}",
         "$description": "Hover outlines, secondary button."
       },
       "control": {
@@ -205,7 +205,7 @@
         }
       },
       "focus": {
-        "$value": "{color.cyan.700}",
+        "$value": "{color.green.700}",
         "$description": "Focus ring.",
         "$extensions": {
           "life.albertgreen": {
@@ -225,15 +225,15 @@
     "action": {
       "primary": {
         "bg": {
-          "$value": "{color.violet.600}",
+          "$value": "{color.green.700}",
           "$description": "Primary button fill."
         },
         "bg-hover": {
-          "$value": "{color.violet.700}",
-          "$description": "Primary hover fill (+ glow). Changed from violet.500 — white on 500 is 4.32:1."
+          "$value": "{color.green.800}",
+          "$description": "Primary hover fill (+ glow). Changed from green.500 — white on 500 is 4.32:1."
         },
         "border": {
-          "$value": "{color.violet.600}",
+          "$value": "{color.green.700}",
           "$description": "Primary button outline."
         }
       },
@@ -243,7 +243,7 @@
           "$description": "Transparent."
         },
         "bg-hover": {
-          "$value": "{color.violet.50}",
+          "$value": "{color.green.50}",
           "$description": "Secondary hover fill."
         }
       }
@@ -266,11 +266,11 @@
       }
     },
     "selection": {
-      "$value": "#6c63ff40",
+      "$value": "#1faa7240",
       "$description": "Text selection."
     },
     "grid": {
-      "$value": "{color.alpha.violet-045}",
+      "$value": "{color.alpha.green-045}",
       "$description": "Blueprint grid lines."
     }
   },

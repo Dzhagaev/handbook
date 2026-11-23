@@ -25,14 +25,14 @@ FONT = ROOT / "src/assets/fonts/bebasneue-400-latin.woff2"
 OUT = ROOT / "public/assets/logo"
 
 # Brand values (mirrors tokens/primitive/color.tokens.json)
-SIGNATURE = [("0", "#ffffff"), ("0.22", "#d9d6ff"), ("0.6", "#6c63ff"), ("1", "#00d4ff")]
-ON_LIGHT = [("0", "#5a50f0"), ("1", "#0088a8")]  # violet.600 -> cyan.700
-CYAN = "#00d4ff"
-CYAN_ON_LIGHT = "#0088a8"
+SIGNATURE = [("0", "#ffffff"), ("0.22", "#d4ffec"), ("0.6", "#2dffb3"), ("1", "#1faa72")]
+ON_LIGHT = [("0", "#0c5c3d"), ("1", "#168f5f")]  # green.800 -> green.600
+CYAN = "#2dffb3"
+CYAN_ON_LIGHT = "#10744d"
 WHITE = "#ffffff"
-DARK = "#0b1020"  # ink.text-light
-PLATE = "#070c1c"  # ink.875
-PLATE_STROKE = "#6c63ff"
+DARK = "#08110d"  # ink.text-light
+PLATE = "#07100c"  # ink.875
+PLATE_STROKE = "#3fc48b"
 
 TRACKING = 5  # .005em in 1000 UPM, same as display.xl
 LINE = 860  # line-height .86em for the stacked lockup

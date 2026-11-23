@@ -22,9 +22,9 @@
   --sl-color-gray-6: var(--ag-color-ink-800);
   --sl-color-black: var(--ag-color-ink-950);
 
-  --sl-color-accent-low: var(--ag-color-violet-950);
-  --sl-color-accent: var(--ag-color-violet-600);
-  --sl-color-accent-high: var(--ag-color-violet-200);
+  --sl-color-accent-low: var(--ag-color-green-950);
+  --sl-color-accent: var(--ag-color-green-600);
+  --sl-color-accent-high: var(--ag-color-green-200);
   --sl-color-text: var(--ag-color-text-primary);
   --sl-color-text-accent: var(--ag-color-text-link);
   --sl-color-text-invert: var(--ag-color-text-on-action);
@@ -33,7 +33,7 @@
   --sl-color-bg-sidebar: var(--ag-color-bg-canvas);
   --sl-color-bg-inline-code: var(--ag-color-bg-raised);
   --sl-color-bg-accent: var(--ag-color-action-primary-bg);
-  --sl-color-hairline-light: var(--ag-color-alpha-violet-420);
+  --sl-color-hairline-light: var(--ag-color-alpha-green-420);
   --sl-color-hairline: var(--ag-color-border-subtle);
   --sl-color-hairline-shade: var(--ag-color-ink-950);
   --sl-color-backdrop-overlay: color-mix(in srgb, var(--ag-color-ink-950) 78%, transparent);
@@ -41,9 +41,9 @@
   --sl-color-blue: var(--ag-color-cyan-500);
   --sl-color-blue-low: color-mix(in srgb, var(--ag-color-cyan-950) 70%, var(--ag-color-ink-950));
   --sl-color-blue-high: var(--ag-color-cyan-200);
-  --sl-color-purple: var(--ag-color-violet-400);
-  --sl-color-purple-low: color-mix(in srgb, var(--ag-color-violet-950) 80%, var(--ag-color-ink-950));
-  --sl-color-purple-high: var(--ag-color-violet-200);
+  --sl-color-purple: var(--ag-color-green-400);
+  --sl-color-purple-low: color-mix(in srgb, var(--ag-color-green-950) 80%, var(--ag-color-ink-950));
+  --sl-color-purple-high: var(--ag-color-green-200);
   --sl-color-orange: var(--ag-color-rose-400);
   --sl-color-orange-low: color-mix(in srgb, var(--ag-color-rose-950) 70%, var(--ag-color-ink-950));
   --sl-color-orange-high: var(--ag-color-rose-200);
@@ -66,9 +66,9 @@
   --sl-color-gray-7: var(--ag-color-ink-25);
   --sl-color-black: var(--ag-color-ink-0);
 
-  --sl-color-accent-low: var(--ag-color-violet-50);
-  --sl-color-accent: var(--ag-color-violet-600);
-  --sl-color-accent-high: var(--ag-color-violet-800);
+  --sl-color-accent-low: var(--ag-color-green-50);
+  --sl-color-accent: var(--ag-color-green-600);
+  --sl-color-accent-high: var(--ag-color-green-800);
   --sl-color-text-accent: var(--ag-color-text-link);
   --sl-color-bg-nav: color-mix(in srgb, var(--ag-color-bg-canvas) 88%, transparent);
   --sl-color-bg-sidebar: var(--ag-color-bg-surface);
@@ -80,9 +80,9 @@
   --sl-color-blue: var(--ag-color-cyan-700);
   --sl-color-blue-low: var(--ag-color-cyan-50);
   --sl-color-blue-high: var(--ag-color-cyan-900);
-  --sl-color-purple: var(--ag-color-violet-600);
-  --sl-color-purple-low: var(--ag-color-violet-50);
-  --sl-color-purple-high: var(--ag-color-violet-800);
+  --sl-color-purple: var(--ag-color-green-600);
+  --sl-color-purple-low: var(--ag-color-green-50);
+  --sl-color-purple-high: var(--ag-color-green-800);
   --sl-color-orange: var(--ag-color-rose-600);
   --sl-color-orange-low: var(--ag-color-rose-50);
   --sl-color-orange-high: var(--ag-color-rose-800);
@@ -124,7 +124,7 @@ body::before {
 .sidebar-content a[aria-current='page'],
 .sidebar-content a[aria-current='page']:hover,
 .sidebar-content a[aria-current='page']:focus {
-  background: var(--ag-color-alpha-violet-200);
+  background: var(--ag-color-alpha-green-200);
   color: var(--ag-color-text-primary);
   font-weight: var(--ag-font-weight-semibold);
   box-shadow: inset 2px 0 0 var(--ag-color-text-signal);
@@ -178,7 +178,7 @@ body::before {
 }
 .sl-markdown-content :is(td, th):not(:where(.not-content *)) { border-color: var(--ag-color-border-subtle); padding: 0.6rem 0.75rem; }
 .sl-markdown-content hr:not(:where(.not-content *)) { border-color: var(--ag-color-border-subtle); }
-.sl-markdown-content blockquote:not(:where(.not-content *)) { border-inline-start-color: var(--ag-color-violet-500); color: var(--ag-color-text-secondary); }
+.sl-markdown-content blockquote:not(:where(.not-content *)) { border-inline-start-color: var(--ag-color-green-500); color: var(--ag-color-text-secondary); }
 
 /* Tables can be wide on phones: let them scroll inside their own box. */
 @media (max-width: 50rem) {
@@ -297,7 +297,7 @@ site-search button[data-open-modal] { border-color: var(--ag-color-border-subtle
 .doc-logo__stage[data-bg='plate'] { background: var(--ag-color-ink-875); }
 .doc-logo__stage[data-bg='light'] { background: var(--ag-color-ink-0); }
 .doc-logo__stage[data-bg='paper'] { background: var(--ag-color-ink-25); }
-.doc-logo__stage[data-bg='violet'] { background: var(--ag-color-violet-700); }
+.doc-logo__stage[data-bg='green'] { background: var(--ag-color-green-700); }
 .doc-logo__meta { display: flex; justify-content: space-between; align-items: center; gap: var(--ag-space-8); flex-wrap: wrap; padding: var(--ag-space-12) var(--ag-space-16); border-top: 1px solid var(--ag-color-border-subtle); background: var(--ag-color-bg-surface); font-size: 0.85rem; }
 .doc-logo__meta span { color: var(--ag-color-text-primary); font-weight: var(--ag-font-weight-medium); }
 .doc-logo__meta nav { display: flex; gap: var(--ag-space-12); font-family: var(--ag-font-family-mono); font-size: var(--ag-font-size-caption); letter-spacing: 0.08em; text-transform: uppercase; }
@@ -313,7 +313,7 @@ site-search button[data-open-modal] { border-color: var(--ag-color-border-subtle
 
 /* Starlight cards: one icon color, brand surfaces */
 .card { border-color: var(--ag-color-border-subtle); background: var(--ag-color-bg-card); border-radius: var(--ag-radius-lg); }
-.card .icon { color: var(--ag-color-text-signal) !important; border-color: var(--ag-color-border-strong) !important; background: var(--ag-color-alpha-violet-100) !important; border-radius: var(--ag-radius-md); }
+.card .icon { color: var(--ag-color-text-signal) !important; border-color: var(--ag-color-border-strong) !important; background: var(--ag-color-alpha-green-100) !important; border-radius: var(--ag-radius-md); }
 .card .title { font-weight: var(--ag-font-weight-semibold); }
 .sl-link-card { border-color: var(--ag-color-border-subtle); border-radius: var(--ag-radius-lg); background: var(--ag-color-bg-card); box-shadow: none; }
 .sl-link-card:hover { border-color: var(--ag-color-border-strong); background: var(--ag-color-bg-card-hover); }

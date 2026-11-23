@@ -1,6 +1,6 @@
 ---
 title: Button
-description: Primary, secondary, and ghost buttons in mono caps with a cyan focus ring.
+description: Primary, secondary, and ghost buttons in mono caps with a mint focus ring.
 ---
 
 import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
@@ -19,7 +19,7 @@ Buttons trigger actions and navigate to the next step. Labels are short verbs in
 
 | Variant | When | Tokens |
 | --- | --- | --- |
-| **Primary** | The one main action in a view (“View work”, “Send message”). One per section. | `button.primary-bg` → `action.primary.bg` (`violet.600`), `button.primary-fg` (white, 5.47:1) |
+| **Primary** | The one main action in a view (“View work”, “Send message”). One per section. | `button.primary-bg` → `action.primary.bg` (`mint.500` on dark, `green.700` on light), `button.primary-fg` (`ink.950` on dark, 15.59:1; white on light, 5.79:1) |
 | **Secondary** | Alternatives next to a primary (“Get in touch”). | Transparent, `button.secondary-border` → `border.strong`, text `text.primary` |
 | **Ghost** | Low-emphasis actions inside content (“See the stack”, “Copy”). | No border, `text.secondary`, hover fill `bg.card-hover` |
 
@@ -57,8 +57,8 @@ Sizes: **md** (default, 44 px tall — a comfortable touch target) and **sm** (3
   <Button variant="ghost" disabled>Disabled</Button>
 </Preview>
 
-- **Hover (primary):** fill darkens to `action.primary.bg-hover` (`violet.700`, 7.01:1) and the signature glow appears. The live site used to lighten to `#6c63ff`, which fails contrast with white text.
-- **Focus:** 2 px Signal Cyan outline, 2 px offset — visible on both themes (≥ 3:1). Shown only for keyboard focus (`:focus-visible`).
+- **Hover (primary):** fill moves to `action.primary.bg-hover` — `mint.300` on dark (16.29:1 with `ink.950`), `green.800` on light (8.03:1 with white) — and the green glow appears. White text never sits on `green.500`: it is 2.98:1 and fails.
+- **Focus:** 2 px `border.focus` outline (`mint.400` on dark, `green.700` on light), 2 px offset — visible on both themes (≥ 3:1). Shown only for keyboard focus (`:focus-visible`).
 - **Disabled:** transparent fill, `border.subtle`, `text.disabled`, `cursor: not-allowed`. Prefer explaining why an action is unavailable over disabling it.
 
 ## Accessibility

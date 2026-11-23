@@ -5,93 +5,91 @@
         "$value": "#ffffff"
       },
       "25": {
-        "$value": "#f7f8fc"
+        "$value": "#f6faf8"
       },
       "50": {
-        "$value": "#eef0f7"
+        "$value": "#edf3f0"
       },
       "100": {
-        "$value": "#e8eaf6"
+        "$value": "#e4ece8"
       },
       "200": {
-        "$value": "#c9ccdd"
+        "$value": "#c5d1cb"
       },
       "300": {
-        "$value": "#a3a5b3"
+        "$value": "#9eaca5"
       },
       "400": {
-        "$value": "#878992"
+        "$value": "#84918b"
       },
       "500": {
-        "$value": "#7e808a"
+        "$value": "#7a8780"
       },
       "600": {
-        "$value": "#4a4d5c"
+        "$value": "#46534d"
       },
       "700": {
-        "$value": "#262b3d"
+        "$value": "#24302b"
       },
       "800": {
-        "$value": "#121a2e"
+        "$value": "#121c18"
       },
       "850": {
-        "$value": "#0b1222"
+        "$value": "#0b1411"
       },
       "875": {
-        "$value": "#070c1c",
+        "$value": "#07100c",
         "$description": "Logo plate / OG background."
       },
       "900": {
-        "$value": "#060c18"
+        "$value": "#050d0a"
       },
       "950": {
-        "$value": "#020409",
-        "$description": "Brand canvas (“deep space”)."
+        "$value": "#020604",
+        "$description": "Brand canvas (“deep forest”)."
       },
       "$type": "color",
-      "$description": "Ink — neutral scale from paper white to deep space. 950 is the brand canvas.",
+      "$description": "Ink — neutral scale from paper white to deep forest. 950 is the brand canvas.",
       "text-light": {
-        "$value": "#0b1020",
+        "$value": "#08110d",
         "$description": "Primary text and monochrome logo on light backgrounds."
       }
     },
-    "violet": {
+    "green": {
       "50": {
-        "$value": "#f0efff"
+        "$value": "#e9faf2"
       },
       "100": {
-        "$value": "#e3e1ff"
+        "$value": "#cdf3e1"
       },
       "200": {
-        "$value": "#c9c5ff"
+        "$value": "#9fe6c5"
       },
       "300": {
-        "$value": "#a7a0ff"
+        "$value": "#6dd6a7"
       },
       "400": {
-        "$value": "#8a82ff"
+        "$value": "#3fc48b"
       },
       "500": {
-        "$value": "#6c63ff",
-        "$description": "Signature Electric Indigo."
+        "$value": "#1faa72",
+        "$description": "Albert Green — the core brand green."
       },
       "600": {
-        "$value": "#5a50f0"
+        "$value": "#168f5f"
       },
       "700": {
-        "$value": "#4a40d6"
+        "$value": "#10744d"
       },
       "800": {
-        "$value": "#3a32ad"
+        "$value": "#0c5c3d"
       },
       "900": {
-        "$value": "#2b2680"
+        "$value": "#08432d"
       },
       "950": {
-        "$value": "#1a1750"
-      },
-      "$type": "color",
-      "$description": "Electric Indigo — primary brand colour. 500 is the signature hue."
+        "$value": "#04281b"
+      }
     },
     "cyan": {
       "50": {
@@ -111,7 +109,7 @@
       },
       "500": {
         "$value": "#00d4ff",
-        "$description": "Signature Signal Cyan. The full stop in the wordmark."
+        "$description": "Signal Cyan — secondary: info callouts and data visualisation only."
       },
       "600": {
         "$value": "#00aed6"
@@ -129,7 +127,7 @@
         "$value": "#002c38"
       },
       "$type": "color",
-      "$description": "Signal Cyan — secondary brand colour: signals, labels, focus, the dot."
+      "$description": "Signal Cyan — secondary: info callouts and data visualisation only."
     },
     "rose": {
       "50": {
@@ -185,7 +183,8 @@
         "$value": "#4dffbd"
       },
       "500": {
-        "$value": "#2dffb3"
+        "$value": "#2dffb3",
+        "$description": "Signature Mint — the full stop in the wordmark, signals, primary action on dark. Also status “online”."
       },
       "600": {
         "$value": "#14d995"
@@ -203,7 +202,7 @@
         "$value": "#033324"
       },
       "$type": "color",
-      "$description": "Status Mint — status and success only."
+      "$description": "Signature Mint — the brand signal: the full stop, eyebrows, focus on dark, primary action on dark, status."
     },
     "danger": {
       "400": {
@@ -220,24 +219,24 @@
     "alpha": {
       "$type": "color",
       "$description": "Translucent tints. Hex-8 notation (#RRGGBBAA).",
-      "violet-045": {
-        "$value": "#6c63ff0b",
+      "green-045": {
+        "$value": "#3fc48b0b",
         "$description": "Blueprint grid lines (α .045)."
       },
-      "violet-100": {
-        "$value": "#6c63ff1a",
+      "green-100": {
+        "$value": "#3fc48b1a",
         "$description": "Hairline dividers (α .10)."
       },
-      "violet-200": {
-        "$value": "#6c63ff33",
+      "green-200": {
+        "$value": "#3fc48b33",
         "$description": "Subtle border (α .20)."
       },
-      "violet-420": {
-        "$value": "#6c63ff6b",
+      "green-420": {
+        "$value": "#3fc48b6b",
         "$description": "Strong border (α .42)."
       },
-      "violet-700": {
-        "$value": "#6c63ffb3",
+      "green-700": {
+        "$value": "#3fc48bb3",
         "$description": "Logo plate stroke (α .70)."
       },
       "white-035": {
@@ -253,7 +252,7 @@
         "$description": "Card drop shadow (α .50)."
       },
       "ink-180": {
-        "$value": "#0b10202e",
+        "$value": "#08110d2e",
         "$description": "Card drop shadow on light (α .18)."
       }
     }
@@ -268,15 +267,15 @@
           "position": 0
         },
         {
-          "color": "#d9d6ff",
+          "color": "#d4ffec",
           "position": 0.22
         },
         {
-          "color": "{color.violet.500}",
+          "color": "{color.mint.500}",
           "position": 0.6
         },
         {
-          "color": "{color.cyan.500}",
+          "color": "{color.green.500}",
           "position": 1
         }
       ],
@@ -290,11 +289,11 @@
       "$description": "Wordmark gradient for light backgrounds (the white end of the signature gradient disappears on paper).",
       "$value": [
         {
-          "color": "{color.violet.600}",
+          "color": "{color.green.800}",
           "position": 0
         },
         {
-          "color": "{color.cyan.700}",
+          "color": "{color.green.600}",
           "position": 1
         }
       ],
@@ -308,11 +307,11 @@
       "$description": "Accent bar — e-mail banner underline, progress, card top edge.",
       "$value": [
         {
-          "color": "{color.violet.500}",
+          "color": "{color.mint.500}",
           "position": 0
         },
         {
-          "color": "{color.cyan.500}",
+          "color": "{color.green.500}",
           "position": 1
         }
       ],
@@ -326,11 +325,11 @@
       "$description": "Short diagonal accent — highlighted words in headings, stat numbers.",
       "$value": [
         {
-          "color": "{color.violet.500}",
+          "color": "{color.mint.400}",
           "position": 0
         },
         {
-          "color": "{color.cyan.500}",
+          "color": "{color.green.400}",
           "position": 1
         }
       ],

@@ -16,14 +16,14 @@ const { file, height = 72, label = '2 × dot' } = Astro.props;
   .cs { display: grid; place-items: center; padding: 1.5rem 0.5rem; overflow: hidden; }
   .cs-zone {
     position: relative; padding: calc(var(--h) * 0.3);
-    outline: 1px dashed var(--ag-color-cyan-500); outline-offset: 0;
+    outline: 1px dashed var(--ag-color-mint-500); outline-offset: 0;
     background:
       linear-gradient(var(--ag-color-ink-950), var(--ag-color-ink-950)) content-box,
-      repeating-linear-gradient(45deg, var(--ag-color-alpha-violet-200) 0 2px, transparent 2px 8px);
+      repeating-linear-gradient(45deg, var(--ag-color-alpha-green-200) 0 2px, transparent 2px 8px);
     max-width: 100%;
   }
-  .cs-zone img { display: block; max-width: 100%; width: auto; outline: 1px solid var(--ag-color-alpha-violet-420); }
-  .cs-x { position: absolute; font-family: var(--ag-font-family-mono); font-size: 0.62rem; letter-spacing: 0.06em; color: var(--ag-color-cyan-500); white-space: nowrap; }
+  .cs-zone img { display: block; max-width: 100%; width: auto; outline: 1px solid var(--ag-color-alpha-green-420); }
+  .cs-x { position: absolute; font-family: var(--ag-font-family-mono); font-size: 0.62rem; letter-spacing: 0.06em; color: var(--ag-color-mint-500); white-space: nowrap; }
   .cs-x--top { top: 0.15rem; left: 50%; transform: translateX(-50%); }
   .cs-x--left { left: 0.2rem; top: 50%; transform: rotate(-90deg) translateX(50%); transform-origin: left top; }
 </style>

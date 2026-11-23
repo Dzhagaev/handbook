@@ -23,7 +23,7 @@ const lang = langOf(Astro);
       <Button href={page('/brand/system/tokens/', lang)} variant="secondary">{pick(lang, 'Use the tokens', 'Подключить токены')}</Button>
     </div>
     <div class="hero__meta">
-      <StatusPill state="busy">{pick(lang, 'Draft v1.0 — pending final approval', 'Черновик v1.0 — ждёт финального утверждения')}</StatusPill>
+      <StatusPill state="busy">{pick(lang, 'v3.0 Evergreen — pending final approval', 'v3.0 Evergreen — ждёт финального утверждения')}</StatusPill>
     </div>
   </div>
   <div class="hero__art" aria-hidden="true">
@@ -53,11 +53,11 @@ const lang = langOf(Astro);
   .hero__art { justify-self: center; width: min(100%, 22rem); }
   .frame {
     position: relative; aspect-ratio: 4 / 4.6; border-radius: var(--ag-radius-sm); overflow: hidden;
-    border: 1px solid var(--ag-color-alpha-violet-700);
+    border: 1px solid var(--ag-color-alpha-green-700);
     box-shadow: var(--ag-shadow-glow), var(--ag-shadow-card);
   }
   .net { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .mono { position: absolute; left: 50%; top: 50%; width: 42%; height: auto; transform: translate(-50%, -50%); filter: drop-shadow(0 0 30px var(--ag-color-alpha-violet-420)); }
+  .mono { position: absolute; left: 50%; top: 50%; width: 42%; height: auto; transform: translate(-50%, -50%); filter: drop-shadow(0 0 30px var(--ag-color-alpha-green-420)); }
   .cap { position: absolute; left: 1rem; top: 0.85rem; font-family: var(--ag-font-family-mono); font-size: 0.7rem; color: var(--ag-color-text-secondary); }
   .cap b { color: var(--ag-color-text-signal); font-weight: 400; }
   @media (max-width: 60rem) {

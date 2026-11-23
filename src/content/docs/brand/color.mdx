@@ -1,6 +1,6 @@
 ---
 title: Color
-description: Deep-space neutrals, Electric Indigo, Signal Cyan, Accent Rose, and Status Mint — palettes, semantic roles, contrast, and rules.
+description: Deep-forest neutrals, Albert Green, Signature Mint, Accent Rose, and Signal Cyan for info and data — palettes, semantic roles, contrast, and rules.
 ---
 
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
@@ -11,22 +11,22 @@ import DoDont from '~/components/docs/DoDont.astro';
 import DoDontGrid from '~/components/docs/DoDontGrid.astro';
 import Preview from '~/components/docs/Preview.astro';
 
-The palette is a night sky over a server room: a near-black canvas, one confident primary (**Electric Indigo**), one sharp signal (**Signal Cyan**), and two small accents that only appear when they mean something — **Accent Rose** for emphasis and **Status Mint** for “live.”
+The palette is a forest at night over a server room: a near-black canvas with a green undertone, one confident brand color (**Albert Green**, the surname made literal), one bright signal (**Signature Mint**) for the dot and everything that says “ready,” and two small accents that only appear when they mean something — **Accent Rose** for emphasis and **Signal Cyan** for info callouts and data.
 
-<Aside type="tip" title="Decided 2026-11-22">
-The palette stays **Electric Indigo `#6c63ff` + Signal Cyan `#00d4ff`**. Green does not become a lead brand color despite the surname — Status Mint remains a status-only color.
+<Aside type="tip" title="Decided 2026-11-23">
+Green is now the lead brand color. Brand v3 “Evergreen” makes **Albert Green `#1faa72`** the core color and **Signature Mint `#2dffb3`** the signal. The previous primary is retired, and cyan stays only for info callouts and data visualization. This reverses the 2026-11-22 note that kept green as a status-only color — see the [changelog](/handbook/brand/changelog/).
 </Aside>
 
 ## Proportions
 
-On a typical dark page: **~80 %** ink (canvas, surfaces, text), **~12 %** Electric Indigo (borders, primary action, glow), **~6 %** Signal Cyan (eyebrows, focus, the dot), **≤ 2 %** rose and mint combined.
+On a typical dark page: **~80 %** ink (canvas, surfaces, text), **~12 %** Albert Green (borders, glow, the blueprint grid), **~6 %** Signature Mint (eyebrows, signals, the dot, the primary action), **≤ 2 %** rose and cyan combined.
 
-<div class="not-content" style="display:flex;height:2.75rem;border-radius:var(--ag-radius-md);overflow:hidden;border:1px solid var(--ag-color-border-subtle);margin-block:1.5rem" role="img" aria-label="Proportion bar: 80% ink, 12% indigo, 6% cyan, 1% rose, 1% mint">
+<div class="not-content" style="display:flex;height:2.75rem;border-radius:var(--ag-radius-md);overflow:hidden;border:1px solid var(--ag-color-border-subtle);margin-block:1.5rem" role="img" aria-label="Proportion bar: 80% ink, 12% green, 6% mint, 1% rose, 1% cyan">
   <span style="flex:80;background:var(--ag-color-ink-950)"></span>
-  <span style="flex:12;background:var(--ag-color-violet-500)"></span>
-  <span style="flex:6;background:var(--ag-color-cyan-500)"></span>
+  <span style="flex:12;background:var(--ag-color-green-500)"></span>
+  <span style="flex:6;background:var(--ag-color-mint-500)"></span>
   <span style="flex:1;background:var(--ag-color-rose-500)"></span>
-  <span style="flex:1;background:var(--ag-color-mint-500)"></span>
+  <span style="flex:1;background:var(--ag-color-cyan-500)"></span>
 </div>
 
 ## Signature gradient
@@ -39,9 +39,10 @@ On a typical dark page: **~80 %** ink (canvas, surfaces, text), **~12 %** Electr
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `gradient.signature` | 120°, `#ffffff 0%` → `#d9d6ff 22%` → `#6c63ff 60%` → `#00d4ff 100%` | Wordmark and hero name, dark only |
-| `gradient.on-light` | 120°, `violet.600` → `cyan.700` | Wordmark and highlights on light backgrounds |
-| `gradient.bar` | 90°, `violet.500` → `cyan.500` | Accent rule under the e-mail banner, card top edge, progress |
+| `gradient.signature` | 120°, `#ffffff 0%` → `#d4ffec 22%` → `mint.500` `#2dffb3 60%` → `green.500` `#1faa72 100%` | Wordmark and hero name, dark only |
+| `gradient.on-light` | 120°, `green.800` → `green.600` | Wordmark and highlights on light backgrounds |
+| `gradient.bar` | 90°, `mint.500` → `green.500` | Accent rule under the e-mail banner, card top edge, progress |
+| `gradient.accent` | `mint.400` → `green.400` | The one highlighted word in a display heading |
 
 Gradients are for **type and thin rules**. Never fill a button, a card, or a page background with them.
 
@@ -49,11 +50,11 @@ Gradients are for **type and thin rules**. Never fill a button, a card, or a pag
 
 Raw values. Product UI never references these directly — it uses the semantic roles below. Each swatch shows its hex and its best contrast against white or the canvas.
 
-<Palette scale="ink" title="Ink" description="Neutrals from paper to deep space. 950 is the canvas." keyStep="950" />
-<Palette scale="violet" title="Electric Indigo" description="Primary. Borders, primary action, glow, links." />
-<Palette scale="cyan" title="Signal Cyan" description="Secondary. Eyebrows, signals, focus, the dot." />
+<Palette scale="ink" title="Ink" description="Green-tinted graphite from paper to deep forest. 950 is the canvas." keyStep="950" />
+<Palette scale="green" title="Albert Green" description="Lead brand color. Borders, glow, the grid; the primary action and links on light." keyStep="500" />
+<Palette scale="mint" title="Signature Mint" description="The dot, eyebrows and signals, focus and links on dark, the primary action on dark, status “online.”" keyStep="500" />
 <Palette scale="rose" title="Accent Rose" description="Emphasis only: key phrases, the ♥." />
-<Palette scale="mint" title="Status Mint" description="Status and success only." />
+<Palette scale="cyan" title="Signal Cyan — info and data only" description="Info callouts and data visualization. Not a brand signal." />
 <Palette scale="danger" title="Danger" description="Form errors. 400 on dark, 700 on light." keyStep="400" />
 
 ## Semantic roles
@@ -86,27 +87,28 @@ Every text and UI pair is checked against WCAG 2.2 AA by `npm run contrast` on e
 </Tabs>
 
 <Aside type="note" title="Changes from the live site">
-- **Dim text** (`rgba(232,234,246,.38)`, 3.0:1) is retired. Its replacement, `text.tertiary` = `ink.500` `#7e808a`, reaches 4.75:1 even on `bg.raised`.
-- **White on `#6c63ff`** is 4.32:1 and fails. Primary buttons now fill with `violet.600` `#5a50f0` (5.47:1); hover darkens to `violet.700` `#4a40d6` (7.01:1) and adds the glow — instead of lightening to `violet.500`.
-- **Light `text.tertiary`** moved from `#6b6e7b` (4.45:1 on `bg.raised`) to `#666975` (≥ 4.8:1 everywhere).
-- **Form control borders** get a dedicated `border.control` (`violet.600` dark, `ink.500` light) — the decorative 20 % indigo border is 1.6:1 and can’t outline an input on its own.
-- **Light `status.online`** uses `mint.800`; `mint.700` dropped to 2.9:1 on `bg.surface`.
+- **Primary action.** White on the core `green.500` is 2.98:1 and fails, so on dark the primary button fills with Signature Mint `mint.500` `#2dffb3` and carries dark `ink.950` text (15.59:1); hover lightens to `mint.300` (16.29:1) and adds the green glow. On light it fills with `green.700` `#10744d` and white text (5.79:1); hover darkens to `green.800` (8.03:1).
+- **Links, signal, focus.** On dark: links `mint.300`, eyebrows and prompts `mint.500`, focus ring `mint.400` (15.87:1 on the canvas). On light: links and focus `green.700`, signal `green.800`.
+- **Dim text** (`rgba(232,234,246,.38)`, 3.0:1) is retired. Its replacement, `text.tertiary` = `ink.500` `#7a8780`, reaches 5.44:1 on the canvas and 5.25:1 on `bg.surface`; on `bg.raised` use `text.secondary`.
+- **Light `text.tertiary`** moved from `#6b6e7b` to `#666975` (≥ 4.8:1 everywhere).
+- **Form control borders** get a dedicated `border.control` (`green.500` on dark, 6.84:1 on the canvas; `ink.500` on light, 3.56–3.75:1) — the decorative 20 % green border is 1.36:1 and can’t outline an input on its own.
+- **Light `status.online`** uses `mint.800` (4.89–5.15:1); `mint.700` drops to 2.91:1 on `bg.surface`.
 </Aside>
 
 ## Do and don’t
 
 <DoDontGrid>
-  <DoDont kind="do" title="Use cyan for small signals: eyebrows, the dot, focus." bg="dark">
+  <DoDont kind="do" title="Use mint for small signals: eyebrows, the dot, focus, one primary action." bg="dark">
     <p class="ag-eyebrow" style="margin:0">Selected work</p>
   </DoDont>
-  <DoDont kind="dont" title="Set paragraphs in cyan or indigo — color is for signals, not reading." bg="dark">
-    <p style="margin:0;color:var(--ag-color-cyan-500);font-size:.9rem;line-height:1.6">I design and build complex systems — high-traffic platforms, fintech and crypto infrastructure, privacy networks.</p>
+  <DoDont kind="dont" title="Set paragraphs in mint — color is for signals, not reading." bg="dark">
+    <p style="margin:0;color:var(--ag-color-mint-500);font-size:.9rem;line-height:1.6">I design and build complex systems — high-traffic platforms, fintech and crypto infrastructure, privacy networks.</p>
   </DoDont>
   <DoDont kind="do" title="Highlight one phrase per block with rose." bg="dark">
     <p style="margin:0;color:var(--ag-color-ink-400);font-size:.95rem;line-height:1.6">From the database schema <em style="font-style:normal;font-weight:600;color:var(--ag-color-rose-500)">to the edge</em>.</p>
   </DoDont>
-  <DoDont kind="dont" title="Use mint for anything but status — it reads as “online.”" bg="dark">
-    <span class="ag-btn" style="--_bg:var(--ag-color-mint-500);--_fg:var(--ag-color-ink-950);--_bd:var(--ag-color-mint-500)">Get in touch</span>
+  <DoDont kind="dont" title="Put white text on brand green or mint — use dark ink on mint, white only on green.700 and darker." bg="dark">
+    <span class="ag-btn" style="--_bg:var(--ag-color-green-500);--_fg:var(--ag-color-ink-0);--_bd:var(--ag-color-green-500)">Get in touch</span>
   </DoDont>
   <DoDont kind="dont" title="Fill large areas with gradients." bg="dark">
     <div style="width:100%;height:5rem;border-radius:12px;background:var(--ag-gradient-signature)"></div>

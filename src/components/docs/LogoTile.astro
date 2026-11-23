@@ -1,7 +1,7 @@
 ---
 import { langOf, pick } from '../../lib/i18n';
 import { withBase } from '../../lib/url';
-interface Props { file: string; label: string; bg?: 'dark' | 'plate' | 'light' | 'paper' | 'violet'; width?: string; png?: string }
+interface Props { file: string; label: string; bg?: 'dark' | 'plate' | 'light' | 'paper' | 'green'; width?: string; png?: string }
 const { file, label, bg = 'dark', width = '80%', png } = Astro.props;
 const lang = langOf(Astro);
 const src = withBase(`/assets/logo/${file}.svg`);

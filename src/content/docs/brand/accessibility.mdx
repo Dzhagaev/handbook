@@ -16,7 +16,7 @@ The target is **WCAG 2.2 Level AA** on every Albert Green property. The brand is
 | --- | --- | --- |
 | Text contrast ≥ 4.5:1 | 1.4.3 | `npm run contrast` fails CI below AA for every semantic text pair, in both themes |
 | UI contrast ≥ 3:1 (control borders, focus, status) | 1.4.11 | Same gate, `non-text` pairs |
-| Visible focus | 2.4.7, 2.4.11 | 2 px cyan ring, 2 px offset, on `:focus-visible` everywhere |
+| Visible focus | 2.4.7, 2.4.11 | 2 px ring (mint on dark, green on light), 2 px offset, on `:focus-visible` everywhere |
 | Target size ≥ 24 px | 2.5.8 | Buttons 44 / 36 px, language segments 44 × 32 px |
 | Reduced motion | 2.3.3 | Every animation token has a reduced-motion rule |
 | Visible labels | 3.3.2 | Form fields require `<label>`; placeholders are never labels |
@@ -48,7 +48,7 @@ Rules that keep the numbers honest:
   <a class="ag-focus-ring" href="#focus" style="color:var(--ag-color-text-link)">Inline link</a>
 </Preview>
 
-- Never remove outlines without a replacement. The ring is `focus-ring.color` (`border.focus`) — cyan on dark (11.6:1), `cyan.700` on light (≥ 3.6:1).
+- Never remove outlines without a replacement. The ring is `focus-ring.color` (`border.focus`) — `mint.400` on dark (15.87:1 on the canvas), `green.700` on light (5.15–5.79:1).
 - Focus order follows reading order. The skip link (“Skip to content”) is the first focusable element on every page.
 - Sticky headers must not cover focused elements — use `scroll-padding-top`.
 
