@@ -10,7 +10,7 @@ import Stat from '~/components/brand/Stat.astro';
 Stats turn claims into evidence. Use them where a number is the argument: about sections, case studies, the hero badge.
 
 <Preview title="Stats" layout="grid">
-  <Stat value="33.8M+" label="registry records synced daily" icon="db" />
+  <Stat value="33.8M+" label="registry records kept in sync daily" icon="db" />
   <Stat value="580+" label="regional subdomains in production" icon="globe" />
   <Stat value="~5M" label="requests served daily" icon="zap" />
   <Stat value="4" label="products live in production" icon="cube" accent />
@@ -36,7 +36,7 @@ Stats are static. On the site they count up when scrolled into view (700 ms, `ea
 
 ## Accessibility
 
-- Value and label are plain text in reading order — the stat makes sense when read aloud (“33.8M+ registry records synced daily”).
+- Value and label are plain text in reading order — the stat makes sense when read aloud (“33.8M+ registry records kept in sync daily”).
 - If you animate the number, keep the final value in the DOM and animate a visual copy, or set `aria-live="off"` so screen readers don’t hear every frame.
 - Icons are decorative.
 
@@ -45,7 +45,7 @@ Stats are static. On the site they count up when scrolled into view (700 ms, `ea
 <Tabs>
   <TabItem label="Astro">
 ```astro
-<Stat value="33.8M+" label="registry records synced daily" icon="db" />
+<Stat value="33.8M+" label="registry records kept in sync daily" icon="db" />
 <Stat value="4" label="products live in production" icon="cube" accent />
 ```
   </TabItem>
@@ -55,7 +55,7 @@ Stats are static. On the site they count up when scrolled into view (700 ms, `ea
   <span class="ag-stat__icon"><!-- svg --></span>
   <div>
     <strong class="ag-stat__value">33.8M+</strong>
-    <span class="ag-stat__label">registry records synced daily</span>
+    <span class="ag-stat__label">registry records kept in sync daily</span>
   </div>
 </div>
 ```

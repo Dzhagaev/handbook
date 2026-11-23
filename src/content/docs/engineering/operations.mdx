@@ -26,9 +26,9 @@ An alert that fires every day trains you to ignore it. Every alert should be act
 Backups exist for one moment: the restore. So they're designed backwards from it.
 
 - **Point-in-time recovery.** PostgreSQL is backed up with **pgBackRest**, continuously enough to restore to just before a mistake — not just to last night.
-- **Encrypted.** Backups are encrypted, so the backup store isn't the easiest way into the data.
-- **Off the box.** A backup on the same server as the database is a copy, not a backup.
-- **Tested.** A backup counts only once it has been restored. Restores are rehearsed, timed, and written down as a runbook.
+- **Encrypted.** Backups are encrypted with AES-256 before they touch disk, so the backup store isn't the easiest way into the data.
+- **Off the box.** A backup on the same server as the database is a copy, not a backup. Mine live on separate disks and are copied every night to another provider, where daily snapshots can't be deleted from the production server.
+- **Tested.** A backup counts only once it has been restored. Integrity is verified weekly, and automated restore drills run every month — from the local and from the off-site copy — each one timed, checked, and alerted on if it fails or doesn't run.
 
 ## Deploys
 
@@ -76,8 +76,8 @@ When something breaks, the order is always the same:
 
 ## What "operated" means in practice
 
-- **24/7 alerting** on every production system.
-- **Encrypted point-in-time backups** with tested restores.
-- **Zero-downtime data loads** on the largest platform — [РОСИНДАСТРИ](/handbook/work/rosindustry/) syncs 33.8M+ records daily without maintenance windows.
-- **Full-disk encryption with network-bound unlock**, so servers reboot unattended and pulled disks are useless.
+- **Alerting around the clock** — 140+ rules, from disk wear to the backup chain.
+- **Encrypted point-in-time backups** with an off-site copy and automated restore drills.
+- **Zero-downtime data loads** on the largest platform — [РОСИНДАСТРИ](/handbook/work/rosindustry/) keeps 33.8M+ registry records current every day without maintenance windows.
+- **Edge-only origins and hardened containers** — non-root, read-only, no capabilities.
 - **Self-hosted email and Matrix**, so alerts and incident communication stay on owned infrastructure.

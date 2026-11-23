@@ -5,7 +5,7 @@ description: How Albert Green designs data models and pipelines for tens of mill
 
 import { Aside } from '@astrojs/starlight/components';
 
-The largest system I run keeps **33.8M+ government registry records** current **every day** while serving **~5M requests a day** — with zero-downtime loads. This page is the method behind that, written as patterns rather than recipes. The details of any one client's system stay with that client.
+The largest system I run keeps **33.8M+ government registry records** current **every day** while serving **3.5M+ requests a day** (peaks above 8M) — with zero-downtime loads. This page is the method behind that, written as patterns rather than recipes. The details of any one client's system stay with that client.
 
 ## Start from the questions, not the tables
 
@@ -70,6 +70,6 @@ The [stack](/handbook/engineering/stack/) includes ClickHouse, Elasticsearch, Ka
 
 ## In practice
 
-- [РОСИНДАСТРИ](/handbook/work/rosindustry/) — daily sync of 33.8M+ registry records, zero-downtime loads, PgBouncer, Celery.
+- [РОСИНДАСТРИ](/handbook/work/rosindustry/) — 33.8M+ registry records kept in sync daily, zero-downtime loads, PgBouncer, Celery.
 - [iNCRYPTO](/handbook/work/incrypto/) — live rates in Redis, orders and balances in PostgreSQL, automated settlement.
 - [Ghostmark](/handbook/work/ghostmark/) — real-time capture with burst absorption and async writes.

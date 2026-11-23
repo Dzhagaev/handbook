@@ -1,27 +1,29 @@
 ---
 title: Private cloud
-description: Case study — the multi-server infrastructure in EU data centers that every product runs on, designed, built, and operated solo. Hidden origins, full-disk encryption with network-bound unlock, 24/7 alerting, encrypted PITR backups.
+description: Case study — the multi-server infrastructure every product runs on, designed, built, and operated solo. Edge-only origins, hardened containers, encrypted point-in-time backups with an immutable off-site copy, automated restore drills, and 140+ alert rules.
 ---
 
 import CaseHeader from '~/components/hub/CaseHeader.astro';
 import ArchDiagram from '~/components/hub/ArchDiagram.astro';
+import Stat from '~/components/brand/Stat.astro';
+import Grid from '~/components/docs/Grid.astro';
 
 <CaseHeader id="private-cloud" />
 
 ## Context
 
-Every product in this handbook runs on infrastructure I designed, built, and operate on my own: **several servers in EU data centers**, with no managed platform in between.
+Every product in this handbook runs on infrastructure I designed, built, and operate on my own, with no managed platform in between: a **main production server in the EU** for the web products and their data, a **dedicated server for messaging and email**, and a small **in-country server in Russia** that keeps personal data where Russian law requires it to live.
 
-That includes the boring parts most teams rent: **self-hosted email and Matrix**, the monitoring stack, the alerting, and the backups. I'm the architect and the only operator, which means I'm also the person the pager wakes up.
+That includes the boring parts most teams rent: **self-hosted email and Matrix**, the monitoring stack, the alerting, and the backups. I'm the architect and the only operator, which means I'm also the person the alerts wake up.
 
 ## The hard part
 
 Running your own infrastructure isn't hard because of any one technology. It's hard because nobody else is there:
 
-- **Every layer is yours** — hardware encryption, hypervisor, containers, routing, TLS, databases, backups, monitoring. A gap anywhere is a gap everywhere.
+- **Every layer is yours** — firewall, containers, routing, TLS, databases, backups, monitoring. A gap anywhere is a gap everywhere.
 - **The attack surface is the whole internet.** A public server is scanned within minutes of going online. The safest origin is one the internet can't reach directly.
-- **Disks leave data centers.** Drives get replaced and servers get decommissioned. Data at rest has to be useless to whoever ends up holding the hardware — without someone typing a passphrase at every reboot.
-- **A backup you haven't restored is a hope, not a backup.** Recovery has to work at 3 a.m., performed by one tired person.
+- **Data outlives hardware.** Drives get replaced and servers get decommissioned; a backup that sits next to the database dies with it.
+- **A backup you haven't restored is a hope, not a backup.** Recovery has to work at 3 a.m., performed by one tired person — so it has to be scripted and rehearsed long before then.
 
 ## Architecture
 
@@ -29,28 +31,59 @@ Running your own infrastructure isn't hard because of any one technology. It's h
   title="Private cloud — layers"
   layers={[
     { kind: 'client', label: 'Internet', nodes: [{ label: 'Users of every product' }], via: 'HTTPS' },
-    { kind: 'edge', label: 'Edge', nodes: [{ label: 'Cloudflare', sub: 'the only public entry point' }], via: 'edge traffic only' },
-    { kind: 'app', label: 'Routing', nodes: [{ label: 'Traefik', sub: 'routing · TLS' }], via: 'containers' },
-    { kind: 'app', label: 'Workloads', nodes: [{ label: 'Docker', sub: 'product services' }, { label: 'KVM', sub: 'isolated virtual machines' }, { label: 'Email · Matrix', sub: 'self-hosted' }], via: 'storage' },
-    { kind: 'data', label: 'Data & disks', nodes: [{ label: 'LUKS', sub: 'full-disk encryption' }, { label: 'Clevis', sub: 'network-bound unlock' }, { label: 'pgBackRest', sub: 'encrypted PITR backups' }], via: 'metrics · alerts' },
-    { kind: 'ops', label: 'Observability', nodes: [{ label: 'Prometheus', sub: 'metrics' }, { label: 'Grafana', sub: 'dashboards' }, { label: 'Alertmanager', sub: '24/7 alerts' }] },
+    { kind: 'edge', label: 'Edge', nodes: [{ label: 'Cloudflare', sub: 'the only way in to web origins' }], via: 'edge traffic only' },
+    { kind: 'app', label: 'Routing', nodes: [{ label: 'Traefik', sub: 'routing · TLS · security headers' }], via: 'isolated networks' },
+    { kind: 'app', label: 'Workloads', nodes: [{ label: 'Hardened containers', sub: 'non-root · read-only · no capabilities' }, { label: 'KVM', sub: 'isolated virtual machines' }, { label: 'Email · Matrix', sub: 'self-hosted' }], via: 'pooled connections' },
+    { kind: 'data', label: 'Data', nodes: [{ label: 'PostgreSQL', sub: 'PgBouncer pooling · TLS' }, { label: 'Redis', sub: 'per-project · ACL' }, { label: 'pgBackRest', sub: 'encrypted PITR · off-site copy' }], via: 'metrics · alerts' },
+    { kind: 'ops', label: 'Observability', nodes: [{ label: 'Prometheus', sub: '140+ alert rules' }, { label: 'Grafana', sub: 'dashboards' }, { label: 'Alertmanager', sub: 'alerts around the clock' }] },
   ]}
-  caption="Simplified. Several servers in EU data centers, all on Linux. Providers, server names, addresses, ports, and network layout are intentionally left out."
+  caption="Simplified. Providers, server names, addresses, ports, versions, and network layout are intentionally left out."
 />
 
 ## Key decisions & trade-offs
 
-### Hidden origins: the edge is the only door
+### Edge-only origins
 
-Origin servers sit behind Cloudflare and **accept web traffic from the edge only**. Scanning the internet won't find them, and an attacker can't skip past the edge to hit an origin directly.
+The web products' origin servers sit behind Cloudflare and **accept web traffic from Cloudflare's network only** — everything else is dropped by a default-deny firewall before it reaches a container. The allowlist of edge networks updates itself on a schedule, and a failed or stale update raises an alert, so the door never quietly closes or quietly opens.
 
-**Trade-off:** a hard dependency on the edge provider for public traffic. For a solo operator, removing an entire class of direct attacks is worth far more than the independence.
+**Trade-off:** a hard dependency on the edge provider for public web traffic. For a solo operator, removing an entire class of direct attacks is worth far more than the independence. Services that must be reachable directly — federation and encrypted calls on the messaging server — get a strict port allowlist that a scheduled check verifies every hour.
 
-### Full-disk encryption that unlocks itself — in the right place
+### Containers with nothing to give away
 
-Disks are encrypted with **LUKS** and unlocked with **Clevis** using network-bound disk encryption. A server reboots unattended in its own network; a disk pulled out of it is just noise.
+Platform services and new deployments run as **non-root users** on a **read-only filesystem**, with **every Linux capability dropped**, privilege escalation disabled, memory and CPU limits, and a health check. Projects live in their own Docker networks, and the Docker socket is never mounted into a public-facing container — only a filtered, read-only proxy is.
 
-**Trade-off:** more moving parts in the boot path, and an unlock dependency that has to be designed so it doesn't become a single point of failure. That design work is done once; the protection applies to every byte at rest.
+**Trade-off:** hardened images take more care to build (writable paths become explicit `tmpfs` mounts). In return, a compromised process finds no shell tools, no writable disk, and no privileges to escalate to.
+
+### Backups designed backwards from the restore
+
+PostgreSQL is backed up with **pgBackRest**, **encrypted with AES-256** before it touches disk:
+
+- **Point-in-time recovery.** Weekly full and daily differential backups, plus **continuous WAL archiving** — the restore target is "five minutes before the mistake," not "last night."
+- **Separate disks.** The backup repository lives on different physical drives from the database.
+- **Off-site, and out of reach.** Every night the encrypted repository is copied to storage at **another provider**, where **daily immutable snapshots** are kept that the production server's own credentials cannot delete.
+- **A second, independent line** for the exchange: an **hourly** logical dump, encrypted in the pipeline with a public key whose private half is kept offline — a compromised server can't read its own backups.
+
+**Trade-off:** storage and operational overhead compared with a nightly dump. It buys a recovery point measured in minutes and a backup that survives the loss of the whole server.
+
+### Restores are automated drills, not a hope
+
+Backups only count once they've been restored, so restoring is a scheduled job, not a heroic act:
+
+- **Weekly integrity verification** of every backup file and every archived WAL segment.
+- **Monthly automated restore drills** — one from the local repository, one from the **off-site copy** — into a throwaway, network-isolated container. Each drill replays to consistency, promotes the database, reads every table, and runs sanity checks against production before it is torn down.
+- Every result — success, duration, size restored, checks failed — is a **metric with an alert**. A drill that fails, or simply doesn't run, pages me.
+
+**Trade-off:** the drills cost compute and disk once a month. That's cheap compared with discovering a broken backup on the day you need it.
+
+### Observability before anything goes live
+
+**Prometheus, Grafana, and Alertmanager** watch the platform with **140+ alert rules** — from host health, disk wear, and RAID state to every step of the backup chain, certificate expiry, error rates, and the freshness of daily data loads. Infrastructure configuration lives in **git**, and an alert fires if anything on a server drifts from what's committed.
+
+**Trade-off:** monitoring is itself a system to run. It's the one system whose absence makes all the others unsafe.
+
+### Encryption where data could walk away
+
+The messaging and mail data sit on **LUKS-encrypted volumes** that unlock through **Clevis** against a key server running on a different machine in the cloud — a reboot needs no human, and a drive pulled out of the rack is unreadable. Secrets stay out of git: platform secrets live in a root-only store on the server, with **SOPS/age-encrypted** copies kept off-site.
 
 ### Own the boring services
 
@@ -58,36 +91,31 @@ Email and Matrix are self-hosted rather than rented. That keeps communications �
 
 **Trade-off:** email is notoriously unforgiving to run. It's also the service where control matters most, so it's worth the effort.
 
-### Observability before anything goes live
-
-**Prometheus, Grafana, and Alertmanager** cover every server and service, with alerts **24/7**. A service isn't "launched" until it has metrics, dashboards, and an alert that would wake me up if it broke.
-
-**Trade-off:** monitoring is itself a system to run. It's the one system whose absence makes all the others unsafe.
-
-### Backups you can restore to a point in time
-
-PostgreSQL is backed up with **pgBackRest**: **encrypted**, with **point-in-time recovery**. The question a backup has to answer isn't "do we have last night's dump?" but "can we restore to five minutes before the mistake?"
-
-**Trade-off:** storage and operational overhead compared with a nightly dump. Restores are rehearsed, because a backup is only as good as the last time it was restored.
-
 ## Security notes
 
-- No origin accepts web traffic except from the edge.
-- All disks encrypted at rest (LUKS), with network-bound unlock (Clevis).
-- Workloads isolated in containers and KVM virtual machines.
-- Encrypted, point-in-time backups for PostgreSQL.
-- Self-hosted email and Matrix: operational communication stays on owned infrastructure.
-- Nothing in this handbook names a provider, host, address, or port — that's a rule, not an oversight.
+- Default-deny firewalls on every server; the web products' origins answer the edge only.
+- SSH by key only, no root login, rate-limited, with automatic banning of brute-force sources; unattended security updates.
+- Hardened containers, per-project networks, no raw Docker socket on anything public.
+- Database connections pooled through PgBouncer; the exchange talks to its database over TLS with full certificate verification against a private CA.
+- Encrypted PITR backups on separate disks, an immutable off-site copy, and automated restore drills from both.
+- Personal data of Russian users stays on an in-country server, as the law requires.
+- Nothing in this handbook names a provider, host, address, port, or version — that's a rule, not an oversight.
 
 ## Results
 
+<Grid min="10rem">
+  <Stat value="140+" label="alert rules, from disk wear to restore drills" icon="pulse" accent />
+  <Stat value="2×" label="restore drills a month — local and off-site" icon="db" />
+  <Stat value="AES-256" label="encrypted backups, on separate disks and off-site" icon="shield" />
+  <Stat value="6" label="products in production on the same platform" icon="server" />
+</Grid>
+
 - **Every product** — РОСИНДАСТРИ, iNCRYPTO, Phantom VPN, Ghostmark, phantom.guide — runs on it.
-- **Several servers in EU data centers**, designed, built, and operated solo.
-- Hidden origins, full-disk encryption with network-bound unlock, encrypted PITR backups.
-- **24/7 alerting** with Prometheus, Grafana, and Alertmanager.
+- Recovery to **any point in time** within the retention window, from either the local or the off-site copy.
+- **Zero-downtime deploys** on the largest platform, with a scripted rollback.
 
 ## Stack
 
-Linux · Docker · KVM · Traefik · Cloudflare · Prometheus · Grafana · Alertmanager · LUKS · pgBackRest
+Linux · nftables · Docker · KVM · Traefik · Cloudflare · PostgreSQL · PgBouncer · Redis · pgBackRest · SOPS · age · LUKS · Clevis · Prometheus · Grafana · Alertmanager
 
 Related: [Running production](/handbook/engineering/operations/) · [Security baseline](/handbook/engineering/security/)

@@ -1,0 +1,156 @@
+/* Albert Green brand book v3 — print stylesheet. Token values are injected as :root variables by build.py. */
+@page { size: 297mm 210mm; margin: 0 }
+* { box-sizing: border-box }
+html, body { margin: 0; padding: 0; background: var(--canvas) }
+body {
+  font-family: var(--body); font-weight: 400; font-size: 8.6pt; line-height: 1.6; color: var(--text);
+  -webkit-font-smoothing: antialiased; font-kerning: normal; text-rendering: geometricPrecision;
+  font-variant-ligatures: common-ligatures; -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+p { margin: 0; text-wrap: pretty; hyphens: manual }
+h1, h2, h3, h4 { margin: 0; font-weight: inherit; text-wrap: balance }
+ul, ol { margin: 0; padding: 0; list-style: none }
+svg { display: block }
+svg.lg { width: 100%; height: auto; overflow: visible }
+b, strong { font-weight: 600 }
+
+/* ---------- page ---------- */
+.page {
+  width: 297mm; height: 210mm; position: relative; overflow: hidden;
+  break-after: page; page-break-after: always; padding: 16mm 18mm 22mm;
+  background: var(--canvas); color: var(--text);
+}
+.page:last-child { break-after: auto; page-break-after: auto }
+.page.light { background: var(--paper); color: var(--ink) }
+.page.paper { background: var(--paper2); color: var(--ink) }
+.page.surface { background: var(--surface) }
+.page > * { position: relative; z-index: 1 }
+.page > .bg { position: absolute; inset: 0; z-index: 0 }
+.bp::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 64px 64px; background-position: -1px -1px;
+}
+.bp.strong::before { --grid: rgba(63, 196, 139, .075) }
+.light.bp::before, .paper.bp::before { --grid: rgba(16, 116, 77, .075) }
+
+.g { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 4mm; height: 100%; align-content: start }
+.g.fill { align-content: stretch }
+.col { display: flex; flex-direction: column }
+.end { justify-content: flex-end }
+.between { justify-content: space-between }
+
+/* ---------- running footer ---------- */
+.folio {
+  position: absolute; left: 18mm; right: 18mm; bottom: 9mm; z-index: 2;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  font: 500 5.6pt/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--text2); padding-top: 3mm; border-top: .2mm solid var(--hair);
+}
+.folio span:nth-child(2) { text-align: center }
+.folio span:last-child { text-align: right; font-variant-numeric: tabular-nums }
+.folio i { font-style: normal; color: var(--mint) }
+.light .folio, .paper .folio { color: var(--ink600); border-top-color: var(--ink200) }
+.light .folio i, .paper .folio i { color: var(--green700) }
+
+/* ---------- type ---------- */
+.eyebrow {
+  display: flex; align-items: center; gap: 3mm;
+  font: 500 6.2pt/1.2 var(--mono); letter-spacing: .32em; text-transform: uppercase; color: var(--mint);
+}
+.eyebrow::before { content: ""; width: 8mm; height: .3mm; background: currentColor; flex: none }
+.light .eyebrow, .paper .eyebrow, .on-light .eyebrow { color: var(--green800) }
+.disp { font-family: var(--display); font-weight: 400; letter-spacing: .03em; line-height: .95; text-transform: uppercase }
+.d-xxl { font: 400 150pt/.86 var(--display); letter-spacing: .005em; text-transform: uppercase }
+.d-xl { font: 400 92pt/.86 var(--display); letter-spacing: .01em; text-transform: uppercase }
+.d-lg { font: 400 60pt/.92 var(--display); letter-spacing: .02em; text-transform: uppercase }
+.h1 { font: 400 44pt/.95 var(--display); letter-spacing: .03em; text-transform: uppercase }
+.h2 { font: 400 28pt/1 var(--display); letter-spacing: .03em; text-transform: uppercase }
+.h3 { font: 600 11pt/1.3 var(--body) }
+.h4 { font: 600 9pt/1.35 var(--body) }
+.lead { font: 300 12.5pt/1.5 var(--body) }
+.lead-s { font: 300 10.5pt/1.55 var(--body) }
+.body { font: 400 8.6pt/1.6 var(--body) }
+.body + .body { margin-top: 2.4mm }
+.small { font: 400 7.2pt/1.5 var(--body); color: var(--text2) }
+.light .small, .paper .small { color: var(--ink600) }
+.lbl { font: 500 5.8pt/1.3 var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--text2) }
+.light .lbl, .paper .lbl { color: var(--ink600) }
+.mono { font-family: var(--mono); font-size: 7pt; letter-spacing: 0 }
+.muted { color: var(--text2) }
+.light .muted, .paper .muted { color: var(--ink600) }
+.mint { color: var(--mint) }
+.rose { color: var(--rose) }
+.grn { color: var(--green) }
+.light .grn, .paper .grn { color: var(--green700) }
+.grad { background: var(--g-signature); -webkit-background-clip: text; background-clip: text; color: transparent }
+.grad-l { background: var(--g-onlight); -webkit-background-clip: text; background-clip: text; color: transparent }
+.grad-a { background: var(--g-accent); -webkit-background-clip: text; background-clip: text; color: transparent }
+.ru { font-family: var(--body) }
+.tab { font-variant-numeric: tabular-nums }
+
+.rule { height: 0; border-top: .2mm solid var(--hair) }
+.light .rule, .paper .rule { border-top-color: var(--ink200) }
+.bar { height: 1mm; background: var(--g-bar); border-radius: 1mm }
+.mt1 { margin-top: 4mm } .mt2 { margin-top: 8mm } .mt3 { margin-top: 12mm } .mt4 { margin-top: 16mm } .mt5 { margin-top: 20mm }
+.mt05 { margin-top: 2mm }
+.stack { display: grid; gap: 4mm; align-content: start }
+.stack2 { display: grid; gap: 8mm; align-content: start }
+.row { display: flex; gap: 4mm; align-items: center }
+
+/* ---------- cards & tiles ---------- */
+.card { background: var(--card); border: .25mm solid var(--line); border-radius: 3mm; padding: 5mm }
+.light .card, .paper .card, .on-light .card { background: var(--paper); border-color: var(--ink200) }
+.tile { border-radius: 3mm; overflow: hidden; position: relative }
+.num { font: 400 22pt/1 var(--display); letter-spacing: .03em }
+.chip {
+  display: inline-flex; align-items: center; gap: 1.6mm; padding: 1.2mm 2.6mm; border-radius: 99px;
+  font: 500 5.8pt/1 var(--mono); letter-spacing: .14em; text-transform: uppercase;
+  border: .25mm solid var(--line2); color: var(--text)
+}
+.light .chip, .paper .chip { border-color: var(--ink200); color: var(--ink) }
+.chip.new { border-color: var(--rose); color: var(--rose) }
+.light .chip.new { border-color: var(--rose700); color: var(--rose700) }
+.dot { display: inline-block; width: .3em; height: .3em; background: var(--mint); vertical-align: baseline }
+
+/* ---------- terminal ---------- */
+.term { background: var(--surface); border: .25mm solid var(--line); border-radius: 2.5mm; overflow: hidden; font-family: var(--mono) }
+.term .tb { display: flex; align-items: center; gap: 1.4mm; padding: 2mm 3mm; border-bottom: .25mm solid var(--line); background: var(--raised) }
+.term .tb i { width: 1.8mm; height: 1.8mm; border-radius: 50%; background: var(--ink700); display: block }
+.term .tb span { margin-left: auto; margin-right: auto; font-size: 5.6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--text2) }
+.term pre { margin: 0; padding: 3.2mm 4mm; font: 400 7.2pt/1.75 var(--mono); color: var(--text); white-space: pre-wrap }
+.term .p { color: var(--mint) }
+.term .c { color: var(--text2) }
+.term .k { color: var(--green400) }
+.term .r { color: var(--rose) }
+.cursor { display: inline-block; width: .55em; height: 1.05em; background: var(--mint); vertical-align: -.18em }
+
+/* ---------- tables ---------- */
+table { border-collapse: collapse; width: 100% }
+th { font: 500 5.8pt/1.3 var(--mono); letter-spacing: .16em; text-transform: uppercase; text-align: left; color: var(--text2); padding: 0 2mm 2mm 0; border-bottom: .25mm solid var(--line2) }
+td { padding: 1.7mm 2mm 1.7mm 0; border-bottom: .2mm solid var(--hair); vertical-align: middle }
+.light th, .paper th { color: var(--ink600); border-bottom-color: var(--ink300) }
+.light td, .paper td { border-bottom-color: var(--ink200) }
+
+/* ---------- do / don't ---------- */
+.dd { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: .25mm solid var(--ink300) }
+.dd > div { padding: 3mm 4mm 3mm 0; border-bottom: .2mm solid var(--ink200); font: 400 8.4pt/1.5 var(--body) }
+.dd > div:nth-child(2n) { padding-left: 4mm; border-left: .2mm solid var(--ink200) }
+
+/* ---------- swatches ---------- */
+.sw { border-radius: 2.5mm; position: relative; overflow: hidden }
+.sw-meta { font: 400 6.2pt/1.6 var(--mono); }
+.sw-meta b { font-weight: 700 }
+
+/* ---------- mockup chrome ---------- */
+.browser { border-radius: 3mm; overflow: hidden; border: .25mm solid var(--line2); background: var(--canvas); box-shadow: 0 6mm 14mm rgba(0,0,0,.45) }
+.browser .bar-top { height: 7mm; display: flex; align-items: center; gap: 1.5mm; padding: 0 3mm; background: var(--raised); border-bottom: .25mm solid var(--line) }
+.browser .bar-top i { width: 2mm; height: 2mm; border-radius: 50%; background: var(--ink700); display: block }
+.browser .url { margin-left: 4mm; flex: 1; max-width: 70mm; height: 4.2mm; border-radius: 1mm; background: var(--surface); font: 400 5.6pt/4.2mm var(--mono); color: var(--text2); padding: 0 2.4mm; display: flex; align-items: center; gap: 1.4mm }
+.light .browser, .browser.light-ui { box-shadow: 0 5mm 12mm rgba(11,16,32,.14) }
+.phone { border-radius: 7mm; border: 1.6mm solid #1a2420; background: var(--canvas); overflow: hidden; position: relative; box-shadow: 0 6mm 14mm rgba(0,0,0,.4) }
+.btn { display: inline-flex; align-items: center; gap: 2mm; font: 600 7pt/1 var(--body); padding: 2.8mm 4.4mm; border-radius: 1.6mm; white-space: nowrap }
+.btn.pri { background: var(--mint); color: var(--canvas) }
+.btn.sec { border: .3mm solid var(--line3); color: var(--text) }
+.btn.pri-l { background: var(--green700); color: #fff }
+.btn.sec-l { border: .3mm solid var(--ink300); color: var(--ink) }

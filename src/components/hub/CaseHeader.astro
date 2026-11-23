@@ -24,6 +24,7 @@ const c = getCase(Astro.props.id);
   <dl class="ag-case__summary">
     <div><dt>{pick(lang, 'Role', 'Роль')}</dt><dd>{c.role[lang]}</dd></div>
     <div><dt>{pick(lang, 'Status', 'Статус')}</dt><dd><span class="ok">{status[lang]}</span></dd></div>
+    <div><dt>{pick(lang, 'Since', 'Начало')}</dt><dd>{c.since[lang]}</dd></div>
     <div>
       <dt>{pick(lang, 'Link', 'Ссылка')}</dt>
       <dd>

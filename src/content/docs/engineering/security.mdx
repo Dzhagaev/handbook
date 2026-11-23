@@ -30,7 +30,7 @@ The data you never store can't leak, be subpoenaed, or be misused.
 ## 3. Encrypt at rest and in transit
 
 - [ ] **TLS everywhere**, including between internal services where the network isn't fully trusted; **mTLS** where both sides must prove who they are.
-- [ ] **Full-disk encryption** on every server (LUKS), with **network-bound unlock** (Clevis) so reboots don't need a human and pulled disks are useless.
+- [ ] **Disk encryption** (LUKS) for data that could walk out of a data center, with **network-bound unlock** (Clevis) so reboots don't need a human and pulled disks are useless.
 - [ ] **Encrypted backups**, so the backup store isn't the soft target.
 - [ ] **End-to-end encryption** where the server shouldn't be able to read content at all.
 
@@ -72,8 +72,8 @@ This handbook is served with the same headers.
 
 ## 9. Detect and recover
 
-- [ ] Metrics and **24/7 alerting** on every production service.
-- [ ] **Encrypted point-in-time backups** with tested restores.
+- [ ] Metrics and **alerting around the clock** on production services, including the backups themselves.
+- [ ] **Encrypted point-in-time backups**, off-site, with automated restore drills.
 - [ ] A written path back for every risky change — see [Running production](/handbook/engineering/operations/).
 
 ## Where you can see it
@@ -81,7 +81,7 @@ This handbook is served with the same headers.
 | Control | Where it's live |
 | --- | --- |
 | Hidden origins, edge-only traffic | [Private cloud](/handbook/work/private-cloud/) |
-| Full-disk encryption with network-bound unlock | [Private cloud](/handbook/work/private-cloud/) |
+| Disk encryption with network-bound unlock | [Private cloud](/handbook/work/private-cloud/) |
 | E2EE by default, content-free push, no server-side previews | [phantom.guide](/handbook/work/phantom-guide/) |
 | Strict CSP on a sign-up site | [phantom.guide](/handbook/work/phantom-guide/) |
 | No-logs, three protocols including VLESS-Reality | [Phantom VPN](/handbook/work/phantom-vpn/) |

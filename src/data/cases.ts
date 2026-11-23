@@ -13,6 +13,8 @@ export interface Case {
   tags: { en: string[]; ru: string[] };
   line: L;
   role: L;
+  /** When the product started, shown in the case summary. */
+  since: L;
   stack: string[];
   /** Screenshot in public/assets/work/ (without extension). Omitted → brand card. */
   shot?: string;
@@ -31,9 +33,10 @@ export const cases: Case[] = [
     domain: 'rosindustry.pro',
     tags: { en: ['B2B', 'High traffic', 'Data pipelines'], ru: ['B2B', 'Высокая нагрузка', 'Конвейеры данных'] },
     line: {
-      en: 'Nationwide B2B platform for Russian industry, synced daily with the entire government business registry.',
+      en: 'Nationwide B2B platform for Russian industry, kept in sync daily with the entire government business registry.',
       ru: 'Общенациональная B2B-платформа для промышленности России с ежедневной синхронизацией всего госреестра.',
     },
+    since: { en: 'May 2025 · in active development', ru: 'май 2025 · в активной разработке' },
     role: founder,
     stack: ['Python', 'Django', 'PostgreSQL', 'PgBouncer', 'Celery', 'Redis', 'Docker', 'Traefik', 'Cloudflare', 'Prometheus'],
     shot: 'rosindustry',
@@ -48,6 +51,7 @@ export const cases: Case[] = [
       en: 'Instant crypto exchange that routes every order to the best rate across Binance and Bybit. No sign-up, fully automated.',
       ru: 'Мгновенный криптообмен: каждая заявка идёт по лучшему курсу Binance и Bybit. Без регистрации, полностью автоматически.',
     },
+    since: { en: '2026', ru: '2026' },
     role: founder,
     stack: ['Python', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Redis', 'web3', 'aiogram', 'Vite'],
     shot: 'incrypto',
@@ -62,6 +66,7 @@ export const cases: Case[] = [
       en: 'No-logs VPN bought, configured, and managed entirely inside Telegram. Three protocols in every subscription.',
       ru: 'VPN без логов, который покупают, настраивают и ведут прямо в Telegram. Три протокола в каждой подписке.',
     },
+    since: { en: '2026', ru: '2026' },
     role: founder,
     stack: ['Python', 'FastAPI', 'SQLAlchemy', 'Redis', 'aiogram', 'OpenVPN', 'Xray (VLESS-Reality)'],
     shot: 'phantom',
@@ -76,6 +81,7 @@ export const cases: Case[] = [
       en: 'Captures every YouTube and Twitch comment the moment it appears — with timestamps and full text, even after it’s deleted.',
       ru: 'Фиксирует каждый комментарий YouTube и Twitch в момент появления — с таймстемпом и полным текстом, даже если его удалят.',
     },
+    since: { en: '2026', ru: '2026' },
     role: founder,
     stack: ['Python', 'FastAPI', 'asyncpg', 'PostgreSQL', 'Redis', 'aiogram', 'Vite'],
     shot: 'ghostmark',
@@ -90,6 +96,7 @@ export const cases: Case[] = [
       en: 'Privacy-first messenger on the open Matrix protocol. No phone number, no email — and every chat end-to-end encrypted by default.',
       ru: 'Приватный мессенджер на открытом протоколе Matrix. Без номера телефона и почты — и с E2EE во всех чатах по умолчанию.',
     },
+    since: { en: '2026', ru: '2026' },
     role: founder,
     stack: ['Matrix', 'Synapse', 'MAS', 'Element', 'LiveKit', 'PostgreSQL', 'Vite'],
     mark: 'E2EE · Matrix',
@@ -99,11 +106,12 @@ export const cases: Case[] = [
     name: 'Private cloud',
     tags: { en: ['Infrastructure', 'SRE', 'Security'], ru: ['Инфраструктура', 'SRE', 'Безопасность'] },
     line: {
-      en: 'The infrastructure every product above runs on — designed, built, and operated solo across several servers in EU data centers.',
-      ru: 'Инфраструктура, на которой работают все продукты выше: спроектирована, построена и эксплуатируется мной в одиночку на нескольких серверах в дата-центрах ЕС.',
+      en: 'The infrastructure every product above runs on — designed, built, and operated solo across several servers.',
+      ru: 'Инфраструктура, на которой работают все продукты выше: спроектирована, построена и эксплуатируется мной в одиночку на нескольких серверах.',
     },
+    since: { en: '2026', ru: '2026' },
     role: { en: 'Architect · sole operator', ru: 'Архитектор · единственный оператор' },
-    stack: ['Linux', 'Docker', 'KVM', 'Traefik', 'Cloudflare', 'Prometheus', 'Grafana', 'Alertmanager', 'LUKS', 'pgBackRest'],
+    stack: ['Linux', 'nftables', 'Docker', 'KVM', 'Traefik', 'Cloudflare', 'PostgreSQL', 'pgBackRest', 'Prometheus', 'Alertmanager', 'LUKS'],
     mark: 'Infra · SRE',
   },
 ];

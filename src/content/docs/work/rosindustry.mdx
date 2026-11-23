@@ -1,6 +1,6 @@
 ---
 title: РОСИНДАСТРИ
-description: Case study — a nationwide B2B platform for Russian industry that syncs the entire government business registry every day, serves 580+ regional subdomains from one codebase, and handles ~5M requests a day.
+description: Case study — a nationwide B2B platform for Russian industry that keeps the entire government business registry current every day, serves 580+ regional subdomains from one codebase, and handles 3.5M+ requests a day.
 ---
 
 import CaseHeader from '~/components/hub/CaseHeader.astro';
@@ -14,7 +14,7 @@ import Grid from '~/components/docs/Grid.astro';
 
 РОСИНДАСТРИ is a nationwide B2B platform for Russian industry. One site does four jobs: a product catalog, a supplier directory, tenders, and background checks on companies before you sign with them.
 
-The background checks are the reason the data matters. A buyer who looks up a supplier needs the registry record as it stands today, not as it stood last quarter. So the platform carries the entire government business registry — **12.5M companies and 21.3M sole proprietors** — and syncs it **every day**.
+The background checks are the reason the data matters. A buyer who looks up a supplier needs the registry record as it stands today, not as it stood last quarter. So the platform carries the entire government business registry — **12.5M companies and 21.4M sole proprietors** — and syncs it **every day**.
 
 ## The hard part
 
@@ -22,7 +22,7 @@ Any one of these is routine. All three at once is the actual problem:
 
 - **Volume.** 33.8M+ registry records is a dataset where a missing index, a bad query plan, or a naive bulk update shows up as minutes of lock contention, not milliseconds.
 - **Frequency.** The sync isn't a one-time import. It runs daily, forever, so every inefficiency is paid again tomorrow — and a sync that falls behind compounds.
-- **No downtime.** The site serves ~5M requests a day while the data underneath it changes. Users can't see half-loaded records, and a load can't be allowed to slow down the pages people are actually reading.
+- **No downtime.** The site serves 3.5M+ requests a day — with peaks above 8M — while the data underneath it changes. Users can't see half-loaded records, and a load can't be allowed to slow down the pages people are actually reading.
 
 Add 580+ regional subdomains that must all come from one codebase, and every change ships to every region at the same moment.
 
@@ -77,12 +77,12 @@ Data loads are designed so that visitors never see the platform in a half-update
 
 <Grid min="9.5rem">
   <Stat value="33.8M+" label="registry records kept current every day" icon="db" accent />
-  <Stat value="~5M" label="requests a day" icon="pulse" />
+  <Stat value="3.5M+" label="requests a day, peaks above 8M" icon="pulse" />
   <Stat value="580+" label="regional subdomains, one codebase" icon="globe" />
   <Stat value="0" label="downtime for the daily data loads" icon="check" />
 </Grid>
 
-- The entire government business registry — 12.5M companies and 21.3M sole proprietors — synced daily.
+- The entire government business registry — 12.5M companies and 21.4M sole proprietors — kept in sync daily.
 - Zero-downtime data loads, encrypted point-in-time backups, and 24/7 alerting in production.
 
 ## Stack
