@@ -36,7 +36,7 @@ export const cases: Case[] = [
       en: 'Nationwide B2B platform for Russian industry, kept in sync daily with the entire government business registry.',
       ru: 'Общенациональная B2B-платформа для промышленности России с ежедневной синхронизацией всего госреестра.',
     },
-    since: { en: 'May 2025 · in active development', ru: 'май 2025 · в активной разработке' },
+    since: { en: 'May 2025 · in active development', ru: 'Май 2025 · в активной разработке' },
     role: founder,
     stack: ['Python', 'Django', 'PostgreSQL', 'PgBouncer', 'Celery', 'Redis', 'Docker', 'Traefik', 'Cloudflare', 'Prometheus'],
     shot: 'rosindustry',

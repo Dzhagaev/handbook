@@ -27,7 +27,7 @@ export default defineConfig({
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
       customCss: ['./src/styles/fonts.css', './dist/tokens.css', './src/styles/brand.css', './src/styles/theme.css'],
       head: [
-        { tag: 'meta', attrs: { name: 'theme-color', content: '#020409' } },
+        { tag: 'meta', attrs: { name: 'theme-color', content: '#020604' } },
         { tag: 'meta', attrs: { name: 'author', content: 'Albert Green' } },
         { tag: 'meta', attrs: { property: 'og:image', content: 'https://albertgreen.life/handbook/assets/og.jpg' } },
         { tag: 'link', attrs: { rel: 'apple-touch-icon', href: '/handbook/assets/png/monogram-180.png' } },
