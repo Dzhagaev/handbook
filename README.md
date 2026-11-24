@@ -31,6 +31,7 @@ Russian lives under `/handbook/ru/…` (`src/content/docs/ru/`).
 | `src/components/hub/` | Handbook components: `ArchDiagram`, `CaseHeader`, `CaseCard`, `Pillar`, `Principle`, `Engagement`, `CtaBand`, `StackGroups` |
 | `src/lib/url.ts` | `withBase()` / `page()` — every hand-written link in a component goes through these |
 | `scripts/` | Token build, contrast gate, logo outlining, PNG export, screenshots, portable preview |
+| `brandbook/` | Source of the 32-page brand book (Python + headless Chromium). Output: `public/assets/brandbook/albert-green-brand-book-v3.pdf`, published at [albertgreen.life/handbook/assets/brandbook/albert-green-brand-book-v3.pdf](https://albertgreen.life/handbook/assets/brandbook/albert-green-brand-book-v3.pdf) |
 
 ## Quick start
 
