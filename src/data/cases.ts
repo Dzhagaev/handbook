@@ -21,6 +21,8 @@ export interface Case {
   alt?: L;
   /** Short label for the brand card when there is no screenshot. */
   mark?: string;
+  /** Status when it is not simply "live in production" (e.g. part of the product in pre-launch). */
+  status?: L;
 }
 
 const founder: L = { en: 'Founder · architect · lead developer', ru: 'Основатель · архитектор · ведущий разработчик' };
@@ -55,6 +57,7 @@ export const cases: Case[] = [
     role: founder,
     stack: ['Python', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Redis', 'web3', 'aiogram', 'Vite'],
     shot: 'incrypto-2611',
+    status: { en: 'Wallet live · exchange in pre-launch', ru: 'Кошелёк работает · обменник в пре-лонче' },
     alt: { en: 'iNCRYPTO home page: exchange, payments and wallets under one account, with the networks table', ru: 'Главная iNCRYPTO: обмен, платежи и кошельки в одном аккаунте, таблица сетей' },
   },
   {

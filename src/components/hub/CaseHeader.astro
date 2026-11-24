@@ -7,12 +7,13 @@ import { getCase, status, type CaseId } from '../../data/cases';
 interface Props { id: CaseId }
 const lang = langOf(Astro);
 const c = getCase(Astro.props.id);
+const st = c.status ?? status;
 ---
 
 <div class="ag-case not-content">
   <p class="ag-case__meta">
     <span class="dot" aria-hidden="true"></span>
-    <span>{status[lang]}</span>
+    <span>{st[lang]}</span>
     {c.domain && <><span class="sep" aria-hidden="true">/</span><a href={`https://${c.domain}`} rel="noopener">{c.domain}</a></>}
   </p>
   <p class="ag-case__lede">{c.line[lang]}</p>
@@ -23,7 +24,7 @@ const c = getCase(Astro.props.id);
 
   <dl class="ag-case__summary">
     <div><dt>{pick(lang, 'Role', 'Роль')}</dt><dd>{c.role[lang]}</dd></div>
-    <div><dt>{pick(lang, 'Status', 'Статус')}</dt><dd><span class="ok">{status[lang]}</span></dd></div>
+    <div><dt>{pick(lang, 'Status', 'Статус')}</dt><dd><span class="ok">{st[lang]}</span></dd></div>
     <div><dt>{pick(lang, 'Since', 'Начало')}</dt><dd>{c.since[lang]}</dd></div>
     <div>
       <dt>{pick(lang, 'Link', 'Ссылка')}</dt>
