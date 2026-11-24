@@ -2,6 +2,20 @@
 
 All notable changes to the Albert Green Handbook and its brand system. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/) for the token API.
 
+## [2.1.0] — 2026-11-24 — One identity across albertgreen.life, the handbook, and the brief
+
+### Changed
+
+- Header rebuilt as on albertgreen.life (floating, no bar): wordmark “ALBERT GREEN.” → albertgreen.life in the page language, “/ handbook” → handbook home, compact search pill, status pill → start.albertgreen.life, social pill, compact theme toggle, EN/RU pill. Overrides: `Header`, `SiteTitle`, `SocialIcons`, `ThemeSelect`, `LanguageSelect`, `MobileMenuFooter`; shared styles in `src/styles/ag-shell.css` (copied verbatim into the brief).
+- Buttons match albertgreen.life (tokens `button.*` → new semantic `action.button.*`; radius 6 px, label 0.74 rem).
+- RU pages use Manrope for all body text (Manrope Latin subset added); EN pages keep Outfit.
+- Lead paragraphs: weight 400, new `text.lead` token (`ink.200` dark / `ink.700` light).
+- Prose measure ~70 characters per line (`--ag-measure`: 32 rem EN, 38 rem RU).
+
+### Removed
+
+- The “albertgreen.life” back-link pill in the header (the wordmark links home now).
+
 ## [2.0.0] — 2026-11-22 — Albert Green Handbook
 
 The brand guide becomes a public handbook at **albertgreen.life/handbook** (repository `Dzhagaev/handbook`).

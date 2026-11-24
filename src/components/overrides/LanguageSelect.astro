@@ -1,0 +1,24 @@
+---
+/* EN | RU pill (same as albertgreen.life). Links to the same page in the other locale. */
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = Astro.url.pathname;
+const rest = path.startsWith(base) ? path.slice(base.length) || '/' : path;
+const isRu = rest === '/ru' || rest.startsWith('/ru/');
+const enRest = isRu ? rest.slice(3) || '/' : rest;
+const hrefs = { en: base + enRest, ru: base + '/ru' + enRest };
+const current = isRu ? 'ru' : 'en';
+---
+
+<div class="ag-pill ag-lsw" role="group" aria-label={current === 'ru' ? 'Язык' : 'Language'}>
+  <a href={hrefs.en} hreflang="en" lang="en" data-ag-lang="en" aria-current={current === 'en' ? 'true' : undefined}>EN</a>
+  <a href={hrefs.ru} hreflang="ru" lang="ru" data-ag-lang="ru" aria-current={current === 'ru' ? 'true' : undefined}>RU</a>
+</div>
+
+<script>
+  // Remember the choice for albertgreen.life itself (same origin, same "lang" key as the main site).
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element | null)?.closest?.('a[data-ag-lang]');
+    if (!a) return;
+    try { localStorage.setItem('lang', a.getAttribute('data-ag-lang') || 'en'); } catch {}
+  });
+</script>

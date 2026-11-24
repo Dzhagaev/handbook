@@ -1,24 +1,15 @@
 ---
-/* Replaces Starlight's social icons with a single text link back to the main site. */
+/* Social pill — same links and icons as the top bar on albertgreen.life. */
+import { SOCIAL } from '../shell/links';
 const lang = Astro.locals.starlightRoute.lang === 'ru' ? 'ru' : 'en';
-const href = 'https://albertgreen.life/';
 ---
 
-<a class="ag-home-link" href={href} rel="author">
-  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5" /><path d="m11 6-6 6 6 6" /></svg>
-  <span>albertgreen.life</span>
-</a>
-
-<style>
-  .ag-home-link {
-    display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.4rem 0.7rem;
-    border: 1px solid var(--ag-color-border-subtle); border-radius: var(--ag-radius-pill);
-    font-family: var(--ag-font-family-mono); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.04em;
-    color: var(--ag-color-text-primary); text-decoration: none; white-space: nowrap;
-    transition: border-color var(--ag-motion-duration-base) var(--ag-motion-ease-standard), color var(--ag-motion-duration-base) var(--ag-motion-ease-standard);
+<nav class="ag-pill ag-soc" aria-label={lang === 'ru' ? 'Соцсети' : 'Social'}>
+  {
+    SOCIAL.map((s) => (
+      <a href={s.href} aria-label={s.label} title={s.label} {...(s.ext ? { target: '_blank', rel: 'me noopener' } : {})}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">{s.d.map((d) => <path d={d} />)}</svg>
+      </a>
+    ))
   }
-  .ag-home-link:hover { border-color: var(--ag-color-border-strong); color: var(--ag-color-text-signal); }
-  .ag-home-link svg { flex: none; transition: transform var(--ag-motion-duration-base) var(--ag-motion-ease-standard); }
-  .ag-home-link:hover svg { transform: translateX(-2px); }
-  @media (prefers-reduced-motion: reduce) { .ag-home-link:hover svg { transform: none; } }
-</style>
+</nav>

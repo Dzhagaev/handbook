@@ -1,35 +1,12 @@
 ---
-import { withBase } from '../../lib/url';
-const { siteTitleHref } = Astro.locals.starlightRoute;
-const label = 'Handbook';
+/* Wordmark "ALBERT GREEN." → albertgreen.life (in the reader's language), then "/ handbook" → handbook home. */
+import { HOME } from '../shell/links';
+const { siteTitleHref, lang } = Astro.locals.starlightRoute;
+const l = lang === 'ru' ? 'ru' : 'en';
 ---
 
-<a href={siteTitleHref} class="ag-site-title" aria-label={`Albert Green ${label}`}>
-  <img class="mark" src={withBase("/assets/logo/monogram-gradient-on-dark.svg")} alt="" width="32" height="32" />
-  <span class="word" aria-hidden="true">
-    <img class="dark-only" src={withBase("/assets/logo/wordmark-horizontal-gradient-on-dark.svg")} alt="" width="107" height="17" />
-    <img class="light-only" src={withBase("/assets/logo/wordmark-horizontal-gradient-on-light.svg")} alt="" width="107" height="17" />
-  </span>
-  <span class="tag" aria-hidden="true">{label}</span>
-</a>
-
-<style>
-  .ag-site-title {
-    display: inline-flex; align-items: center; gap: 0.7rem; min-width: 0;
-    text-decoration: none; color: var(--ag-color-text-primary); border-radius: var(--ag-radius-sm);
-  }
-  .mark { width: 2rem; height: 2rem; flex: none; }
-  .word { display: inline-flex; }
-  .word img { height: 1.05rem; width: auto; }
-  .light-only { display: none; }
-  :global([data-theme='light']) .light-only { display: block; }
-  :global([data-theme='light']) .dark-only { display: none; }
-  .tag {
-    padding: 0.2rem 0.5rem; border: 1px solid var(--ag-color-border-strong); border-radius: var(--ag-radius-pill);
-    font-family: var(--ag-font-family-mono); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
-    color: var(--ag-color-text-signal); white-space: nowrap;
-  }
-  @media (max-width: 30rem) {
-    .word { display: none; }
-  }
-</style>
+<span class="ag-crumb">
+  <a class="ag-wm" href={HOME(l)} rel="author" aria-label={l === 'ru' ? 'Albert Green — главная' : 'Albert Green — home'}>ALBERT GREEN<b>.</b></a>
+  <span class="ag-crumb__sep" aria-hidden="true">/</span>
+  <a class="ag-crumb__sec" href={siteTitleHref} aria-label={l === 'ru' ? 'Handbook — начало' : 'Handbook — start'}>handbook</a>
+</span>

@@ -11,8 +11,8 @@ import DoDontGrid from '~/components/docs/DoDontGrid.astro';
 
 Three voices, each with one job. **Display** shouts in condensed capitals. **Body** explains in a calm geometric sans. **Mono** labels things the way a terminal does. Each family is paired per script so English and Russian look like the same brand.
 
-<Aside type="tip" title="Decided 2026-11-22">
-Body type stays **Outfit for Latin, Manrope for Cyrillic**. Body text is not unified on Manrope.
+<Aside type="tip" title="Decided 2026-11-24">
+Body type is chosen **per page language**: English pages set **Outfit** first; Russian pages set **Manrope** first for all body text, Latin included. Outfit has no Cyrillic, so a Russian line set in Outfit split into two faces (Outfit for Latin words, Manrope for the rest). Display (Bebas Neue / Oswald) and mono (JetBrains Mono) are the same in both languages.
 </Aside>
 
 ## Families
@@ -42,7 +42,7 @@ Fonts are self-hosted WOFF2 subsets with `unicode-range`, exactly like albertgre
 | Token | Stack | Latin | Cyrillic |
 | --- | --- | --- | --- |
 | `font.family.display` | `'Bebas Neue', 'Oswald', 'Arial Narrow', sans-serif` | Bebas Neue 400 | Oswald 500 / 600 |
-| `font.family.body` | `'Outfit', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif` | Outfit 300–700 | Manrope 300–700 |
+| `font.family.body` | `'Outfit', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif` — on `:lang(ru)` pages `'Manrope', system-ui, …` | Outfit 300–700 (EN pages) · Manrope 400–700 (RU pages) | Manrope 300–700 |
 | `font.family.mono` | `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace` | JetBrains Mono 400 / 700 | JetBrains Mono 400 / 700 |
 
 <Aside type="note" title="Fake bold is off">

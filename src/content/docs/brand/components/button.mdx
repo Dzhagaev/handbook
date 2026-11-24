@@ -19,8 +19,8 @@ Buttons trigger actions and navigate to the next step. Labels are short verbs in
 
 | Variant | When | Tokens |
 | --- | --- | --- |
-| **Primary** | The one main action in a view (“View work”, “Send message”). One per section. | `button.primary-bg` → `action.primary.bg` (`mint.500` on dark, `green.700` on light), `button.primary-fg` (`ink.950` on dark, 15.59:1; white on light, 5.79:1) |
-| **Secondary** | Alternatives next to a primary (“Get in touch”). | Transparent, `button.secondary-border` → `border.strong`, text `text.primary` |
+| **Primary** | The one main action in a view (“View work”, “Send message”). One per section. | `button.primary-*` → `action.button.*`. Dark: green tint `#3fc48b` α .14, `green.500` outline, white label; hover fills mint (`mint.500` → `green.400`) with an `ink.950` label and the glow. Light: `green.50` fill, `green.600` outline, `green.800` label; hover `green.700` with white |
+| **Secondary** | Alternatives next to a primary (“Get in touch”). | `button.secondary-*` → `action.button.secondary-*`: quiet outline `alpha.green-200` (light `ink.200`), label `ink.400` (light `ink.600`); hover lights the outline mint (light `green.700`) |
 | **Ghost** | Low-emphasis actions inside content (“See the stack”, “Copy”). | No border, `text.secondary`, hover fill `bg.card-hover` |
 
 Sizes: **md** (default, 44 px tall — a comfortable touch target) and **sm** (36 px) for dense rows and the sidebar. Add `ag-btn--block` to stretch on mobile.
@@ -36,8 +36,10 @@ Sizes: **md** (default, 44 px tall — a comfortable touch target) and **sm** (3
 
 ## Anatomy
 
-1. **Container** — `radius.md` (8 px), 1 px border, padding `0.95rem 1.7rem`, min-height 2.75 rem.
-2. **Label** — JetBrains Mono 700, `label.mono-sm` size, tracking `.16em`, uppercase.
+1. **Container** — `button.radius` 6 px, 1 px border, padding `0.95rem 1.7rem`, min-height 2.75 rem.
+2. **Label** — JetBrains Mono 700, `button.font-size` 0.74 rem, tracking `.16em`, uppercase.
+
+The same button is used on albertgreen.life, in this handbook, and in the project brief at start.albertgreen.life — albertgreen.life is the reference.
 3. **Icon** (optional, trailing) — 1.1 em, `currentColor`. Arrows nudge 3 px right on hover.
 
 ## States

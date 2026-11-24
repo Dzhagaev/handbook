@@ -10,8 +10,8 @@ import DoDontGrid from '~/components/docs/DoDontGrid.astro';
 
 Три голоса, у каждого своя работа. **Display** говорит громко узкими прописными. **Body** спокойно объясняет геометрическим гротеском. **Mono** подписывает всё так, как это делает терминал. Каждое семейство подобрано в пару по письменности, чтобы английский и русский выглядели как один бренд.
 
-<Aside type="tip" title="Решено 2026-11-22">
-Наборный шрифт остаётся парой: **Outfit для латиницы, Manrope для кириллицы**. Унифицировать текст на Manrope не будем.
+<Aside type="tip" title="Решено 2026-11-24">
+Наборный шрифт выбирается **по языку страницы**: на английских страницах первым идёт **Outfit**, на русских — **Manrope** для всего текста, включая латиницу. В Outfit нет кириллицы, и русская строка в нём распадалась на два шрифта (латинские слова — Outfit, остальное — Manrope). Display (Bebas Neue / Oswald) и mono (JetBrains Mono) одинаковы в обоих языках.
 </Aside>
 
 ## Семейства
@@ -41,7 +41,7 @@ import DoDontGrid from '~/components/docs/DoDontGrid.astro';
 | Токен | Стек | Латиница | Кириллица |
 | --- | --- | --- | --- |
 | `font.family.display` | `'Bebas Neue', 'Oswald', 'Arial Narrow', sans-serif` | Bebas Neue 400 | Oswald 500 / 600 |
-| `font.family.body` | `'Outfit', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif` | Outfit 300–700 | Manrope 300–700 |
+| `font.family.body` | `'Outfit', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif` — на страницах `:lang(ru)` `'Manrope', system-ui, …` | Outfit 300–700 (EN-страницы) · Manrope 400–700 (RU-страницы) | Manrope 300–700 |
 | `font.family.mono` | `'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace` | JetBrains Mono 400 / 700 | JetBrains Mono 400 / 700 |
 
 <Aside type="note" title="Синтетический жирный отключён">

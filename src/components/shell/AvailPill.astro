@@ -1,0 +1,7 @@
+---
+/** "Open to new projects" — the same status pill as on albertgreen.life, linking to the project brief. */
+import { AVAILABLE, BRIEF, type Lang } from './links';
+const lang: Lang = Astro.locals.starlightRoute?.lang === 'ru' ? 'ru' : 'en';
+---
+
+<a class="ag-pill ag-avail" href={BRIEF(lang)}><span class="ag-avail__dot" aria-hidden="true"></span><span>{AVAILABLE[lang]}</span></a>

@@ -25,7 +25,7 @@ export default defineConfig({
       lastUpdated: false,
       pagination: true,
       tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
-      customCss: ['./src/styles/fonts.css', './dist/tokens.css', './src/styles/brand.css', './src/styles/theme.css'],
+      customCss: ['./src/styles/fonts.css', './dist/tokens.css', './src/styles/brand.css', './src/styles/ag-shell.css', './src/styles/theme.css'],
       head: [
         { tag: 'meta', attrs: { name: 'theme-color', content: '#020604' } },
         { tag: 'meta', attrs: { name: 'author', content: 'Albert Green' } },
@@ -38,6 +38,10 @@ export default defineConfig({
         Footer: './src/components/overrides/Footer.astro',
         Hero: './src/components/overrides/Hero.astro',
         SocialIcons: './src/components/overrides/SocialIcons.astro',
+        Header: './src/components/overrides/Header.astro',
+        ThemeSelect: './src/components/overrides/ThemeSelect.astro',
+        LanguageSelect: './src/components/overrides/LanguageSelect.astro',
+        MobileMenuFooter: './src/components/overrides/MobileMenuFooter.astro',
       },
       expressiveCode: {
         themes: ['github-dark-default', 'github-light-default'],

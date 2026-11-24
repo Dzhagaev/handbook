@@ -2,7 +2,8 @@
   "button": {
     "font-size": {
       "$type": "dimension",
-      "$value": "{font.size.label-sm}"
+      "$value": "0.74rem",
+      "$description": "Same as the buttons on albertgreen.life."
     },
     "tracking": {
       "$type": "dimension",
@@ -30,7 +31,8 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.md}"
+      "$value": "6px",
+      "$description": "Same as the buttons on albertgreen.life (between radius.sm and radius.md)."
     },
     "min-height": {
       "$type": "dimension",
@@ -39,27 +41,35 @@
     },
     "primary-bg": {
       "$type": "color",
-      "$value": "{color.action.primary.bg}"
+      "$value": "{color.action.button.bg}"
     },
     "primary-bg-hover": {
       "$type": "color",
-      "$value": "{color.action.primary.bg-hover}"
+      "$value": "{color.action.button.bg-hover}"
     },
     "primary-fg": {
       "$type": "color",
-      "$value": "{color.text.on-action}"
+      "$value": "{color.action.button.fg}"
     },
     "primary-border": {
       "$type": "color",
-      "$value": "{color.action.primary.border}"
+      "$value": "{color.action.button.border}"
+    },
+    "primary-fg-hover": {
+      "$type": "color",
+      "$value": "{color.action.button.fg-hover}"
+    },
+    "primary-border-hover": {
+      "$type": "color",
+      "$value": "{color.action.button.border-hover}"
     },
     "secondary-fg": {
       "$type": "color",
-      "$value": "{color.text.primary}"
+      "$value": "{color.action.button.secondary-fg}"
     },
     "secondary-border": {
       "$type": "color",
-      "$value": "{color.border.strong}"
+      "$value": "{color.action.button.secondary-border}"
     },
     "secondary-bg-hover": {
       "$type": "color",
@@ -72,6 +82,18 @@
     "ghost-fg-hover": {
       "$type": "color",
       "$value": "{color.text.primary}"
+    },
+    "secondary-bg": {
+      "$type": "color",
+      "$value": "{color.action.button.secondary-bg}"
+    },
+    "secondary-fg-hover": {
+      "$type": "color",
+      "$value": "{color.action.button.secondary-fg-hover}"
+    },
+    "secondary-border-hover": {
+      "$type": "color",
+      "$value": "{color.action.button.secondary-border-hover}"
     }
   },
   "card": {

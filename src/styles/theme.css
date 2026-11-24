@@ -12,6 +12,10 @@
   --sl-nav-height: 4rem;
   --sl-text-h1: var(--ag-font-size-heading-2);
   --sl-line-height: var(--ag-font-line-height-body-md);
+  --sl-menu-button-size: 2.375rem;
+  /* Prose measure: ~70 characters per line at 16px (measured: Outfit 32rem ≈ 70, Manrope 38rem ≈ 69).
+     Tables, code, previews and cards keep the full --sl-content-width. */
+  --ag-measure: 32rem;
 
   --sl-color-white: var(--ag-color-ink-0);
   --sl-color-gray-1: var(--ag-color-ink-100);
@@ -94,6 +98,9 @@
   --sl-color-green-high: var(--ag-color-mint-900);
 }
 
+/* RU pages: Manrope for all body text — Outfit has no Cyrillic, so mixing them splits one line into two faces. */
+:root:lang(ru) { --ag-font-family-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif; --ag-measure: 38rem; }
+
 ::selection { background: var(--ag-color-selection); }
 html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 body { background: var(--ag-color-bg-canvas); }
@@ -110,8 +117,41 @@ body::before {
 }
 [data-theme='light'] body::before { opacity: 1.6; }
 
-/* Header */
-.header { border-bottom-color: var(--ag-color-border-subtle); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+/* Header: floating like albertgreen.life — no plate, no hairline; the page fades out under it. */
+.header {
+  border-bottom: 0 !important;
+  background: linear-gradient(to bottom, var(--ag-color-bg-canvas) 0%, color-mix(in srgb, var(--ag-color-bg-canvas) 86%, transparent) 60%, transparent 100%) !important;
+}
+.sidebar-pane { padding-top: 0.25rem; }
+
+/* Search: compact pill in the header style */
+site-search button[data-open-modal] {
+  height: 38px; max-width: 20rem; padding-inline: 0.9rem; gap: 0.6rem;
+  border: 1px solid var(--agx-border) !important; border-radius: 100px !important; background: var(--agx-pill-bg) !important;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  color: var(--agx-muted); font-family: var(--ag-font-family-mono); font-size: 0.7rem; letter-spacing: 0.04em;
+  transition: color .2s, border-color .2s, box-shadow .2s;
+}
+site-search button[data-open-modal]:hover { color: var(--agx-text); border-color: var(--agx-mint) !important; box-shadow: 0 0 24px rgba(45, 255, 179, .16); }
+site-search button[data-open-modal] kbd { border-radius: 100px; font-family: var(--ag-font-family-mono); font-size: 0.62rem; background: transparent; border-color: var(--agx-border); }
+@media (max-width: 49.99rem) {
+  site-search button[data-open-modal] { width: 38px; padding: 0; justify-content: center; }
+}
+
+/* Mobile menu button: round pill like the rest of the header */
+starlight-menu-button button {
+  border: 1px solid var(--agx-border) !important; border-radius: 50% !important; background: var(--agx-pill-bg) !important;
+  color: var(--agx-muted) !important; box-shadow: none !important;
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+starlight-menu-button button:hover { color: var(--agx-text) !important; border-color: var(--agx-mint) !important; }
+starlight-menu-button[aria-expanded='true'] button, starlight-menu-button button[aria-expanded='true'] { color: var(--agx-on-mint) !important; background: var(--agx-mint) !important; border-color: var(--agx-mint) !important; }
+
+/* Phones: the wordmark and "/ handbook" must stay visible next to search and menu */
+@media (max-width: 30rem) {
+  .ag-wm { font-size: 1.6rem; }
+  .ag-crumb { gap: 0.5rem; }
+}
 
 /* Sidebar */
 .sidebar-pane { border-inline-end-color: var(--ag-color-border-subtle); }
@@ -159,6 +199,9 @@ body::before {
 }
 .sl-markdown-content h4:not(:where(.not-content *)) { font-size: 1.05rem; font-weight: var(--ag-font-weight-semibold); }
 .sl-markdown-content p:not(:where(.not-content *)), .sl-markdown-content li:not(:where(.not-content *)) { line-height: 1.7; }
+/* Comfortable reading measure for running text (tables, code, previews and cards stay full width). */
+.sl-markdown-content > :is(p, ul, ol, blockquote, .sl-heading-wrapper):not(:where(.not-content, .not-content *)),
+.content-panel h1#_top + p { max-width: var(--ag-measure); }
 .sl-markdown-content a:not(:where(.not-content *)) {
   color: var(--ag-color-text-link); text-decoration-thickness: 1px; text-underline-offset: 0.2em;
 }
@@ -188,8 +231,6 @@ body::before {
   .sl-markdown-content td:not(:where(.not-content *)) { min-width: 8.5rem; }
 }
 
-/* Theme picker: Starlight sizes it for English; "Светлая"/"Системная" need more room. */
-:root:lang(ru) starlight-theme-select label select { width: calc(7.5em + var(--sl-inline-padding, 0.5rem) * 2); }
 
 /* Asides */
 .starlight-aside { border-radius: var(--ag-radius-md); border-inline-start-width: 3px; }
@@ -342,7 +383,7 @@ site-search button[data-open-modal] { border-color: var(--ag-color-border-subtle
   border: 1px solid var(--ag-color-border-strong); background: var(--ag-color-ink-950); box-shadow: var(--ag-shadow-glow);
 }
 .hub-about__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.hub-about__lead { margin: 0; font-size: var(--ag-font-size-body-lg); font-weight: 300; line-height: var(--ag-font-line-height-body-lg); color: var(--ag-color-text-primary); }
+.hub-about__lead { margin: 0; font-size: var(--ag-font-size-body-lg); font-weight: 400; line-height: var(--ag-font-line-height-body-lg); color: var(--ag-color-text-primary); }
 .hub-about__cta { display: flex; flex-wrap: wrap; gap: var(--ag-space-12); margin-top: var(--ag-space-24); }
 @media (max-width: 40rem) {
   .hub-about { grid-template-columns: minmax(0, 1fr); gap: var(--ag-space-24); }

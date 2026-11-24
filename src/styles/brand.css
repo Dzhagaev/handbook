@@ -55,9 +55,20 @@
 }
 .ag-btn svg { width: 1.1em; height: 1.1em; flex: none; transition: transform var(--ag-motion-duration-base) var(--ag-motion-ease-standard); }
 .ag-btn:hover svg, .ag-btn.is-hover svg { transform: translateX(3px); }
+/* Same look as the buttons on albertgreen.life: primary = green tint that fills with mint on hover,
+   secondary = quiet outline that lights up mint. */
 .ag-btn--primary { --_bg: var(--ag-button-primary-bg); --_fg: var(--ag-button-primary-fg); --_bd: var(--ag-button-primary-border); }
-.ag-btn--primary:hover, .ag-btn--primary.is-hover { --_bg: var(--ag-button-primary-bg-hover); box-shadow: var(--ag-shadow-glow); }
-.ag-btn--secondary:hover, .ag-btn--secondary.is-hover { --_bg: var(--ag-button-secondary-bg-hover); --_bd: var(--ag-color-green-500); }
+.ag-btn--primary:hover, .ag-btn--primary.is-hover {
+  --_bg: var(--ag-button-primary-bg-hover); --_fg: var(--ag-button-primary-fg-hover); --_bd: var(--ag-button-primary-border-hover);
+  background-image: linear-gradient(135deg, var(--ag-button-primary-bg-hover), var(--ag-color-green-400));
+  box-shadow: var(--ag-shadow-glow);
+}
+[data-theme='light'] .ag-btn--primary:hover, [data-theme='light'] .ag-btn--primary.is-hover { background-image: none; }
+.ag-btn--secondary { --_bg: var(--ag-button-secondary-bg); --_fg: var(--ag-button-secondary-fg); --_bd: var(--ag-button-secondary-border); }
+.ag-btn--secondary:hover, .ag-btn--secondary.is-hover {
+  --_fg: var(--ag-button-secondary-fg-hover); --_bd: var(--ag-button-secondary-border-hover);
+  box-shadow: var(--ag-elevation-glow-sm);
+}
 .ag-btn--ghost { --_fg: var(--ag-button-ghost-fg); --_bd: transparent; }
 .ag-btn--ghost:hover, .ag-btn--ghost.is-hover { --_fg: var(--ag-button-ghost-fg-hover); --_bg: var(--ag-color-bg-card-hover); }
 .ag-btn--sm { min-height: 2.25rem; padding: var(--ag-button-padding-y-sm) var(--ag-button-padding-x-sm); font-size: var(--ag-font-size-caption); }
@@ -91,8 +102,8 @@
 .ag-section-heading--center { text-align: center; }
 .ag-section-heading p.ag-lead {
   margin: var(--ag-space-16) 0 0; max-width: 36rem;
-  font-size: var(--ag-font-size-body-lg); font-weight: var(--ag-font-weight-light); line-height: var(--ag-font-line-height-body-lg);
-  color: var(--ag-color-text-secondary);
+  font-size: var(--ag-font-size-body-lg); font-weight: var(--ag-font-weight-regular); line-height: var(--ag-font-line-height-body-lg);
+  color: var(--ag-color-text-lead);
 }
 
 /* ---------- Card ---------- */

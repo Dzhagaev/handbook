@@ -1,0 +1,139 @@
+/*
+ * Albert Green — shared site header ("shell"): wordmark, section label, status pill,
+ * social pill, language switch, icon buttons. One file, copied verbatim into
+ * albertgreen.life/handbook and start.albertgreen.life (source of truth for the values:
+ * albertgreen.life public/assets/css/site.css → .logo, .status, .social, .lang, .burger).
+ * Self-contained: no design-token dependency, so the same file works on every site.
+ * Dark is the default; [data-theme='light'] only matters on the handbook.
+ */
+:root {
+  --agx-text: #e4ece8;
+  --agx-muted: rgba(228, 236, 232, .58);
+  --agx-dim: rgba(228, 236, 232, .54);
+  --agx-border: rgba(63, 196, 139, .2);
+  --agx-border-2: rgba(63, 196, 139, .42);
+  --agx-pill-bg: rgba(5, 13, 10, .88);
+  --agx-green: #1faa72;
+  --agx-mint: #2dffb3;
+  --agx-on-mint: #020604;
+  --agx-hover-bg: #2dffb3;
+  --agx-hover-fg: #020604;
+  --agx-wm-from: #2dffb3;
+  --agx-wm-to: #1faa72;
+  --agx-wm-dot: #2dffb3;
+  --agx-canvas: #020604;
+  --agx-f-display: 'Bebas Neue', 'Oswald', 'Arial Narrow', sans-serif;
+  --agx-f-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+:root[data-theme='light'] {
+  --agx-text: #08110d;
+  --agx-muted: #46534d;
+  --agx-dim: #46534d;
+  --agx-border: #c5d1cb;
+  --agx-border-2: #9fe6c5;
+  --agx-pill-bg: rgba(255, 255, 255, .9);
+  --agx-green: #10744d;
+  --agx-mint: #10744d;
+  --agx-on-mint: #ffffff;
+  --agx-hover-bg: #10744d;
+  --agx-hover-fg: #ffffff;
+  --agx-wm-from: #0c5c3d;
+  --agx-wm-to: #168f5f;
+  --agx-wm-dot: #168f5f;
+  --agx-canvas: #ffffff;
+}
+
+/* ---------- Wordmark + section label ---------- */
+.ag-crumb { display: inline-flex; align-items: center; gap: .7rem; min-width: 0; }
+.ag-wm {
+  display: inline-block; flex: none; width: max-content;
+  font-family: var(--agx-f-display); font-weight: 400; font-size: 1.85rem; line-height: 1; letter-spacing: .01em;
+  font-synthesis: none; white-space: nowrap; text-decoration: none;
+  background: linear-gradient(135deg, var(--agx-wm-from), var(--agx-wm-to));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  padding-top: .08em; /* Bebas sits high in its line box */
+  border-radius: 4px;
+  transition: filter .25s;
+}
+.ag-wm b { font-weight: inherit; -webkit-text-fill-color: var(--agx-wm-dot); color: var(--agx-wm-dot); }
+.ag-wm:hover { filter: brightness(1.15) drop-shadow(0 0 14px rgba(45, 255, 179, .3)); }
+:root[data-theme='light'] .ag-wm:hover { filter: brightness(1.1); }
+.ag-crumb__sep {
+  flex: none; font-family: var(--agx-f-mono); font-size: 1.05rem; font-weight: 400; line-height: 1;
+  color: var(--agx-border-2); user-select: none;
+}
+.ag-crumb__sec {
+  display: inline-flex; align-items: center; min-height: 2rem; min-width: 0;
+  font-family: var(--agx-f-mono); font-size: .78rem; font-weight: 700; letter-spacing: .06em; line-height: 1;
+  color: var(--agx-muted); text-decoration: none; white-space: nowrap; border-radius: 4px;
+  transition: color .2s;
+}
+.ag-crumb__sec:hover, .ag-crumb__sec[aria-current='page']:hover { color: var(--agx-mint); }
+
+/* ---------- Pills (shared surface) ---------- */
+.ag-pill {
+  border: 1px solid var(--agx-border); border-radius: 100px; background: var(--agx-pill-bg);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+
+/* Status: "Open to new projects" — a link to the brief */
+.ag-avail {
+  display: inline-flex; align-items: center; gap: .6rem; padding: .5rem 1.05rem; flex: none;
+  font-family: var(--agx-f-mono); font-size: .7rem; line-height: 1.6; letter-spacing: .04em; color: var(--agx-muted);
+  text-decoration: none; white-space: nowrap;
+  transition: color .2s, border-color .2s, box-shadow .2s;
+}
+a.ag-avail:hover { color: var(--agx-text); border-color: var(--agx-mint); box-shadow: 0 0 24px rgba(45, 255, 179, .16); }
+.ag-avail__dot {
+  width: 7px; height: 7px; border-radius: 50%; flex: none; background: #2dffb3; box-shadow: 0 0 8px #2dffb3;
+  animation: ag-avail-pulse 2s infinite;
+}
+:root[data-theme='light'] .ag-avail__dot { background: #1faa72; box-shadow: 0 0 6px rgba(31, 170, 114, .6); }
+@keyframes ag-avail-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* Social icons */
+.ag-soc { display: inline-flex; align-items: center; gap: 2px; padding: 3px; flex: none; }
+.ag-soc a {
+  display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  color: var(--agx-muted); transition: color .2s, background .2s;
+}
+.ag-soc svg {
+  width: .95rem; height: .95rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.ag-soc a:hover, .ag-soc a:focus-visible { color: var(--agx-hover-fg); background: var(--agx-hover-bg); }
+
+/* Language switch (buttons or links) */
+.ag-lsw { display: inline-flex; padding: 3px; flex: none; }
+.ag-lsw > button, .ag-lsw > a {
+  display: inline-grid; place-items: center; margin: 0; border: 0; background: none; cursor: pointer; text-decoration: none;
+  font-family: var(--agx-f-mono); font-size: .66rem; font-weight: 700; letter-spacing: .1em; line-height: 1.6;
+  padding: .38rem .7rem; border-radius: 100px; color: var(--agx-dim); transition: color .25s, background .25s;
+}
+.ag-lsw > [aria-pressed='true'], .ag-lsw > [aria-current='true'] { color: var(--agx-on-mint); background: var(--agx-mint); }
+.ag-lsw > :not([aria-pressed='true']):not([aria-current='true']):hover { color: var(--agx-text); }
+
+/* Round icon button (theme, search on mobile, menu) — same surface as the pills */
+.ag-ibtn {
+  display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; flex: none; cursor: pointer;
+  color: var(--agx-muted); transition: color .2s, border-color .2s, box-shadow .2s;
+}
+.ag-ibtn svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ag-ibtn:hover { color: var(--agx-text); border-color: var(--agx-mint); box-shadow: 0 0 24px rgba(45, 255, 179, .16); }
+
+.ag-avail:focus-visible, .ag-soc a:focus-visible, .ag-lsw > :focus-visible, .ag-ibtn:focus-visible,
+.ag-wm:focus-visible, .ag-crumb__sec:focus-visible {
+  outline: 2px solid var(--agx-mint); outline-offset: 3px;
+}
+
+/* Floating header backdrop: no plate, no hairline — the page fades out under it. */
+.ag-float {
+  background: linear-gradient(to bottom, var(--agx-canvas) 0%, color-mix(in srgb, var(--agx-canvas) 86%, transparent) 55%, transparent 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ag-avail__dot { animation: none; }
+  .ag-wm, .ag-avail, .ag-soc a, .ag-lsw > *, .ag-ibtn { transition-duration: 1ms; }
+}
+@media print {
+  .ag-avail, .ag-soc, .ag-lsw, .ag-ibtn { display: none !important; }
+}

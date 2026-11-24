@@ -1,0 +1,44 @@
+---
+/* Compact theme toggle (dark ⇄ light) in the pill style. Dark is the default (see ThemeProvider). */
+const ru = Astro.locals.starlightRoute.lang === 'ru';
+const labels = ru ? { light: 'Светлая тема', dark: 'Тёмная тема' } : { light: 'Light theme', dark: 'Dark theme' };
+---
+
+<ag-theme-toggle data-light={labels.light} data-dark={labels.dark}>
+  <button type="button" class="ag-pill ag-ibtn" aria-label={labels.light} title={labels.light}>
+    <svg class="to-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+    <svg class="to-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" /></svg>
+  </button>
+</ag-theme-toggle>
+
+<style>
+  ag-theme-toggle { display: contents; }
+  .to-dark { display: none; }
+  :global([data-theme='light']) .to-light { display: none; }
+  :global([data-theme='light']) .to-dark { display: block; }
+</style>
+
+<script>
+  class AgThemeToggle extends HTMLElement {
+    connectedCallback() {
+      const btn = this.querySelector('button');
+      if (!btn) return;
+      const sync = () => {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        const label = this.dataset[next] || next;
+        btn.setAttribute('aria-label', label);
+        btn.title = label;
+      };
+      sync();
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('starlight-theme', next); } catch {}
+        document.querySelectorAll('ag-theme-toggle').forEach((el) => (el as AgThemeToggle).refresh?.());
+      });
+      this.refresh = sync;
+    }
+    refresh?: () => void;
+  }
+  customElements.define('ag-theme-toggle', AgThemeToggle);
+</script>

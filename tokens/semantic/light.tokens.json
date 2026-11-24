@@ -58,6 +58,21 @@
           }
         }
       },
+      "lead": {
+        "$value": "{color.ink.700}",
+        "$description": "Lead paragraphs — regular weight, lighter than secondary copy.",
+        "$extensions": {
+          "life.albertgreen": {
+            "contrast": {
+              "on": [
+                "color.bg.canvas",
+                "color.bg.surface"
+              ],
+              "level": "text"
+            }
+          }
+        }
+      },
       "tertiary": {
         "$value": "#666975",
         "$description": "Captions, meta. Darkened from #6b6e7b (4.45:1 on raised) to pass AA on every light background.",
@@ -245,6 +260,92 @@
         "bg-hover": {
           "$value": "{color.green.50}",
           "$description": "Secondary hover fill."
+        }
+      },
+      "button": {
+        "bg": {
+          "$value": "{color.green.50}",
+          "$description": "Button fill — green tint."
+        },
+        "border": {
+          "$value": "{color.green.600}",
+          "$description": "Button outline."
+        },
+        "fg": {
+          "$value": "{color.green.800}",
+          "$description": "Button label at rest.",
+          "$extensions": {
+            "life.albertgreen": {
+              "contrast": {
+                "on": [
+                  "color.action.button.bg"
+                ],
+                "level": "text"
+              }
+            }
+          }
+        },
+        "bg-hover": {
+          "$value": "{color.green.700}",
+          "$description": "Hover fill."
+        },
+        "fg-hover": {
+          "$value": "{color.ink.0}",
+          "$description": "Label on the hover fill.",
+          "$extensions": {
+            "life.albertgreen": {
+              "contrast": {
+                "on": [
+                  "color.action.button.bg-hover"
+                ],
+                "level": "text"
+              }
+            }
+          }
+        },
+        "border-hover": {
+          "$value": "{color.green.700}",
+          "$description": "Hover outline."
+        },
+        "secondary-bg": {
+          "$value": "#ffffff00",
+          "$description": "Secondary button fill (transparent)."
+        },
+        "secondary-border": {
+          "$value": "{color.ink.200}",
+          "$description": "Secondary button outline."
+        },
+        "secondary-fg": {
+          "$value": "{color.ink.600}",
+          "$description": "Secondary label at rest.",
+          "$extensions": {
+            "life.albertgreen": {
+              "contrast": {
+                "on": [
+                  "color.bg.canvas"
+                ],
+                "level": "text"
+              }
+            }
+          }
+        },
+        "secondary-fg-hover": {
+          "$value": "{color.ink.text-light}",
+          "$description": "Secondary label on hover.",
+          "$extensions": {
+            "life.albertgreen": {
+              "contrast": {
+                "on": [
+                  "color.bg.canvas"
+                ],
+                "level": "text"
+              }
+            }
+          }
+        },
+        "secondary-border-hover": {
+          "$value": "{color.green.700}",
+          "$description": "Secondary hover outline."
         }
       }
     },
