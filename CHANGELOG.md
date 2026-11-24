@@ -10,7 +10,8 @@ All notable changes to the Albert Green Handbook and its brand system. Format: [
 - Buttons match albertgreen.life (tokens `button.*` → new semantic `action.button.*`; radius 6 px, label 0.74 rem).
 - RU pages use Manrope for all body text (Manrope Latin subset added); EN pages keep Outfit.
 - Lead paragraphs: weight 400, new `text.lead` token (`ink.200` dark / `ink.700` light).
-- Prose measure ~70 characters per line (`--ag-measure`: 32 rem EN, 38 rem RU).
+- Article text 17 px, measure ~70 characters per line (`--ag-measure`: 34 rem EN, 40 rem RU); table of contents line-height 1.45.
+- Mobile menu: language, theme, social and status at the top; EN/RU also in the header on pages without the menu.
 
 ### Removed
 

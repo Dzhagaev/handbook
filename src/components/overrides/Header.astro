@@ -25,6 +25,7 @@ import AvailPill from '../shell/AvailPill.astro';
     <ThemeSelect />
     <LanguageSelect />
   </div>
+  <span class="m-lang md:sl-hidden print:hidden"><LanguageSelect /></span>
 </div>
 
 <style>
@@ -34,6 +35,10 @@ import AvailPill from '../shell/AvailPill.astro';
   .title-wrapper { overflow: clip; padding: 0.25rem; margin: -0.25rem; min-width: 0; }
   .right-group { gap: 0.6rem; align-items: center; }
   .avail, .soc { display: contents; }
+  /* Phones: pages without the sidebar menu (start page) still need EN/RU in the header */
+  .m-lang { display: none; }
+  :global(:root:not([data-has-sidebar])) .m-lang { display: inline-flex; flex: none; }
+  .header { gap: 0.5rem; }
 
   @media (min-width: 50rem) {
     :global(:root[data-has-sidebar]) { --__sidebar-pad: calc(2 * var(--sl-nav-pad-x)); }

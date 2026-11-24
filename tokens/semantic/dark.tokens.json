@@ -59,8 +59,8 @@
         }
       },
       "lead": {
-        "$value": "{color.ink.200}",
-        "$description": "Lead paragraphs — regular weight, lighter than secondary copy.",
+        "$value": "#aeb5b1",
+        "$description": "Lead paragraphs — regular weight; the same grey as the lead on albertgreen.life (#e4ece8 at α .76 over the canvas).",
         "$extensions": {
           "life.albertgreen": {
             "contrast": {

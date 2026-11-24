@@ -15,7 +15,7 @@
   --sl-menu-button-size: 2.375rem;
   /* Prose measure: ~70 characters per line at 16px (measured: Outfit 32rem ≈ 70, Manrope 38rem ≈ 69).
      Tables, code, previews and cards keep the full --sl-content-width. */
-  --ag-measure: 32rem;
+  --ag-measure: 34rem;
 
   --sl-color-white: var(--ag-color-ink-0);
   --sl-color-gray-1: var(--ag-color-ink-100);
@@ -99,7 +99,7 @@
 }
 
 /* RU pages: Manrope for all body text — Outfit has no Cyrillic, so mixing them splits one line into two faces. */
-:root:lang(ru) { --ag-font-family-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif; --ag-measure: 38rem; }
+:root:lang(ru) { --ag-font-family-body: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif; --ag-measure: 40rem; }
 
 ::selection { background: var(--ag-color-selection); }
 html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
@@ -199,6 +199,17 @@ starlight-menu-button[aria-expanded='true'] button, starlight-menu-button button
 }
 .sl-markdown-content h4:not(:where(.not-content *)) { font-size: 1.05rem; font-weight: var(--ag-font-weight-semibold); }
 .sl-markdown-content p:not(:where(.not-content *)), .sl-markdown-content li:not(:where(.not-content *)) { line-height: 1.7; }
+/* Long reads: 17px running text (UI, menus and cards stay at the 16px base shared with the other sites) */
+.sl-markdown-content > :is(p, ul, ol, blockquote):not(:where(.not-content, .not-content *)) { font-size: 1.0625rem; }
+/* On this page: two-line entries need air */
+starlight-toc a, mobile-starlight-toc a { line-height: 1.45; }
+/* Mobile menu: the header pills keep their own look (Starlight's sidebar link styles must not reach them) */
+.sidebar-content .mobile-preferences a.ag-avail { font-size: .7rem; border-radius: 100px; padding: .5rem 1.05rem; color: var(--agx-muted); }
+.sidebar-content .mobile-preferences .ag-soc a { font-size: inherit; border-radius: 50%; padding: 0; }
+.sidebar-content .mobile-preferences .ag-lsw > a { font-size: .66rem; border-radius: 100px; padding: .38rem .7rem; }
+.sidebar-content .mobile-preferences .ag-lsw > a[aria-current='true'] { color: var(--agx-on-mint); background: var(--agx-mint); box-shadow: none; font-weight: 700; }
+/* Mobile menu: language, theme and status first, above the long page list */
+.sidebar-content > :has(> .mobile-preferences) { order: -1; }
 /* Comfortable reading measure for running text (tables, code, previews and cards stay full width). */
 .sl-markdown-content > :is(p, ul, ol, blockquote, .sl-heading-wrapper):not(:where(.not-content, .not-content *)),
 .content-panel h1#_top + p { max-width: var(--ag-measure); }
