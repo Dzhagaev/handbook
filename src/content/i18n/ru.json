@@ -2,5 +2,11 @@
   "pagefind.clear_search": "Очистить",
   "pagefind.load_more": "Показать ещё",
   "pagefind.search_label": "Поиск по сайту",
-  "pagefind.zero_results": "По запросу [SEARCH_TERM] ничего не найдено"
+  "pagefind.filters_label": "Фильтры",
+  "pagefind.zero_results": "По запросу [SEARCH_TERM] ничего не найдено",
+  "pagefind.many_results": "Результатов по запросу [SEARCH_TERM]: [COUNT]",
+  "pagefind.one_result": "1 результат по запросу [SEARCH_TERM]",
+  "pagefind.alt_search": "По запросу [SEARCH_TERM] ничего не найдено. Показаны результаты для [DIFFERENT_TERM]",
+  "pagefind.search_suggestion": "По запросу [SEARCH_TERM] ничего не найдено. Попробуйте другой запрос:",
+  "pagefind.searching": "Ищу [SEARCH_TERM]…"
 }
