@@ -1,0 +1,6 @@
+{
+  "pagefind.clear_search": "Очистить",
+  "pagefind.load_more": "Показать ещё",
+  "pagefind.search_label": "Поиск по сайту",
+  "pagefind.zero_results": "По запросу [SEARCH_TERM] ничего не найдено"
+}
