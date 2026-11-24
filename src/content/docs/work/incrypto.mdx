@@ -1,6 +1,6 @@
 ---
 title: iNCRYPTO
-description: Case study — an instant crypto exchange that routes every order to the best rate across Binance and Bybit, with no sign-up and fully automated settlement.
+description: Case study — exchange, payments and wallets under one account, on one ledger and our own blockchain nodes. The wallet is live; the exchange and merchant payments are in pre-launch.
 ---
 
 import CaseHeader from '~/components/hub/CaseHeader.astro';
@@ -11,76 +11,86 @@ import { Aside } from '@astrojs/starlight/components';
 
 ## Context
 
-iNCRYPTO is an instant crypto exchange. You pick a pair, send the funds, and get the other asset back — no account, no sign-up, no operator in the loop. Every order is routed to the best available rate across **Binance and Bybit**.
+iNCRYPTO puts a crypto wallet, an exchange and merchant payments under **one account and one ledger**, and reads the chain from its own blockchain nodes: six of its eight networks run on our own nodes, the other two are read through public infrastructure.
 
-It covers **BTC, ETH, USDT, and 20+ other coins** across the major networks. The same core also powers a crypto wallet and merchant payments, so a shop can accept crypto on the rails the exchange already runs on.
+Where it stands today (November 2026):
+
+- **Available:** the wallet and personal cabinet — wallets on six networks (Bitcoin, Litecoin, Ethereum, BNB Smart Chain, TON, Monero), exchange orders, merchant stores and referral earnings in one place.
+- **Pre-launch:** the exchange (nine assets: BTC, LTC, ETH, TRX, BNB, GRAM, XRP, USDT, USDC), Pay for merchants, and iNTRADE (still in validation, has not traded real funds).
+- **In development / planned:** Shield (address and transaction screening), P2P on- and off-ramps, mobile apps.
 
 <Aside type="tip" title="Product documentation">
-How to use the product — supported pairs, networks, limits, and the merchant API — lives in the official docs at [docs.incrypto.me](https://docs.incrypto.me). This page is about how it's built.
+How to use the product — supported networks, limits, and the merchant API — lives in the official docs at [docs.incrypto.me](https://docs.incrypto.me). This page is about how it's built.
 </Aside>
 
 ## The hard part
 
-An exchange without operators has nowhere to hide its edge cases.
+A platform that holds and moves customers' crypto has no room for "probably".
 
-- **Prices move while the order is in flight.** The rate a user sees has to come from live data, and the system has to behave predictably when the market moves between quote and settlement.
-- **Two venues, one answer.** Aggregating Binance and Bybit means normalizing two different APIs into one comparable view of the market, continuously.
-- **Money moves without a human.** Settlement is automated end to end, across several blockchain networks. Every state an order can be in has to be explicit, and every transition has to be safe to retry.
-- **Three products, one core.** Exchange, wallet, and merchant payments share the same engine, so a change in one can't quietly break the others.
+- **The ledger has to agree with the chain.** Balances live in one ledger that is reconciled with what the nodes actually see, across eight networks with different confirmation rules.
+- **Keys must be unreachable from the web.** The part of the system that talks to the internet should be useless to an attacker who breaks into it.
+- **Money moves without a human.** Deposits, confirmations, exchange execution and payouts follow explicit states, and every transition has to be safe to retry.
+- **Several products, one core.** Wallet, exchange and payments share the same account and ledger, so a change in one can't quietly break the others.
 
 ## Architecture
 
 <ArchDiagram
-  title="iNCRYPTO — order path"
+  title="iNCRYPTO — from apps to the chain"
   layers={[
-    { kind: 'client', label: 'Clients', nodes: [{ label: 'Web app', sub: 'Vite' }, { label: 'Telegram bot', sub: 'aiogram' }, { label: 'Merchants', sub: 'payments' }], via: 'HTTPS' },
-    { kind: 'app', label: 'Core', nodes: [{ label: 'FastAPI core', sub: 'quotes · orders · wallet · merchant payments' }], via: 'rates in · settlements out' },
-    { kind: 'async', label: 'Real-time', nodes: [{ label: 'Rate aggregation', sub: 'Binance · Bybit' }, { label: 'Settlement', sub: 'web3 · major networks' }], via: 'state' },
-    { kind: 'data', label: 'Data', nodes: [{ label: 'Redis', sub: 'live rates · short-lived state' }, { label: 'PostgreSQL', sub: 'orders · balances (SQLAlchemy)' }], via: 'metrics' },
+    { kind: 'client', label: 'Apps', nodes: [{ label: 'Web cabinet', sub: 'Vite' }, { label: 'Telegram', sub: 'aiogram' }, { label: 'Checkout', sub: 'merchants' }], via: 'TLS · filtering · limits' },
+    { kind: 'app', label: 'Core', nodes: [{ label: 'API', sub: 'FastAPI · holds no keys' }, { label: 'Ledger', sub: 'one source of truth · reconciled with chain' }], via: 'jobs' },
+    { kind: 'async', label: 'Settlement', nodes: [{ label: 'Settlement & signing', sub: 'isolated service · one payout path' }, { label: 'Exchange routing', sub: 'major trading venue' }], via: 'state' },
+    { kind: 'data', label: 'Data & nodes', nodes: [{ label: 'PostgreSQL · Redis', sub: 'ledger · short-lived state' }, { label: 'Node layer', sub: '6 of 8 networks on own nodes' }], via: 'metrics' },
     { kind: 'ops', label: 'Operations', nodes: [{ label: 'Monitoring & alerting', sub: 'shared private cloud' }] },
   ]}
-  caption="Simplified. Venue credentials, wallet infrastructure, limits, and network topology are intentionally left out."
+  caption="Simplified. Venues, wallet infrastructure, limits, and network topology are intentionally left out."
 />
 
 ## Key decisions & trade-offs
 
-### Live rates in memory, orders in the database
+### Own nodes instead of third-party APIs
 
-Market data is hot and disposable; orders are the opposite. Rates are aggregated continuously and served from Redis, so quoting is fast and never waits on an exchange round-trip. Orders and balances live in PostgreSQL, where they get transactions and constraints.
+Six of the eight networks are read from our own nodes; TON and XRP Ledger go through public infrastructure for now.
 
-**Trade-off:** two stores with different guarantees. The rule that keeps it sane: nothing that represents money is ever only in Redis.
+**Trade-off:** nodes are infrastructure to run, update and monitor. In exchange, deposits and balances don't depend on someone else's API limits or outages, and the ledger is reconciled against data we control.
 
-### Best rate across two venues, not one
+### Keys only in an isolated service
 
-Routing between Binance and Bybit means no single venue sets the user's price: each order goes wherever the rate is better at that moment.
+Signing keys are held only by an isolated background service. The web-facing API holds none, and deposit and payout keys are separate.
 
-**Trade-off:** twice the integration surface — two APIs, two sets of failure modes, two rate formats to normalize. That cost is paid once in the aggregation layer, so the rest of the system sees a single market.
+**Trade-off:** an extra hop for every payout. It means a compromise of the internet-facing part cannot sign a transaction.
 
-### Full automation as the product
+### One way out
 
-No sign-up and no manual review are what make the product instant. They also mean the system has to resolve every situation on its own.
+Every payout goes through a single code path to pre-approved destinations, and admin actions are written to an audit log in the same transaction.
 
-**Trade-off:** more up-front design. Order states are explicit, transitions are idempotent, and anything ambiguous stops in a known state instead of guessing. Boring, predictable behavior is the feature.
+**Trade-off:** less flexibility for one-off operations — which is the point.
 
-### One core for exchange, wallet, and payments
+### Route orders, don't run an order book
 
-The wallet and merchant payments reuse the exchange's core rather than reimplementing balances and settlement three times.
+The exchange does not run an order book or a liquidity pool: each order is executed at a major trading venue at the current rate and paid out on-chain to the customer's address. Every order has its own page and moves through explicit states — awaiting deposit, confirming, exchanging, sending, completed.
 
-**Trade-off:** coupling. A change to the core touches three products, so the core gets the strictest review and the most tests.
+**Trade-off:** we depend on the venue's liquidity, but never trade against our own customers.
+
+### One account and one ledger for every product
+
+The wallet, the exchange and merchant payments reuse the same account and ledger rather than reimplementing balances three times.
+
+**Trade-off:** coupling. A change to the core touches every product, so the core gets the strictest review and the most tests.
 
 ## Security notes
 
-- No accounts means no passwords or personal profiles to store — the safest user data is the data you never collect.
-- Origins sit behind Cloudflare and accept traffic from the edge only, on the same [private cloud](/handbook/work/private-cloud/) as everything else.
-- Exchange credentials and signing material never appear in code, prompts, or logs.
-- Operations that move funds are automated, but changes to how they work go through review and a rollback plan like any other risky change.
+- Signing keys live only in an isolated service; the API holds none.
+- One payout path to pre-approved destinations; every admin action is audit-logged.
+- Backups are encrypted, verified every week and restored in a drill every month, with an encrypted off-site copy.
+- Every commit is signed and passes secret scanning and static analysis; container images are scanned before they ship.
+- The platform is in pre-launch and preparing for an independent security audit.
 
 ## Results
 
-- Live in production: an instant exchange with **BTC, ETH, USDT, and 20+ coins** across major networks.
-- Every order routed to the best rate across **Binance and Bybit**, with no sign-up.
-- Crypto wallet and merchant payments running on the **same core**.
-- Live rate aggregation and **automated settlement** end to end.
+- Wallet and personal cabinet **available** on six networks, on one account and one ledger.
+- **Six of eight networks** read from our own nodes.
+- Exchange for **nine assets** and merchant payments built and in **pre-launch**; opening the exchange to everyone is the current roadmap item.
 
 ## Stack
 

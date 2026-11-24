@@ -2,6 +2,12 @@
 
 All notable changes to the Albert Green Handbook and its brand system. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/) for the token API.
 
+## [2.1.1] — 2026-11-24 — iNCRYPTO facts match incrypto.me
+
+### Changed
+
+- iNCRYPTO case (EN/RU), its card line, tags and screenshot now match the live site: one account and ledger, six of eight networks on own nodes, wallet available, exchange (nine assets, routed to a major trading venue) and merchant payments in pre-launch. Removed claims that are no longer true (no sign-up, 20+ coins, named venues, "live in production" for the exchange); the Security baseline no longer cites iNCRYPTO for "no accounts".
+
 ## [2.1.0] — 2026-11-24 — One identity across albertgreen.life, the handbook, and the brief
 
 ### Changed
